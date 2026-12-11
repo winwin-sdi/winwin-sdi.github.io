@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>삼성SDI 상생협력 프로그램 — 발표 모드 v2 (고정 캔버스)</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<link rel="stylesheet" href="slides2.css">
+</head>
+<body>
+<div id="viewport"><div id="canvas"></div></div>
+<div id="hud">
+  <div id="chips" role="tablist"></div>
+  <div id="tools">
+    <button id="b-qr" type="button" aria-label="자료 QR 열기">자료 QR</button>
+    <span id="timer" role="timer"><button id="b-tplay" type="button" aria-label="타이머 시작/일시정지">❚❚</button><span id="time">00:00</span><button id="b-treset" type="button" aria-label="타이머 초기화">↺</button></span>
+  </div>
+  <div id="navb">
+    <button id="b-prev" type="button" aria-label="이전 장">‹</button>
+    <span id="count"></span>
+    <button id="b-next" type="button" aria-label="다음 장">›</button>
+    <button id="b-full" type="button" aria-label="전체화면">⛶</button>
+  </div>
+</div>
+<div id="qr" aria-hidden="true"><div id="qr-box"><h2>이 발표자료 공유</h2><div id="qr-img"></div><p id="qr-url"></p><p class="qr-h">스마트폰 카메라로 스캔하세요 · 닫기: Esc 또는 화면 클릭</p></div></div>
+<div id="progress"><i></i></div>
+
+<script src="content.js"></script>
+<script src="static2.js"></script>
+<script src="render.js"></script>
+<script src="notes2.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="slides2.js"></script>
+<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</body>
+</html>
