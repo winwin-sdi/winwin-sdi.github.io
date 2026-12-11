@@ -98,15 +98,28 @@
 
   /* ───────── 표시 ───────── */
   var cur = -1, open = false;
+  // 화면 크기·해상도·비율이 달라도 한 장이 통째로 보이도록 크기를 맞춘다.
+  // (축소 하한 없음: 작은 화면에서는 더 줄여서라도 잘리지 않게 한다. 확대는 최대 1.5배.)
   function fit() {
     var inner = $('.pm-inner', slideEl); if (!inner) return;
+    // 상단 메뉴바의 실제 높이에 맞춰 오버레이 위치를 잡는다
+    var nav = document.querySelector('nav');
+    var navH = nav ? Math.round(nav.getBoundingClientRect().bottom) : 72;
+    if (navH > 0 && navH < 200) { pm.style.paddingTop = navH + 'px'; var pr = $('#pm-progress'); if (pr) pr.style.top = navH + 'px'; }
     inner.style.zoom = 1;
     var aw = stage.clientWidth - 48, ah = stage.clientHeight - 24;
-    var k = Math.min(aw / inner.offsetWidth, ah / inner.offsetHeight);
-    k = Math.max(.6, Math.min(k, 1.5));
+    var w = inner.offsetWidth, h = inner.offsetHeight;
+    if (!w || !h || aw <= 0 || ah <= 0) return;
+    var k = Math.max(.2, Math.min(aw / w, ah / h, 1.5));
     inner.style.zoom = k;
+    // 안전장치: 그래도 넘치면 조금씩 더 줄인다
+    for (var n = 0; n < 12 && (inner.getBoundingClientRect().height > ah + 1 || inner.getBoundingClientRect().width > aw + 1) && k > .2; n++) {
+      k = Math.max(.2, k * .96); inner.style.zoom = k;
+    }
   }
-  function show(i, dir) {
+  window.addEventListener('orientationchange', function () { if (open) setTimeout(fit, 200); });
+  document.addEventListener('fullscreenchange', function () { if (open) { setTimeout(fit, 80); setTimeout(fit, 400); } });
+  if (window.ResizeObserver) { new ResizeObserver(function () { if (open) fit(); }).observe(stage); }  function show(i, dir) {
     if (i < 0 || i >= slides.length) return;
     var s = slides[i];
     // 그리던 내용은 장이 바뀌면 지운다
@@ -131,6 +144,7 @@
     }
     stage.scrollTop = 0;
     fit();
+    [].slice.call(slideEl.querySelectorAll('img')).forEach(function (im) { if (!im.complete) im.addEventListener('load', fit); });
     countEl.textContent = (i + 1) + ' / ' + slides.length;
     progEl.style.width = ((i + 1) / slides.length * 100) + '%';
     [].slice.call(pm.querySelectorAll('.pm-chip')).forEach(function (c) { c.classList.toggle('on', c.textContent === s.sec); });

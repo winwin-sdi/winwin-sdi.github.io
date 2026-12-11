@@ -1,7 +1,7 @@
 ﻿/* 삼성SDI 상생협력 프로그램 — Service Worker
    네트워크 우선, 실패 시 캐시 fallback (오프라인 발표 대비).
    배포할 때마다 CACHE_NAME 버전을 올리면 이전 캐시가 정리된다. */
-const CACHE_NAME = 'sdi-winwin-v1.3.5';
+const CACHE_NAME = 'sdi-winwin-v1.3.7';
 const CACHE_PREFIX = 'sdi-winwin-v';
 
 self.addEventListener('install', () => {
