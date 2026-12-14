@@ -242,6 +242,10 @@ window.CONTENT = {
                   items: ["<strong>상반기:</strong> 1~5월 과제 진행", "<strong>하반기:</strong> 7~10월 과제 진행"]
                 },
                 {
+                  t: "raw",
+                  html: "<div class=\"pdf-embed\"><iframe src=\"docs/innovation-intro.pdf#view=Fit&pagemode=none\" title=\"혁신활동 소개 자료 (PDF)\" loading=\"lazy\"></iframe><a href=\"docs/innovation-intro.pdf\" target=\"_blank\" rel=\"noopener\">PDF 새 창에서 열기 ↗</a></div>"
+                },
+                {
                   t: "tags",
                   tags: [
                     {

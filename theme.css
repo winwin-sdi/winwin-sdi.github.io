@@ -100,3 +100,9 @@ table .nb{white-space:normal}
 
 /* 발표 모드 하단 이름표: 선택된 항목은 지금 보는 분야의 색 (홈·개요·마무리는 기본 파랑) */
 #pm .pm-chip.on { background:var(--sec-d2,#1a4bbd); color:#fff; border-color:rgba(255,255,255,.75); box-shadow:0 0 0 2px rgba(var(--sec-rgb,37,99,235),.45); }
+
+/* PDF 삽입(혁신활동 소개 자료) */
+.pdf-embed{margin:12px 0}
+.pdf-embed h3{margin:0 0 8px}
+.pdf-embed iframe{display:block;width:100%;height:560px;border:1px solid #d5dbe6;border-radius:8px;background:#fff}
+.pdf-embed a{display:inline-block;margin-top:8px;color:#2563eb;text-decoration:none}

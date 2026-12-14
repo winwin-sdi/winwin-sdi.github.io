@@ -273,6 +273,11 @@ body.idle #hud{opacity:0;pointer-events:none}
 .panel .photo-grid>img{flex:1 1 0}
 .panel.raw>div{width:100%;text-align:center;margin:0!important}
 .panel.raw p{text-align:center}
+/* PDF 삽입(혁신활동 소개 자료) */
+.panel.raw>.pdf-embed{display:flex;flex-direction:column;align-self:stretch;height:100%;min-height:0}
+.pdf-embed h3{flex:none}
+.pdf-embed iframe{display:block;flex:none;height:600px;width:100%;border:1px solid #d5dbe6;border-radius:10px;background:#fff}
+.pdf-embed a{display:inline-block;margin-top:10px;font-size:22px;color:#2563eb;text-decoration:none}
 /* 스마트폰 세로 상태: 무대를 90° 돌려 가로처럼 보여 주므로 하단 바도 같이 돌린다(화면 왼쪽 가장자리) */
 body.rot #hud{left:0;right:auto;top:0;bottom:auto;width:100vh;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
 body.rot #progress{display:none}
