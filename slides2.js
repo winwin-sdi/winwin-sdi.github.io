@@ -315,8 +315,8 @@
       '<image href="images/pic-newsletter.jpg" width="1600" height="300" style="filter:hue-rotate(190deg) saturate(1.4)"/>' +
       '<defs><filter id="nlglow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>' +
       '<linearGradient id="nlsweep" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#eaf2ff"/><stop offset=".38" stop-color="#eaf2ff"/><stop offset=".5" stop-color="#fff3b0"/><stop offset=".62" stop-color="#eaf2ff"/><stop offset="1" stop-color="#eaf2ff"/>' +
-      '<animateTransform attributeName="gradientTransform" type="translate" from="-260 0" to="260 0" dur="2.7s" repeatCount="indefinite"/></linearGradient></defs>' +
-      '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="#fff3b0" stroke="#fff3b0" stroke-width="9" stroke-linejoin="round" filter="url(#nlglow)" opacity=".2" style="font-family:inherit;letter-spacing:-1px">삼성SDI<animate attributeName="opacity" values=".2;1;.2" dur="2.7s" repeatCount="indefinite"/></text>' +
+      '<animateTransform attributeName="gradientTransform" type="translate" from="-260 0" to="260 0" dur="4.6s" repeatCount="indefinite"/></linearGradient></defs>' +
+      '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="#fff3b0" stroke="#fff3b0" stroke-width="9" stroke-linejoin="round" filter="url(#nlglow)" opacity=".2" style="font-family:inherit;letter-spacing:-1px">삼성SDI<animate attributeName="opacity" values=".2;1;.2" dur="4.6s" repeatCount="indefinite"/></text>' +
       '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="url(#nlsweep)" style="font-family:inherit;letter-spacing:-1px">삼성SDI</text>' +
       '<path d="' + NL_PATH + '" fill="none" stroke="#4fa3ff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".75"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1.6s" repeatCount="indefinite"/></path>' +
       env('0s') + env('-2.2s') + env('-4.3s') +
