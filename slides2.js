@@ -671,24 +671,10 @@
     var n = parseInt((location.hash || '').slice(1), 10);
     if (n >= 1 && n <= slides.length && n - 1 !== cur) show(n - 1);
   });
-  /* 실행 시 전체화면: 브라우저는 사용자 동작 없이 전체화면을 켤 수 없어, 시작 화면을 한 번 누르면(아무 키도 가능) 전체화면으로 들어간다 */
-  var st = document.createElement('div'); st.id = 'start';
-  st.innerHTML = '<div><h1>삼성SDI 상생협력 프로그램</h1><p class="st-line">화면을 클릭<svg class="ic-m" viewBox="0 0 40 56" aria-hidden="true"><rect x="3" y="3" width="34" height="50" rx="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 3v20M3 23h34" stroke="#fff" stroke-width="3" fill="none"/><path d="M5 23V20a15 15 0 0 1 15-17v20z" fill="#4f8dff"/></svg>하거나 엔터키<span class="ic-k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></svg></span>를 눌러주세요</p></div>';
-  document.body.appendChild(st);
+  /* 시작(클릭/엔터) 안내 화면 없음: 열자마자 첫 자료 화면을 바로 보여 준다. 전체화면은 하단 '전체화면' 버튼으로 */
   document.body.classList.add('ready');
   var boot = document.getElementById('boot'); boot && boot.parentNode.removeChild(boot);
-  function begin(e) {
-    window.removeEventListener('keydown', begin, true); st.removeEventListener('click', begin);
-    // 시작 화면을 슬라이드 위에서 바로 크로스페이드로 걷는다(검은 빈 화면 없음). 전체화면 전환이 끝나는 즉시(없으면 0.5초 뒤) 시작한다
-    var gone = false; function fade() { if (gone) return; gone = true; fit(); st.classList.add('out'); setTimeout(function () { st.parentNode && st.parentNode.removeChild(st); }, 500); }
-    document.addEventListener('fullscreenchange', fade, { once: true });
-    setTimeout(fade, 500);
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen().then(function () { try { screen.orientation.lock('landscape').catch(function () { }); } catch (y) { } }).catch(function () { }); } catch (x) { } }
-    try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(function () { }); } catch (z) { }
-    if (e && e.type === 'keydown') { e.preventDefault(); e.stopImmediatePropagation(); }
-    setTimeout(fit, 120); setTimeout(fit, 500);
-  }
-  window.addEventListener('keydown', begin, true); st.addEventListener('click', begin);
+  fit();
   window.SLIDES2 = slides;   // 점검용
   // 사진이 늦게 뜨면 높이가 달라질 수 있어, 로드 후 넘침을 다시 점검해 표시한다
   window.addEventListener('load', function () {
