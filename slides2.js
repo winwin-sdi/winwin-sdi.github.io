@@ -306,11 +306,14 @@
   ];
   function picFor(title) { for (var i = 0; i < PICS.length; i++) if (PICS[i][0].test(title)) return PICS[i]; return null; }
   // 양방향 소통채널 일러스트: 편지와 종이비행기가 협력사로 계속 날아가는 반복 애니메이션(SVG)
-  var NL_PATH = 'M424 134 Q789 -18 1154 143';
+  var NL_PATH = 'M424 134 Q789 -18 1154 143';      // 삼성SDI → 협력사 (위쪽 곡선)
+  var NL_BACK = 'M1154 164 Q789 316 424 152';      // 협력사 → 삼성SDI (아래쪽 곡선)
   function nlSvg(alt) {
-    var env = function (b) { return '<g opacity="0"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="4" fill="#e6f0ff"/><path d="M2 3 L19 15 L36 3" fill="none" stroke="#4a86c9" stroke-width="2.4" stroke-linejoin="round"/></g>' +
-      '<animateMotion dur="6.5s" begin="' + b + '" repeatCount="indefinite" path="' + NL_PATH + '"/>' +
+    var env = function (b, path, fill, stroke) { return '<g opacity="0"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="4" fill="' + fill + '"/><path d="M2 3 L19 15 L36 3" fill="none" stroke="' + stroke + '" stroke-width="2.4" stroke-linejoin="round"/></g>' +
+      '<animateMotion dur="6.5s" begin="' + b + '" repeatCount="indefinite" path="' + path + '"/>' +
       '<animate attributeName="opacity" dur="6.5s" begin="' + b + '" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>'; };
+    var go = function (b) { return env(b, NL_PATH, '#e6f0ff', '#4a86c9'); }, back = function (b) { return env(b, NL_BACK, '#fff1dc', '#d9892b'); };
+    var arrow = function (path, x, y, rot, col) { return '<polygon points="0,-9 16,0 0,9" fill="' + col + '" transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"/>'; };
     return '<svg class="nl" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + alt + '">' +
       '<image href="images/pic-newsletter.jpg" width="1600" height="300" style="filter:hue-rotate(190deg) saturate(1.4)"/>' +
       '<defs><filter id="nlglow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>' +
@@ -319,12 +322,16 @@
       '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="#fff3b0" stroke="#fff3b0" stroke-width="9" stroke-linejoin="round" filter="url(#nlglow)" opacity=".2" style="font-family:inherit;letter-spacing:-1px">삼성SDI<animate attributeName="opacity" values=".2;1;.2" dur="7s" repeatCount="indefinite"/></text>' +
       '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="url(#nlsweep)" style="font-family:inherit;letter-spacing:-1px">삼성SDI</text>' +
       '<path d="' + NL_PATH + '" fill="none" stroke="#4fa3ff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".75"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1.6s" repeatCount="indefinite"/></path>' +
-      env('0s') + env('-2.2s') + env('-4.3s') +
+      '<path d="' + NL_BACK + '" fill="none" stroke="#ffb45c" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".8"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1.6s" repeatCount="indefinite"/></path>' +
+      arrow(NL_PATH, 1154, 143, 24, '#4fa3ff') + arrow(NL_BACK, 424, 152, 204, '#ffb45c') +
+      go('0s') + go('-2.2s') + go('-4.3s') + back('-1.1s') + back('-3.3s') + back('-5.4s') +
       '<g opacity="0"><polygon points="26,0 -18,-13 -8,0 -18,13" fill="#a9d4ff"/><polygon points="-8,0 -18,13 -2,7" fill="#4a86c9"/>' +
       '<animateMotion dur="6.5s" begin="-1.1s" repeatCount="indefinite" rotate="auto" path="' + NL_PATH + '"/>' +
       '<animate attributeName="opacity" dur="6.5s" begin="-1.1s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>' +
-      '</svg>';
-  }  function addAside(el, title) {
+      '<g opacity="0"><polygon points="26,0 -18,-13 -8,0 -18,13" fill="#ffd9a3"/><polygon points="-8,0 -18,13 -2,7" fill="#d9892b"/>' +
+      '<animateMotion dur="6.5s" begin="-4.3s" repeatCount="indefinite" rotate="auto" path="' + NL_BACK + '"/>' +
+      '<animate attributeName="opacity" dur="6.5s" begin="-4.3s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>' +
+      '</svg>';  }  function addAside(el, title) {
     var pic = picFor(title); if (!pic) return false;
     var pn = $('.panels', el); if (el._parts.some(function (p) { return p.t === 'raw'; })) return false;
     var oldCls = pn.className;
