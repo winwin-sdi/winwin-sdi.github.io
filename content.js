@@ -1,4 +1,4 @@
-﻿/* 삼성SDI 상생협력 프로그램 — 콘텐츠 데이터
+/* 삼성SDI 상생협력 프로그램 — 콘텐츠 데이터
    문구를 고칠 때는 이 파일만 수정하면 된다. 화면 그리기는 render.js 가 담당한다.
    * 값은 HTML 이므로 <strong>, <br> 등을 쓸 수 있다. (신뢰할 수 있는 내부 콘텐츠 전용)
    * 카드 = head(아이콘·제목·부제) + parts(desc 설명 / box 박스 / tags 하단 태그 / raw 기타) */
@@ -243,7 +243,7 @@ window.CONTENT = {
                 },
                 {
                   t: "raw",
-                  html: "<div class=\"pdf-embed\"><iframe src=\"docs/innovation-intro.pdf#view=Fit&pagemode=none\" title=\"혁신활동 소개 자료 (PDF)\" loading=\"lazy\"></iframe><a href=\"docs/innovation-intro.pdf\" target=\"_blank\" rel=\"noopener\">PDF 새 창에서 열기 ↗</a></div>"
+                  html: "<div class=\"pdf-embed\" data-dir=\"docs/innovation-intro\" data-n=\"16\" data-p=\"1\"><div class=\"pv-stage\"><img src=\"docs/innovation-intro/p01.jpg\" alt=\"혁신활동 소개 자료 1쪽\" onclick=\"pdfNav(this,1)\"></div><div class=\"pv-bar\"><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,-1)\">‹ 이전</button><span class=\"pv-c\">1 / 16</span><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,1)\">다음 ›</button></div></div>"
                 },
                 {
                   t: "tags",
@@ -1096,4 +1096,18 @@ window.CONTENT = {
       ]
     }
   ]
+};
+
+/* 혁신활동 소개 자료(PDF를 쪽별 이미지로 변환): 브라우저의 PDF 뷰어 설정과 무관하게 모든 브라우저에서 보이도록 이미지로 넘겨 본다 */
+window.pdfNav = function (el, d) {
+  var box = el.closest('.pdf-embed'); if (!box) return;
+  var n = +box.getAttribute('data-n'), p = +box.getAttribute('data-p') + d;
+  if (p < 1) p = 1; if (p > n) p = n;
+  box.setAttribute('data-p', p);
+  var img = box.querySelector('img');
+  img.src = box.getAttribute('data-dir') + '/p' + (p < 10 ? '0' : '') + p + '.jpg';
+  img.alt = '혁신활동 소개 자료 ' + p + '쪽';
+  box.querySelector('.pv-c').textContent = p + ' / ' + n;
+  var b = box.querySelectorAll('.pv-b'); b[0].disabled = p <= 1; b[1].disabled = p >= n;
+  if (el.blur) el.blur();   // 단추에 포커스가 남아 Enter·Space가 슬라이드 이동과 겹치지 않게
 };
