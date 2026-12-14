@@ -128,6 +128,7 @@ em{font-style:normal;color:var(--blue)}
 .panels.roomy .panel p{font-size:var(--rf,36px)}
 .panels.roomy .panel>h3{font-size:calc(var(--rf,36px) + 8px)}
 .panels.roomy .panel li.note{font-size:30px}
+.aside svg.nl{position:absolute;inset:0;width:100%;height:100%;display:block;filter:saturate(.55) contrast(1.04)}
 .aside img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(1.04)}
 .aside::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(11,31,77,.30),rgba(29,79,215,.22));mix-blend-mode:multiply}
 .panels.c1{grid-template-columns:1fr}
@@ -421,6 +422,8 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
   animation:halo-loop 3.4s ease-in-out infinite;
 }
+/* 다크 테마는 화면 전용(@media screen). 인쇄·PDF 출력은 흰 배경 기본 테마로 나가 잉크를 아낀다 */
+@media screen{
 /* ───────── 다크 테마: 검정 배경 + 흰색·금색 글자 ───────── */
 :root{
   --bg:#000; --card:#0e0e11; --tint:#191610; --line:#3d3622;
@@ -473,4 +476,22 @@ html,body{background:#000}
   0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(236,214,160,0))}
   50%{filter:drop-shadow(0 0 14px rgba(236,214,160,.55))}
   100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(236,214,160,0))}
+}
+}
+
+/* ───────── 인쇄·PDF 전용: 진한 배경 쪽(표지·장 표지·마무리)도 흰 배경으로 → 잉크 절약 ───────── */
+@media print{
+  .s-intro,.s-chap,.s-end{background:#fff!important;color:#0b1d4f!important}
+  .s-intro h1,.s-chap h2,.s-end h2,.s-end .cbox,.s-chap .bn{color:#0b1d4f!important;--tc:#0b1d4f}
+  .s-intro h1 em{color:var(--blue)!important}
+  .s-intro p.lead,.s-chap .desc,.s-end p{color:#2b3a5e!important}
+  .s-intro .badge{border-color:#9db4e8!important;color:#0b1d4f!important}
+  .s-intro .sl-no,.s-intro .sl-cont,.s-chap .sl-no,.s-chap .sl-cont,.s-end .sl-no,.s-end .sl-cont{color:#6b7a99!important}
+  .s-chap .sl-sec{background:#eef3ff!important;border-color:#9db4e8!important;color:#0b1d4f!important}
+  .s-chap .ch-lab{color:var(--blue)!important}
+  .s-chap .ctag{background:#f3f6ff!important;color:#0b1d4f!important;border:1px solid #c9d6f5!important}
+  .s-chap .ctag i{background:var(--blue)!important;color:#fff!important}
+  .s-intro h1,.s-chap h2,.s-end h2{background-image:none!important;-webkit-text-fill-color:#0b1d4f!important}
+  .s-intro h1 em{-webkit-text-fill-color:var(--blue)!important}
+  .aside svg.nl{filter:invert(1) hue-rotate(180deg)!important}
 }
