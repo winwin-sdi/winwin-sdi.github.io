@@ -300,7 +300,7 @@
     [/대금지급조건/, 'pic-payterm.jpg', '대금 지급 업무 책상', '50% 40%'],
     [/상생결제/, 'pic-card.jpg', '카드 결제 단말기', '40% 45%'],
     [/계측기/, 'pic-caliper.jpg', '정밀 측정 기기', '50% 62%'],
-    [/소통채널/, 'pic-videocall.jpg', '화상 회의', '50% 50%'],
+    [/소통채널/, 'pic-newsletter.jpg', '협력사에 소식지를 보내는 모습(일러스트)', '50% 50%'],
     [/구매상담회/, 'purchase-meeting-2.jpg', '대·중소기업 구매상담회 전경', '50% 50%'],
     [/A-DAY|제품전시/, 'pic-applause.jpg', '협력사에 대한 감사의 박수', '55% 40%']
   ];
@@ -319,7 +319,7 @@
       pn.className = oldCls; fig.className = 'aside wide';
       var used = fillOf(el) / 100 * pn.clientHeight, room = pn.clientHeight - used - 32;
       if (room < 190) { pn.removeChild(fig); return false; }
-      fig.style.height = Math.min(room, 360) + 'px'; fig.firstChild.style.objectPosition = '50% 40%';
+      fig.style.height = Math.min(room, 360) + 'px'; fig.firstChild.style.objectPosition = pic[1] === 'pic-network.jpg' ? '50% 24%' : '50% 40%';
       if (overflows(el)) { pn.removeChild(fig); return false; }
     }
     return true;
