@@ -5,6 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>삼성SDI 상생협력 프로그램 — 발표 모드 v2 (고정 캔버스)</title>
 <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* 새 버전 자동 반영: 처음 열 때(또는 배포 버전이 바뀐 뒤 처음 열 때) 옛 캐시를 비우고 Ctrl+F5와 같이 한 번 새로 불러온다 */
+(function(){
+  if(!/^https?:$/.test(location.protocol)||!window.fetch||!window.caches) return;
+  var KEY='sdi-winwin-ver', FLAG='sdi-winwin-refreshed';
+  fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
+    var m=t.match(/CACHE_NAME\s*=\s*'([^']+)'/); if(!m) return; var v=m[1], cur=null;
+    try{cur=localStorage.getItem(KEY);}catch(e){}
+    if(cur===v) return;
+    try{ if(sessionStorage.getItem(FLAG)===v) return; sessionStorage.setItem(FLAG,v); }catch(e){}
+    try{localStorage.setItem(KEY,v);}catch(e){}
+    return caches.keys().then(function(keys){
+      if(!keys.length && cur===null) return;                       // 처음 방문이라 옛 내용이 없으면 새로고침 불필요
+      return Promise.all(keys.map(function(k){return caches.open(k).then(function(c){return c.keys();});})).then(function(lists){
+        var urls={}; lists.forEach(function(l){l.forEach(function(rq){urls[rq.url]=1;});}); urls[location.href.split('#')[0]]=1;
+        return Promise.all(Object.keys(urls).map(function(u){return fetch(u,{cache:'reload'}).catch(function(){});}));  // 브라우저 HTTP 캐시까지 갱신
+      }).then(function(){return Promise.all(keys.map(function(k){return caches.delete(k);}));})
+        .then(function(){return navigator.serviceWorker?navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}):0;})
+        .then(function(){location.reload();});
+    });
+  }).catch(function(){});
+})();
+</script>
 <link rel="stylesheet" href="slides2.css">
 </head>
 <body>
