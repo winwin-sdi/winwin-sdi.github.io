@@ -275,8 +275,8 @@ body.idle #hud{opacity:0;pointer-events:none}
 .panel.raw p{text-align:center}
 /* PDF 삽입(혁신활동 소개 자료) */
 .panel.raw>.pdf-embed{display:block;height:auto}
-.pdf-embed .pv-stage{flex:none;display:flex;justify-content:center;align-items:center;height:710px}   /* 이미지가 아직 로드되기 전에도 높이를 확보해 슬라이드 배치 계산이 맞도록 */
-.pdf-embed .pv-stage img{display:block;max-height:710px!important;height:710px;border:1px solid #d5dbe6;border-radius:8px;background:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(11,29,79,.08)}
+.pdf-embed .pv-stage{flex:none;display:flex;justify-content:center;align-items:center;height:900px}   /* 이미지가 아직 로드되기 전에도 높이를 확보해 슬라이드 배치 계산이 맞도록 */
+.pdf-embed .pv-stage img{display:block;max-height:900px!important;height:900px;border:1px solid #d5dbe6;border-radius:8px;background:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(11,29,79,.08)}
 .pdf-embed .pv-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:22px;margin-top:14px;font-size:24px;color:#0b1d4f}
 .pdf-embed .pv-b{font:inherit;font-weight:700;padding:8px 22px;border:1px solid #c6d4f0;border-radius:999px;background:#eaf0ff;color:#1d4ed8;cursor:pointer}
 .pdf-embed .pv-b:disabled{opacity:.35;cursor:default}
@@ -328,3 +328,12 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
 .sl-body:has(.pdf-embed) .panels{margin-top:12px}
 .panel.raw:has(.pdf-embed){padding:14px 24px}
 .pdf-embed .pv-bar{margin-top:8px}
+
+/* 혁신활동 소개 자료: 자료와 쪽 넘김 버튼만 화면 전체에 */
+.slide:has(.pdf-embed){padding:12px 40px 0}
+.slide:has(.pdf-embed)>.sl-top{display:none}
+.slide:has(.pdf-embed) .sl-body{padding-top:0}
+.slide:has(.pdf-embed) .panels{margin-top:0}
+.slide:has(.pdf-embed) .panel.raw{background:none;border:0;box-shadow:none;padding:0}
+
+.slide:has(.pdf-embed) .pv-bar{position:absolute;right:48px;bottom:120px;margin:0;gap:14px;font-size:22px;padding:10px 16px;background:rgba(255,255,255,.95);border:1px solid #d5dbe6;border-radius:999px;box-shadow:0 2px 10px rgba(11,29,79,.12)}
