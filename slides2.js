@@ -679,7 +679,9 @@
   var boot = document.getElementById('boot'); boot && boot.parentNode.removeChild(boot);
   function begin(e) {
     window.removeEventListener('keydown', begin, true); st.removeEventListener('click', begin);
-    st.parentNode && st.parentNode.removeChild(st);
+    var gone = false; function fade() { if (gone) return; gone = true; fit(); st.classList.add('out'); setTimeout(function () { st.parentNode && st.parentNode.removeChild(st); }, 700); }
+    document.addEventListener('fullscreenchange', function () { setTimeout(fade, 350); }, { once: true });
+    setTimeout(fade, 900);   // 전체화면이 안 켜지는 환경에서도 부드럽게 넘어가도록
     if (!document.fullscreenElement && document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen().then(function () { try { screen.orientation.lock('landscape').catch(function () { }); } catch (y) { } }).catch(function () { }); } catch (x) { } }
     try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(function () { }); } catch (z) { }
     if (e && e.type === 'keydown') { e.preventDefault(); e.stopImmediatePropagation(); }
