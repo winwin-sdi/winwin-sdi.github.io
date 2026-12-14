@@ -139,6 +139,7 @@ em{font-style:normal;color:var(--blue)}
 .panel.warn{border-top-color:var(--accent)}
 .panel.warn>h3{color:var(--accent)}
 .panel.warn li::before{background:var(--accent)}
+.panel.plain li{padding-left:0}.panel.plain li::before{display:none}
 .panel li.note{padding-left:0;font-size:28px;line-height:1.5;color:var(--mute)}
 .panel li.note::before{display:none}
 .panel li.note>i{font-style:normal;font-weight:900;color:var(--accent);margin-right:8px}

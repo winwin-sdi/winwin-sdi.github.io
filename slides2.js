@@ -242,7 +242,7 @@
     }
     if (p.html && /flow-infographic|class="flow"/.test(p.html)) p = Object.assign({}, p, { html: hflow(p.html) });
     var inner = p.items ? '<ul class="pbl">' + p.items.map(noteLi).join('') + '</ul>' : fx(p.html || '').replace(/<li>(\s*)\*\s*([^<]*)/g, '<li class="note"><i>※</i>$2');
-    var warn = /주의|유의|예외|제외|필수/.test(p.title || '') ? ' warn' : '';   // 주의·예외 박스는 보조색(주황)
+    var warn = /주의|유의|예외|제외|필수/.test(p.title || '') ? ' warn' : ''; if (p.plain) warn += ' plain';   // 주의·예외 박스는 보조색(주황)
     return '<div class="panel' + warn + '"><h3>' + fx(p.title) + '</h3>' + inner + '</div>';
   }
   function isWide(p) { return p.t === 'raw' || (p.html && /flow-infographic|class="flow"|tbl|<table|photo-grid|<img/.test(p.html)); }

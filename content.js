@@ -223,7 +223,8 @@ window.CONTENT = {
                 },
                 {
                   t: "box",
-                  title: "7개 컨설팅 테마 (전체)",
+                  title: "7개 컨설팅 테마",
+                  plain: true,
                   items: [
                     "<strong>① 제조 생산성 혁신:</strong> 생산(5S3정), 설비(8계통), 물류(SCM)",
                     "<strong>② 원가 절감형 과제:</strong> 질적 개선을 위한 VE혁신 과제",
