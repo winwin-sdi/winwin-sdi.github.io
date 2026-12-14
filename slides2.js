@@ -48,7 +48,7 @@
     (all['우수협력사 시상'] || []).forEach(function (c) {
       c.head.key.v = '경쟁력 우수 협력사 시상';
       c.head.key.l = '동반성장·혁신활동에 기여한 협력사에 감사패·시상금 수여 · 삼성SDI A-DAY에서 시상';
-      c.parts.forEach(function (p) { if (p.t === 'desc') p.html = '동반성장·혁신활동에 적극 참여하고 경쟁력 향상에 기여한 협력사에 감사를 표하는 제도'; });
+      c.parts.forEach(function (p) { if (p.t === 'desc') p.html = '동반성장·혁신활동에 적극 참여하고 경쟁력 향상에 기여한 협력사에 감사를 표하고, 동반성장 Partnership을 강화하여 WIN-WIN의 경영환경을 만드는 제도'; });
     });    // 구매상담회: "연 10회 이상 참여" → "중소기업 판로개척"
     (all['구매상담회'] || []).forEach(function (c) { c.parts = c.parts.filter(function (p) { return !(p.t === 'raw' && /photo-grid|구매상담회 현장 \(좌\)/.test(p.html || '')); }); c.head.key.v = '중소기업 판로개척'; c.head.key.l = c.head.key.l.replace('외부 기관', '대·중소 협력재단').replace('삼성관계사 · ', '삼성관계사, ').replace('주최 구매상담회', '주관 구매상담회'); });
     // 성과공유제도: 핵심 문구 "5단계 절차" 대신 "현물지원" (아래 설명 줄은 그대로)
@@ -119,8 +119,8 @@
     }).join('');
     var el = newSlide('s-intro', '홈', '');
     body(el).innerHTML = '<div class="badge">삼성SDI 상생협력 프로그램</div>' +
-      '<h1>협력사와<br><em>함께 성장합니다</em></h1>' +
-      '<p class="lead">금융지원, 역량향상, 기술지원, 준법경영, 소통, 교육·채용 등<br>삼성SDI가 협력사에 제공하는 상생협력 프로그램을 안내합니다.</p>' +
+      '<h1>함께 성장하여<br><em>미래를 선도합니다</em></h1>' +
+      '<p class="lead">상생협력을 통한 글로벌 Top Tier로 동반 성장.<br>협력사와 동반 성장하는 상생협력 생태계를 조성합니다.</p>' +
       '<div class="stats">' + stats + '</div>';
     push(el, { sec: '홈', kind: 'intro' });
   })();
@@ -162,7 +162,7 @@
     var cc = $$('.cc', parse(S.cg)).map(function (c, i) {
       return '<div class="col"><div class="ico">' + ico($('.ci', c).innerHTML) + '</div><h3>' + txt($('h3', c)) + '</h3><p>' + txt($('p', c)) + '</p>' + PH(['val-fair', 'val-growth', 'val-sustain'][i], ['공정한 거래: 악수', '경쟁력 강화: 상승 계단', '지속가능 성장: 새싹'][i], ['50% 40%', '50% 42%', '55% 50%'][i]) + '</div>';
     }).join('');
-    body(el).innerHTML = '<div class="t-l">세 가지 <em>핵심 가치</em></div><p class="t-b" style="margin-top:10px;color:var(--mute)">삼성SDI가 협력사와 거래할 때 지키는 세 가지 원칙입니다.</p><div class="cols3">' + cc + '</div>';
+    body(el).innerHTML = '<div class="t-l">세 가지 <em>핵심 가치</em></div><p class="t-b" style="margin-top:10px;color:var(--mute)">삼성SDI가 협력사에게 드리는 변함없는 약속입니다.</p><div class="cols3">' + cc + '</div>';
     push(el, { sec: '핵심가치', kind: 'values' });
 
     var ILL2 = [
@@ -188,12 +188,12 @@
       return '<div class="col"><div class="ico">' + ico($('.fwi', c).innerHTML) + '</div><h3>' + txt($('h3', c)) + '</h3><ul>' + items + '</ul>' + PH(['axis-train', 'axis-fair', 'axis-sustain'][i], ['협력사 경쟁력 강화: 교육', '공정거래 준수: 악수', '지속성장 기반확보: 새싹'][i], ['40% 40%', '50% 45%', '50% 50%'][i]) + '</div>';
     }).join('');
     var el2 = newSlide('', '추진체계', '');
-    body(el2).innerHTML = '<div class="t-l">상생협력 <em>추진체계</em></div><p class="t-b" style="margin-top:10px;color:var(--mute)">상생협력은 세 가지 축으로 추진합니다.</p><div class="cols3">' + axes + '</div>';
+    body(el2).innerHTML = '<div class="t-l">상생협력 <em>추진체계</em></div><p class="t-b" style="margin-top:10px;color:var(--mute)">협력사와 동반 성장하는 상생협력 생태계를 세 축으로 추진합니다.</p><div class="cols3">' + axes + '</div>';
     push(el2, { sec: '추진체계', kind: 'axes' });
 
     var tl = $$('.tlc', parse(S.tlg)).map(function (c, i) {
       var items = $$('li', c).map(function (l) { return '<li>' + txt(l) + '</li>'; }).join('');
-      return '<div class="col"><div class="ph">' + txt($('.tlph', c)) + '</div><h3>' + txt($('.tlnm', c)) + '</h3><div class="pr">' + txt($('.tlpr', c)) + '</div><ul>' + items + '</ul>' + PH(['phase-1', 'phase-2', 'phase-3'][i], ['기반조성: 제조 현장', '활성화: 컨설팅·성과 점검', '고도화: 글로벌 협업'][i], ['50% 55%', '40% 40%', '50% 35%'][i]) + '</div>';
+      return '<div class="col"><div class="ph">' + txt($('.tlph', c)) + '</div><h3>' + txt($('.tlnm', c)) + '</h3><div class="pr">' + txt($('.tlpr', c)) + '</div><ul>' + items + '</ul>' + PH(['phase-1', 'phase-2', 'phase-3'][i], ['기반조성: 제조 현장', '활성화: 컨설팅·성과 점검', '고도화: 업무 시스템·대시보드 점검'][i], ['50% 55%', '40% 40%', '30% 45%'][i]) + '</div>';
     }).join('');
     var el3 = newSlide('', '추진체계', '활동 경과');
     body(el3).innerHTML = '<div class="t-l">상생협력 <em>활동 경과</em></div><div class="cols3 tlc3">' + tl + '</div>';
@@ -469,7 +469,7 @@
   (function () {
     var d = parse(S.contact);
     var el = newSlide('s-end', '마무리', '');
-    var endH = $('h2', d).innerHTML.replace('여러분의 성장이', '협력사의 성장이 곧') + '<br><span style="color:#8fb5ff">계속 지원하겠습니다</span>';   // 마무리 문구
+    var endH = $('h2', d).innerHTML.replace('여러분의 성장이', '협력사의 성장이 곧') + '<br><span style="color:#8fb5ff">앞으로도 적극 지원하겠습니다</span>';   // 마무리 문구
     body(el).innerHTML = '<h2>' + endH + '</h2><p>' + txt($('p', d)) + '</p><div class="cbox">' + txt($('.cbox', d)) + '</div>';
     push(el, { sec: '마무리', kind: 'end' });
   })();
