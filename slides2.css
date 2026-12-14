@@ -403,7 +403,7 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
   background-image:linear-gradient(100deg,var(--tc) 0 38%,var(--th) 50%,var(--tc) 62% 100%);
   background-size:250% 100%;background-repeat:no-repeat;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:halo-sweep 4.6s ease-in-out .35s infinite both;
+  animation:halo-sweep 7s ease-in-out .35s infinite both;
 }
 .slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{--tc:#fff;--th:#b9d6ff}
 @media print{.slide .t-l,.slide .dt-title h2,.slide .ov-head h2,.slide.s-intro h1,.slide.s-chap h2,.slide.s-end h2{animation:none!important;filter:none!important;background-position:0 0!important}}
@@ -420,7 +420,7 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
   background-image:linear-gradient(100deg,#fff 0 38%,#9ec5ff 50%,#fff 62% 100%);
   background-size:250% 100%;background-repeat:no-repeat;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:halo-loop 5.4s ease-in-out infinite;
+  animation:halo-loop 8s ease-in-out infinite;
 }
 /* 다크 테마는 화면 전용(@media screen). 인쇄·PDF 출력은 흰 배경 기본 테마로 나가 잉크를 아낀다 */
 @media screen{
