@@ -656,7 +656,7 @@ window.CONTENT = {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"/><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"/><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"/><path d=\"M2 20h20\"/></svg>",
                 title: "납품대금연동제",
                 sub: "원자재가 변동 리스크 완화",
-                key: { v: "납품대금의 10% 이상", l: "주요 원재료 및 에너지 경비 기준 · 1억원 초과 & 90일 이상 계약은 연동약정 체결" }
+                key: { v: "납품대금의 10% 이상", l: "주요 원재료 및 에너지 경비 기준 · 1억원 초과이고 90일 이상이면 연동약정 체결" }
               },
               parts: [
                 {
@@ -676,7 +676,7 @@ window.CONTENT = {
                   t: "box",
                   style: "margin-top:.1rem",
                   title: "4단계 적용 프로세스",
-                  html: "<div class=\"flow-infographic\"> <div class=\"fi-step\"><div class=\"fi-step-num\">1</div>1단계<br>거래유형 확인<br>(수탁·위탁거래 해당)</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">2</div>2단계<br>주요 원재료 또는<br>주요 에너지 경비<br>(납품대금 10% 이상)</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">3</div>3단계<br>연동약정 체결 의무<br>(1억원 초과 & 90일 이상)</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">4</div>4단계<br>기준지표·조정요건<br>협의 후 연동약정 체결</div> </div> <ul class=\"pbl\" style=\"margin-top:.6rem\"> <li>단순구매·위탁판매는 수·위탁거래에서 제외</li> <li>소액계약 또는 단기계약: 연동약정 체결 의무에서 예외</li> <li>수탁기업과 위탁기업의 합의하에 미연동약정 체결 가능 (* 미연동 취지와 사유를 반드시 명기)</li> </ul>"
+                  html: "<div class=\"flow-infographic\"> <div class=\"fi-step\"><div class=\"fi-step-num\">1</div>1단계<br>거래유형 확인<br>(수탁·위탁거래 해당)</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">2</div>2단계<br>주요 원재료 또는<br>주요 에너지 경비<br>(납품대금 10% 이상)</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">3</div>3단계<br>연동약정 체결 의무<br>(1억원 초과이고 90일 이상)</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">4</div>4단계<br>기준지표·조정요건<br>협의 후 연동약정 체결</div> </div> <ul class=\"pbl\" style=\"margin-top:.6rem\"> <li>단순구매·위탁판매는 수·위탁거래에서 제외</li> <li>소액계약 또는 단기계약: 연동약정 체결 의무에서 예외</li> <li>수탁기업과 위탁기업의 합의하에 미연동약정 체결 가능 (* 미연동 취지와 사유를 반드시 명기)</li> </ul>"
                 },
                 {
                   t: "tags",
