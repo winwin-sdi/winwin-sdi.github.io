@@ -424,58 +424,58 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
 }
 /* 다크 테마는 화면 전용(@media screen). 인쇄·PDF 출력은 흰 배경 기본 테마로 나가 잉크를 아낀다 */
 @media screen{
-/* ───────── 다크 테마: 검정 배경 + 흰색·민트 글자 ───────── */
+/* ───────── 다크 테마: 검정 배경 + 흰색·블루 글자 ───────── */
 :root{
-  --bg:#04141a; --card:#0a2128; --tint:#0f2f38; --line:#1f5560;
-  --blue:#2ee6c8;            /* 강조(민트): 칩·테두리·아이콘·em */
+  --bg:#060d24; --card:#0d1a3d; --tint:#12275a; --line:#2a4a8f;
+  --blue:#4fa3ff;            /* 강조(블루): 칩·테두리·아이콘·em */
   --navy:#ffffff;            /* 제목: 흰색 */
-  --ink:#e8fbf7; --mute:#94c4bb;
+  --ink:#eaf2ff; --mute:#9db4dd;
   --accent:#f2a950; --accent-bg:#2a1d08; --accent-line:#6b4a1c;
 }
-html,body{background:#04141a}
+html,body{background:#060d24}
 .slide{background:var(--bg)}
-.s-intro,.s-end{background:linear-gradient(135deg,#04141a 0%,#0b3a42 100%)}
-.s-chap{background:linear-gradient(135deg,#04141a 0%,#0b3a42 100%)}
-#boot,#start{background:linear-gradient(135deg,#04141a,#0b3a42)}
-.s-intro h1 em{color:#b4f7ec}
-.stat{border-top-color:#2ee6c8}
-.chnum{color:#2ee6c8}
-.s-chap .ch-lab{color:#2ee6c8}
-.s-chap .bn{color:#b4f7ec}
-.ctag{background:#2ee6c8;color:#02201a}
-.ctag:hover{background:#b4f7ec}
-.s-chap .ctag i,.hs>i,.vs>i,.fi-step-num{color:#02201a}
-.ov-agenda>span{background:#0b3a42;color:#fff}
-.hflow.n2 .hs em{background:#0b3a42}
-.hs::before{background:#2f8a91}
-.hs>i{box-shadow:0 0 0 8px #04141a}
-.key{background:linear-gradient(135deg,#0b3a42 0%,#16505a 100%);border:2px solid #2f8a91;color:#fff}
-.key b{color:#b4f7ec}
+.s-intro,.s-end{background:linear-gradient(135deg,#060d24 0%,#0f2a66 100%)}
+.s-chap{background:linear-gradient(135deg,#060d24 0%,#0f2a66 100%)}
+#boot,#start{background:linear-gradient(135deg,#060d24,#0f2a66)}
+.s-intro h1 em{color:#b5d9ff}
+.stat{border-top-color:#4fa3ff}
+.chnum{color:#4fa3ff}
+.s-chap .ch-lab{color:#4fa3ff}
+.s-chap .bn{color:#b5d9ff}
+.ctag{background:#4fa3ff;color:#031026}
+.ctag:hover{background:#b5d9ff}
+.s-chap .ctag i,.hs>i,.vs>i,.fi-step-num{color:#031026}
+.ov-agenda>span{background:#0f2a66;color:#fff}
+.hflow.n2 .hs em{background:#0f2a66}
+.hs::before{background:#3d62b0}
+.hs>i{box-shadow:0 0 0 8px #060d24}
+.key{background:linear-gradient(135deg,#0f2a66 0%,#1b3a7a 100%);border:2px solid #3d62b0;color:#fff}
+.key b{color:#b5d9ff}
 .dt-title .mini svg,.ov-ico svg,.ov-wm svg{stroke:var(--blue)}
 .panel{box-shadow:0 2px 4px rgba(0,0,0,.6),0 14px 36px rgba(0,0,0,.7)}
-.slide:has(.pdf-embed) .pv-bar{background:rgba(20,17,9,.96);border:1px solid #2f8a91;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.slide:has(.pdf-embed) .pv-bar{background:rgba(20,17,9,.96);border:1px solid #3d62b0;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.6)}
 .slide:has(.pdf-embed) .pv-c{color:#fff}
-.slide:has(.pdf-embed) .pv-b{background:#0f434c;border-color:#2f8a91;color:#b4f7ec}
-.slide:has(.pdf-embed) .pv-b:not(:disabled):hover{background:#2ee6c8;border-color:#2ee6c8;color:#02201a}
-.pdf-embed .pv-stage img{border-color:#1f5560;box-shadow:0 2px 14px rgba(0,0,0,.7)}
-/* 제목 후광: 청록빛으로 흐른다 */
-.slide.on.halo .dt-title h2,.slide.on.halo .ov-head h2,.slide.on.halo .t-l,.slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{--th:#b4f7ec}
+.slide:has(.pdf-embed) .pv-b{background:#14306e;border-color:#3d62b0;color:#b5d9ff}
+.slide:has(.pdf-embed) .pv-b:not(:disabled):hover{background:#4fa3ff;border-color:#4fa3ff;color:#031026}
+.pdf-embed .pv-stage img{border-color:#2a4a8f;box-shadow:0 2px 14px rgba(0,0,0,.7)}
+/* 제목 후광: 푸른빛으로 흐른다 */
+.slide.on.halo .dt-title h2,.slide.on.halo .ov-head h2,.slide.on.halo .t-l,.slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{--th:#b5d9ff}
 @keyframes halo-sweep{
-  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(46,230,200,0))}
-  45%{filter:drop-shadow(0 0 14px rgba(46,230,200,.55))}
-  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(46,230,200,0))}
+  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(79,163,255,0))}
+  45%{filter:drop-shadow(0 0 14px rgba(79,163,255,.55))}
+  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(79,163,255,0))}
 }
 @keyframes halo-loop{
-  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(46,230,200,0))}
-  50%{filter:drop-shadow(0 0 16px rgba(46,230,200,.7))}
-  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(46,230,200,0))}
+  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(79,163,255,0))}
+  50%{filter:drop-shadow(0 0 16px rgba(79,163,255,.7))}
+  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(79,163,255,0))}
 }
-#start h1{background-image:linear-gradient(100deg,#fff 0 38%,#b4f7ec 50%,#fff 62% 100%)}
+#start h1{background-image:linear-gradient(100deg,#fff 0 38%,#b5d9ff 50%,#fff 62% 100%)}
 /* 후광: 다음 쪽으로 넘어갈 때까지 쉬지 않고 계속 반복 */
 @keyframes halo-sweep{
-  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(46,230,200,0))}
-  50%{filter:drop-shadow(0 0 14px rgba(46,230,200,.55))}
-  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(46,230,200,0))}
+  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(79,163,255,0))}
+  50%{filter:drop-shadow(0 0 14px rgba(79,163,255,.55))}
+  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(79,163,255,0))}
 }
 }
 

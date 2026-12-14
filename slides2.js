@@ -308,19 +308,19 @@
   // 양방향 소통채널 일러스트: 편지와 종이비행기가 협력사로 계속 날아가는 반복 애니메이션(SVG)
   var NL_PATH = 'M424 134 Q789 -18 1154 143';
   function nlSvg(alt) {
-    var env = function (b) { return '<g opacity="0"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="4" fill="#e0fbf6"/><path d="M2 3 L19 15 L36 3" fill="none" stroke="#1fa88f" stroke-width="2.4" stroke-linejoin="round"/></g>' +
+    var env = function (b) { return '<g opacity="0"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="4" fill="#e6f0ff"/><path d="M2 3 L19 15 L36 3" fill="none" stroke="#4a86c9" stroke-width="2.4" stroke-linejoin="round"/></g>' +
       '<animateMotion dur="6.5s" begin="' + b + '" repeatCount="indefinite" path="' + NL_PATH + '"/>' +
       '<animate attributeName="opacity" dur="6.5s" begin="' + b + '" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>'; };
     return '<svg class="nl" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + alt + '">' +
-      '<image href="images/pic-newsletter.jpg" width="1600" height="300" style="filter:hue-rotate(130deg) saturate(1.5)"/>' +
+      '<image href="images/pic-newsletter.jpg" width="1600" height="300" style="filter:hue-rotate(190deg) saturate(1.4)"/>' +
       '<defs><filter id="nlglow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>' +
-      '<linearGradient id="nlsweep" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#e8fbf7"/><stop offset=".38" stop-color="#e8fbf7"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".62" stop-color="#e8fbf7"/><stop offset="1" stop-color="#e8fbf7"/>' +
+      '<linearGradient id="nlsweep" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#eaf2ff"/><stop offset=".38" stop-color="#eaf2ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".62" stop-color="#eaf2ff"/><stop offset="1" stop-color="#eaf2ff"/>' +
       '<animateTransform attributeName="gradientTransform" type="translate" from="-260 0" to="260 0" dur="2.7s" repeatCount="indefinite"/></linearGradient></defs>' +
-      '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="#b4f7ec" stroke="#b4f7ec" stroke-width="9" stroke-linejoin="round" filter="url(#nlglow)" opacity=".2" style="font-family:inherit;letter-spacing:-1px">삼성SDI<animate attributeName="opacity" values=".2;1;.2" dur="2.7s" repeatCount="indefinite"/></text>' +
+      '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="#b5d9ff" stroke="#b5d9ff" stroke-width="9" stroke-linejoin="round" filter="url(#nlglow)" opacity=".2" style="font-family:inherit;letter-spacing:-1px">삼성SDI<animate attributeName="opacity" values=".2;1;.2" dur="2.7s" repeatCount="indefinite"/></text>' +
       '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="url(#nlsweep)" style="font-family:inherit;letter-spacing:-1px">삼성SDI</text>' +
-      '<path d="' + NL_PATH + '" fill="none" stroke="#2ee6c8" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".75"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1.6s" repeatCount="indefinite"/></path>' +
+      '<path d="' + NL_PATH + '" fill="none" stroke="#4fa3ff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".75"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1.6s" repeatCount="indefinite"/></path>' +
       env('0s') + env('-2.2s') + env('-4.3s') +
-      '<g opacity="0"><polygon points="26,0 -18,-13 -8,0 -18,13" fill="#a6f5e6"/><polygon points="-8,0 -18,13 -2,7" fill="#1fa88f"/>' +
+      '<g opacity="0"><polygon points="26,0 -18,-13 -8,0 -18,13" fill="#a9d4ff"/><polygon points="-8,0 -18,13 -2,7" fill="#4a86c9"/>' +
       '<animateMotion dur="6.5s" begin="-1.1s" repeatCount="indefinite" rotate="auto" path="' + NL_PATH + '"/>' +
       '<animate attributeName="opacity" dur="6.5s" begin="-1.1s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>' +
       '</svg>';
