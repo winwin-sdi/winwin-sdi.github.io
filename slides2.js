@@ -309,15 +309,20 @@
   var NL_PATH = 'M469 189 Q812 -25 1154 143';
   function nlSvg(alt) {
     var env = function (b) { return '<g opacity="0"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="4" fill="#f1e8d2"/><path d="M2 3 L19 15 L36 3" fill="none" stroke="#b79d62" stroke-width="2.4" stroke-linejoin="round"/></g>' +
-      '<animateMotion dur="3.6s" begin="' + b + '" repeatCount="indefinite" path="' + NL_PATH + '"/>' +
-      '<animate attributeName="opacity" dur="3.6s" begin="' + b + '" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>'; };
+      '<animateMotion dur="6.5s" begin="' + b + '" repeatCount="indefinite" path="' + NL_PATH + '"/>' +
+      '<animate attributeName="opacity" dur="6.5s" begin="' + b + '" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>'; };
     return '<svg class="nl" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + alt + '">' +
       '<image href="images/pic-newsletter.jpg" width="1600" height="300"/>' +
-      '<path d="' + NL_PATH + '" fill="none" stroke="#dcc38c" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".75"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur=".9s" repeatCount="indefinite"/></path>' +
-      env('0s') + env('-1.2s') + env('-2.4s') +
+      '<defs><filter id="nlglow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>' +
+      '<linearGradient id="nlsweep" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#f3e9cf"/><stop offset=".38" stop-color="#f3e9cf"/><stop offset=".5" stop-color="#ffffff"/><stop offset=".62" stop-color="#f3e9cf"/><stop offset="1" stop-color="#f3e9cf"/>' +
+      '<animateTransform attributeName="gradientTransform" type="translate" from="-260 0" to="260 0" dur="2.7s" repeatCount="indefinite"/></linearGradient></defs>' +
+      '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="#f6e6bb" stroke="#f6e6bb" stroke-width="9" stroke-linejoin="round" filter="url(#nlglow)" opacity=".2" style="font-family:inherit;letter-spacing:-1px">삼성SDI<animate attributeName="opacity" values=".2;1;.2" dur="2.7s" repeatCount="indefinite"/></text>' +
+      '<text x="270" y="168" text-anchor="middle" font-size="58" font-weight="800" fill="url(#nlsweep)" style="font-family:inherit;letter-spacing:-1px">삼성SDI</text>' +
+      '<path d="' + NL_PATH + '" fill="none" stroke="#dcc38c" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="1 13" opacity=".75"><animate attributeName="stroke-dashoffset" from="0" to="-28" dur="1.6s" repeatCount="indefinite"/></path>' +
+      env('0s') + env('-2.2s') + env('-4.3s') +
       '<g opacity="0"><polygon points="26,0 -18,-13 -8,0 -18,13" fill="#e4cd96"/><polygon points="-8,0 -18,13 -2,7" fill="#a98f52"/>' +
-      '<animateMotion dur="3.6s" begin="-0.6s" repeatCount="indefinite" rotate="auto" path="' + NL_PATH + '"/>' +
-      '<animate attributeName="opacity" dur="3.6s" begin="-0.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>' +
+      '<animateMotion dur="6.5s" begin="-1.1s" repeatCount="indefinite" rotate="auto" path="' + NL_PATH + '"/>' +
+      '<animate attributeName="opacity" dur="6.5s" begin="-1.1s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.88;1"/></g>' +
       '</svg>';
   }  function addAside(el, title) {
     var pic = picFor(title); if (!pic) return false;
