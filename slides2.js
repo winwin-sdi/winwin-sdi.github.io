@@ -455,6 +455,8 @@
     push(el, { sec: '마무리', kind: 'end' });
   })();
 
+  /* PDF 저장·인쇄는 화면 순서가 아니라 문서(DOM) 순서로 출력되므로, 슬라이드 순서대로 DOM을 다시 맞춘다 */
+  slides.forEach(function (s) { canvas.appendChild(s.el); });
   slides.forEach(function (s, i) { $('.sl-no', s.el).textContent = (i + 1) + ' / ' + slides.length; });
 
   /* ───────── 화면 맞춤(통째로 확대/축소) ───────── */
