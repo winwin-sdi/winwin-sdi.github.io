@@ -275,8 +275,8 @@ body.idle #hud{opacity:0;pointer-events:none}
 .panel.raw p{text-align:center}
 /* PDF 삽입(혁신활동 소개 자료) */
 .panel.raw>.pdf-embed{display:block;height:auto}
-.pdf-embed .pv-stage{flex:none;display:flex;justify-content:center;align-items:center;height:900px}   /* 이미지가 아직 로드되기 전에도 높이를 확보해 슬라이드 배치 계산이 맞도록 */
-.pdf-embed .pv-stage img{display:block;max-height:900px!important;height:900px;border:1px solid #d5dbe6;border-radius:8px;background:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(11,29,79,.08)}
+.pdf-embed .pv-stage{flex:none;display:flex;justify-content:center;align-items:center;height:960px}   /* 이미지가 아직 로드되기 전에도 높이를 확보해 슬라이드 배치 계산이 맞도록 */
+.pdf-embed .pv-stage img{display:block;max-height:960px!important;height:960px;border:1px solid #d5dbe6;border-radius:8px;background:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(11,29,79,.08)}
 .pdf-embed .pv-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:22px;margin-top:14px;font-size:24px;color:#0b1d4f}
 .pdf-embed .pv-b{font:inherit;font-weight:700;padding:8px 22px;border:1px solid #c6d4f0;border-radius:999px;background:#eaf0ff;color:#1d4ed8;cursor:pointer}
 .pdf-embed .pv-b:disabled{opacity:.35;cursor:default}
@@ -330,10 +330,41 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
 .pdf-embed .pv-bar{margin-top:8px}
 
 /* 혁신활동 소개 자료: 자료와 쪽 넘김 버튼만 화면 전체에 */
-.slide:has(.pdf-embed){padding:12px 40px 0}
+.slide:has(.pdf-embed){padding:10px 24px 0}
 .slide:has(.pdf-embed)>.sl-top{display:none}
 .slide:has(.pdf-embed) .sl-body{padding-top:0}
 .slide:has(.pdf-embed) .panels{margin-top:0}
 .slide:has(.pdf-embed) .panel.raw{background:none;border:0;box-shadow:none;padding:0}
 
 .slide:has(.pdf-embed) .pv-bar{position:absolute;right:48px;bottom:120px;margin:0;gap:14px;font-size:22px;padding:10px 16px;background:rgba(255,255,255,.95);border:1px solid #d5dbe6;border-radius:999px;box-shadow:0 2px 10px rgba(11,29,79,.12)}
+
+.slide:has(.pdf-embed) .panels{align-content:start}
+.slide:has(.pdf-embed) .pv-bar{flex-direction:column;align-items:stretch;gap:10px;right:20px;bottom:130px;padding:14px 16px;border-radius:28px;text-align:center;font-size:22px}
+.slide:has(.pdf-embed) .pv-b{padding:8px 18px}
+
+.slide:has(.pdf-embed) .pv-bar{top:50%;bottom:auto;right:28px;transform:translateY(-50%);gap:16px;padding:22px 20px;font-size:32px;border-radius:36px}
+.slide:has(.pdf-embed) .pv-b{font-size:28px;padding:14px 26px}
+
+/* 17쪽 문서: 중앙 배치 + 쪽 넘김 카드 새 디자인 */
+.slide:has(.pdf-embed){padding:20px 24px 0}
+.slide:has(.pdf-embed) .pdf-embed,.slide:has(.pdf-embed) .pv-stage{width:100%}
+.slide:has(.pdf-embed) .pv-bar{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;align-items:center;width:250px;padding:24px 20px 20px;background:#0b1d4f;border:0;border-radius:32px;box-shadow:0 12px 32px rgba(11,29,79,.3);color:#fff;top:50%;bottom:auto;right:35px;transform:translateY(-50%)}
+.slide:has(.pdf-embed) .pv-c{grid-column:1/3;grid-row:1;min-width:0;text-align:center;font-size:44px;font-weight:800;letter-spacing:1px;line-height:1}
+.slide:has(.pdf-embed) .pv-b{font-size:26px;font-weight:700;padding:14px 0;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-align:center}
+.slide:has(.pdf-embed) .pv-b:first-child{grid-column:1;grid-row:2}
+.slide:has(.pdf-embed) .pv-b:last-child{grid-column:2;grid-row:2}
+.slide:has(.pdf-embed) .pv-b:not(:disabled):hover{background:#2563eb;border-color:#2563eb}
+
+/* 쪽 넘김 카드: 문서와 간격 확보(더 좁게, 오른쪽 끝으로) */
+.slide:has(.pdf-embed) .pv-bar{width:200px;padding:20px 14px 16px;right:14px;gap:14px 8px;border-radius:28px}
+.slide:has(.pdf-embed) .pv-c{font-size:38px}
+.slide:has(.pdf-embed) .pv-b{font-size:21px;padding:11px 0}
+
+/* 쪽 넘김: 문서 아래 여백, 가운데 */
+.slide:has(.pdf-embed){padding:14px 24px 0}
+.pdf-embed .pv-stage{height:850px}
+.pdf-embed .pv-stage img{max-height:850px!important;height:850px}
+.slide:has(.pdf-embed) .pv-bar{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:18px;width:auto;padding:10px 20px;top:auto;bottom:118px;left:50%;right:auto;transform:translateX(-50%);border-radius:999px;box-shadow:0 8px 24px rgba(11,29,79,.28)}
+.slide:has(.pdf-embed) .pv-c{grid-column:auto;grid-row:auto;min-width:120px;font-size:32px}
+.slide:has(.pdf-embed) .pv-b:first-child,.slide:has(.pdf-embed) .pv-b:last-child{grid-column:auto;grid-row:auto}
+.slide:has(.pdf-embed) .pv-b{font-size:24px;padding:9px 28px}
