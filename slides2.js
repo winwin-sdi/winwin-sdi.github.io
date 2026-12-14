@@ -8,6 +8,8 @@
   var srcs = {};
   (JSON.stringify(window.CONTENT || {}).match(/images\/[^"\\]+\.(?:jpg|jpeg|png|webp|gif)/gi) || []).forEach(function (s) { srcs[s] = 1; });
   var waits = Object.keys(srcs).map(function (s) { return new Promise(function (ok) { var im = new Image(); im.onload = im.onerror = ok; im.src = s; }); });
+  // 글꼴도 함께 기다린다(글꼴이 늦게 적용되면 줄 바꿈이 달라져 장 나눔이 틀어진다)
+  if (document.fonts && document.fonts.load) waits.push(document.fonts.load('400 28px Pretendard').then(function () { return document.fonts.load('900 28px Pretendard'); }).catch(function () { }));
   var go0 = false; function once() { if (go0) return; go0 = true; main(); }
   Promise.all(waits).then(once); setTimeout(once, 4000);
   function main() {
@@ -48,7 +50,7 @@
       c.head.key.l = '동반성장·혁신활동에 기여한 협력사에 감사패·시상금 수여 · 삼성SDI A-DAY에서 시상';
       c.parts.forEach(function (p) { if (p.t === 'desc') p.html = '동반성장·혁신활동에 적극 참여하고 경쟁력 향상에 기여한 협력사에 감사를 표하고, 동반성장 Partnership을 강화하여 WIN-WIN의 경영환경을 만드는 제도'; });
     });    // 구매상담회: "연 10회 이상 참여" → "중소기업 판로개척"
-    (all['구매상담회'] || []).forEach(function (c) { c.head.key.v = '중소기업 판로개척'; c.head.key.l = c.head.key.l.replace('외부 기관', '대·중소 협력재단').replace('삼성관계사 · ', '삼성관계사, ').replace('주최 구매상담회', '주관 구매상담회'); });
+    (all['구매상담회'] || []).forEach(function (c) { c.parts = c.parts.filter(function (p) { return !(p.t === 'raw' && /photo-grid|구매상담회 현장 \(좌\)/.test(p.html || '')); }); c.head.key.v = '중소기업 판로개척'; c.head.key.l = c.head.key.l.replace('외부 기관', '대·중소 협력재단').replace('삼성관계사 · ', '삼성관계사, ').replace('주최 구매상담회', '주관 구매상담회'); });
     // 성과공유제도: 핵심 문구 "5단계 절차" 대신 "현물지원" (아래 설명 줄은 그대로)
     (all['성과공유제도'] || []).forEach(function (c) { c.head.key.v = '현물지원'; });
     // 상생형 스마트공장: 첫 카드 개요의 오른쪽을 두 번째 카드 개요의 오른쪽(최대 1.5억원)으로 바꾸고, 두 번째 카드 개요 장은 없앤다
@@ -89,6 +91,10 @@
     }).join('');
   }
 
+  /* 이모지 아이콘은 기기마다 모양이 달라 파란 선 아이콘(SVG)으로 통일한다 */
+  var SPROUT = '<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 8 9 5.5 4.5 5.5 4.5 10 7.5 12 12 12Z"/><path d="M12 14c0-3.6 2.6-6 7.5-6 0 4.2-3 6-7.5 6Z"/></svg>';
+  function ico(h) { return /<svg/i.test(h || '') ? h : SPROUT; }
+
   var canvas = $('#canvas');
   var SEC_NAME = { sec02: '금융지원', sec03: '역량향상', sec04: '기술지원', sec05: '준법경영', sec06: '소통', sec07: '교육채용' };
   var slides = [];            // { el, sec, cont, keys, secId, kind }
@@ -122,26 +128,75 @@
   /* ───────── 2) 핵심 가치 / 추진체계 / 활동 경과 ───────── */
   (function () {
     var el = newSlide('', '핵심가치', '');
-    var cc = $$('.cc', parse(S.cg)).map(function (c) {
-      return '<div class="col"><div class="ico">' + $('.ci', c).innerHTML + '</div><h3>' + txt($('h3', c)) + '</h3><p>' + txt($('p', c)) + '</p></div>';
+    /* 카드 하단 여백용 설명 그림 (공정한 거래 / 경쟁력 강화 / 지속가능 성장) */
+    /* 카드 하단 사진 (Pexels 무료 라이선스, images/ 폴더) */
+    function PH(f, alt, pos) { return '<div class="ill"><img src="images/' + f + '.jpg" alt="' + alt + '" style="object-position:' + pos + '"></div>'; }
+    var B = '#2563eb', L = '#dbeafe', M = '#93b8f7', N = '#0f1f4a', G = '#5fb34a', G2 = '#a8d98f';
+    var ILL = [
+      /* 공정한 거래: 계약서 + 체크 + 악수 대신 서로 맞닿은 두 카드 */
+      '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="200" rx="170" ry="12" fill="' + L + '"/>' +
+      '<rect x="62" y="40" width="130" height="150" rx="14" fill="#fff" stroke="' + B + '" stroke-width="5"/>' +
+      '<rect x="82" y="64" width="62" height="9" rx="4.5" fill="' + M + '"/><rect x="82" y="88" width="90" height="9" rx="4.5" fill="' + L + '"/><rect x="82" y="108" width="90" height="9" rx="4.5" fill="' + L + '"/><rect x="82" y="128" width="54" height="9" rx="4.5" fill="' + L + '"/>' +
+      '<path d="M84 166 q14 -14 26 0 t26 0" fill="none" stroke="' + B + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<rect x="208" y="40" width="130" height="150" rx="14" fill="#fff" stroke="' + B + '" stroke-width="5"/>' +
+      '<rect x="228" y="64" width="62" height="9" rx="4.5" fill="' + M + '"/><rect x="228" y="88" width="90" height="9" rx="4.5" fill="' + L + '"/><rect x="228" y="108" width="90" height="9" rx="4.5" fill="' + L + '"/><rect x="228" y="128" width="54" height="9" rx="4.5" fill="' + L + '"/>' +
+      '<path d="M230 166 q14 -14 26 0 t26 0" fill="none" stroke="' + B + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="200" cy="112" r="34" fill="' + B + '" stroke="#fff" stroke-width="6"/><path d="M184 112 l11 12 l22 -24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      /* 경쟁력 강화: 상승 막대 + 화살표 + 톱니 */
+      '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="200" rx="170" ry="12" fill="' + L + '"/>' +
+      '<rect x="62" y="132" width="52" height="62" rx="8" fill="' + M + '"/><rect x="132" y="104" width="52" height="90" rx="8" fill="' + M + '"/><rect x="202" y="72" width="52" height="122" rx="8" fill="#6c9cf3"/><rect x="272" y="40" width="52" height="154" rx="8" fill="' + B + '"/>' +
+      '<path d="M70 106 L146 74 L214 48 L296 14" fill="none" stroke="' + N + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>' +
+      '<path d="M268 12 L298 12 L298 42" fill="none" stroke="' + N + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="354" cy="150" r="24" fill="#fff" stroke="' + N + '" stroke-width="6"/><circle cx="354" cy="150" r="8" fill="' + N + '"/>' +
+      '<g stroke="' + N + '" stroke-width="8" stroke-linecap="round"><path d="M354 114v10M354 176v10M318 150h10M380 150h10M328 124l7 7M373 169l7 7M380 124l-7 7M335 169l-7 7"/></g></svg>',
+      /* 지속가능 성장: 땅 + 새싹 + 나무 + 해 */
+      '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><circle cx="330" cy="52" r="26" fill="#ffd966"/>' +
+      '<g stroke="#ffd966" stroke-width="6" stroke-linecap="round"><path d="M330 10v8M330 86v8M288 52h8M364 52h8M300 22l6 6M354 76l6 6M360 22l-6 6M306 76l-6 6"/></g>' +
+      '<path d="M20 200 Q200 160 380 200 L380 214 L20 214 Z" fill="' + L + '"/>' +
+      '<path d="M200 190 V120" stroke="' + G + '" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M200 140 C160 140 140 116 140 90 C180 90 200 112 200 140 Z" fill="' + G + '"/>' +
+      '<path d="M200 118 C236 118 258 94 258 64 C220 64 200 90 200 118 Z" fill="' + G2 + '"/>' +
+      '<path d="M96 196 V150" stroke="#8a6a4a" stroke-width="8" stroke-linecap="round"/><circle cx="96" cy="130" r="26" fill="' + G2 + '"/><circle cx="80" cy="144" r="18" fill="' + G + '"/><circle cx="114" cy="144" r="18" fill="' + G + '"/>' +
+      '<path d="M300 196 V164" stroke="#8a6a4a" stroke-width="6" stroke-linecap="round"/><circle cx="300" cy="150" r="16" fill="' + G + '"/></svg>'
+    ];
+    var cc = $$('.cc', parse(S.cg)).map(function (c, i) {
+      return '<div class="col"><div class="ico">' + ico($('.ci', c).innerHTML) + '</div><h3>' + txt($('h3', c)) + '</h3><p>' + txt($('p', c)) + '</p>' + PH(['val-fair', 'val-growth', 'val-sustain'][i], ['공정한 거래: 악수', '경쟁력 강화: 상승 계단', '지속가능 성장: 새싹'][i], ['50% 40%', '50% 42%', '55% 50%'][i]) + '</div>';
     }).join('');
     body(el).innerHTML = '<div class="t-l">세 가지 <em>핵심 가치</em></div><p class="t-b" style="margin-top:10px;color:var(--mute)">삼성SDI가 협력사에게 드리는 변함없는 약속입니다.</p><div class="cols3">' + cc + '</div>';
     push(el, { sec: '핵심가치', kind: 'values' });
 
-    var axes = $$('.fwc', parse(S.fwg)).map(function (c) {
+    var ILL2 = [
+      /* 협력사 경쟁력 강화: 계단을 올라 깃발에 도달 + 전구(역량·아이디어) */
+      '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="188" rx="170" ry="10" fill="' + L + '"/>' +
+      '<path d="M50 180 H130 V140 H210 V100 H290 V60 H350 V180 Z" fill="' + M + '"/><path d="M50 180 H130 V140 H210 V100 H290 V60 H350" fill="none" stroke="' + B + '" stroke-width="6" stroke-linejoin="round"/>' +
+      '<path d="M320 60 V18" stroke="' + N + '" stroke-width="6" stroke-linecap="round"/><path d="M320 18 L354 28 L320 40 Z" fill="' + B + '"/>' +
+      '<circle cx="168" cy="100" r="11" fill="' + N + '"/><path d="M168 112 V132" stroke="' + N + '" stroke-width="9" stroke-linecap="round"/>' +
+      '<circle cx="86" cy="62" r="24" fill="#ffe08a" stroke="' + N + '" stroke-width="5"/><path d="M76 90 h20 M80 98 h12" stroke="' + N + '" stroke-width="5" stroke-linecap="round"/><path d="M86 20v8M52 34l6 6M120 34l-6 6M40 62h8M124 62h8" stroke="#f0b429" stroke-width="5" stroke-linecap="round"/></svg>',
+      /* 공정거래 준수: 저울 + 방패 체크 */
+      '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="188" rx="170" ry="10" fill="' + L + '"/>' +
+      '<path d="M200 28 V170 M150 174 H250" stroke="' + N + '" stroke-width="8" stroke-linecap="round"/><path d="M80 52 H320" stroke="' + N + '" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="28" r="9" fill="' + B + '"/>' +
+      '<path d="M80 52 L48 112 H112 Z M320 52 L288 112 H352 Z" fill="none" stroke="' + N + '" stroke-width="5" stroke-linejoin="round"/><path d="M40 112 Q80 146 120 112 Z M280 112 Q320 146 360 112 Z" fill="' + B + '"/>' +
+      '<path d="M200 76 L238 90 V120 Q238 146 200 160 Q162 146 162 120 V90 Z" fill="#fff" stroke="' + B + '" stroke-width="6" stroke-linejoin="round"/><path d="M183 118 l12 12 l22 -26" fill="none" stroke="' + B + '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      /* 지속성장 기반확보: 서로 소통하는 말풍선 + 새싹 */
+      '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="188" rx="170" ry="10" fill="' + L + '"/>' +
+      '<rect x="40" y="26" width="164" height="84" rx="16" fill="' + B + '"/><path d="M64 108 H104 L76 138 Z" fill="' + B + '"/><path d="M64 56 H170 M64 78 H140" stroke="#fff" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M360 80 H230 a14 14 0 0 0 -14 14 V138 a14 14 0 0 0 14 14 H290 L322 178 V152 H346 a14 14 0 0 0 14 -14 Z" fill="' + L + '" stroke="' + B + '" stroke-width="5" stroke-linejoin="round"/>' +
+      '<path d="M288 140 V112" stroke="' + G + '" stroke-width="7" stroke-linecap="round"/><path d="M288 124 C262 124 252 108 252 92 C274 92 288 106 288 124 Z" fill="' + G + '"/><path d="M288 114 C312 114 324 100 324 84 C302 84 288 98 288 114 Z" fill="' + G2 + '"/></svg>'
+    ];
+    var axes = $$('.fwc', parse(S.fwg)).map(function (c, i) {
       var items = txt($('p', c)).split(' · ').map(function (t) { return '<li>' + t + '</li>'; }).join('');
-      return '<div class="col"><div class="ico">' + $('.fwi', c).innerHTML + '</div><h3>' + txt($('h3', c)) + '</h3><ul>' + items + '</ul></div>';
+      return '<div class="col"><div class="ico">' + ico($('.fwi', c).innerHTML) + '</div><h3>' + txt($('h3', c)) + '</h3><ul>' + items + '</ul>' + PH(['axis-train', 'axis-fair', 'axis-sustain'][i], ['협력사 경쟁력 강화: 교육', '공정거래 준수: 악수', '지속성장 기반확보: 새싹'][i], ['40% 40%', '50% 45%', '50% 50%'][i]) + '</div>';
     }).join('');
     var el2 = newSlide('', '추진체계', '');
     body(el2).innerHTML = '<div class="t-l">상생협력 <em>추진체계</em></div><p class="t-b" style="margin-top:10px;color:var(--mute)">협력사와 동반 성장하는 상생협력 생태계를 세 축으로 추진합니다.</p><div class="cols3">' + axes + '</div>';
     push(el2, { sec: '추진체계', kind: 'axes' });
 
-    var tl = $$('.tlc', parse(S.tlg)).map(function (c) {
+    var tl = $$('.tlc', parse(S.tlg)).map(function (c, i) {
       var items = $$('li', c).map(function (l) { return '<li>' + txt(l) + '</li>'; }).join('');
-      return '<div class="col"><div class="ph">' + txt($('.tlph', c)) + '</div><h3>' + txt($('.tlnm', c)) + '</h3><div class="pr">' + txt($('.tlpr', c)) + '</div><ul>' + items + '</ul></div>';
+      return '<div class="col"><div class="ph">' + txt($('.tlph', c)) + '</div><h3>' + txt($('.tlnm', c)) + '</h3><div class="pr">' + txt($('.tlpr', c)) + '</div><ul>' + items + '</ul>' + PH(['phase-1', 'phase-2', 'phase-3'][i], ['기반조성: 제조 현장', '활성화: 컨설팅·성과 점검', '고도화: 글로벌 협업'][i], ['50% 55%', '40% 40%', '50% 35%'][i]) + '</div>';
     }).join('');
     var el3 = newSlide('', '추진체계', '활동 경과');
-    body(el3).innerHTML = '<div class="t-l">상생협력 <em>활동 경과</em></div><div class="cols3">' + tl + '</div>';
+    body(el3).innerHTML = '<div class="t-l">상생협력 <em>활동 경과</em></div><div class="cols3 tlc3">' + tl + '</div>';
     push(el3, { sec: '추진체계', kind: 'timeline' });
   })();
 
@@ -157,10 +212,38 @@
     $$('.panel', el).forEach(function (p) { if (p.scrollWidth > p.clientWidth + LIMIT_H) bad = true; });
     return bad;
   }
+  /* "* 주석" 항목은 불릿 대신 ※ 로 표시한다(불릿 + 별표가 겹쳐 보이지 않게) */
+  function noteLi(t) { var m = /^\s*\*\s*(.+)$/.exec(t); return m ? '<li class="note"><i>※</i>' + fx(m[1]) + '</li>' : '<li>' + fx(t) + '</li>'; }
+  /* 가로 절차 도식 재설계: 박스+화살표 → "번호 원이 선으로 이어진 타임라인"(원 아래에 단계명, 괄호 부분은 보조 칩) */
+  function hstep(n, raw, last) {
+    var lines = raw.replace(/<\/?span[^>]*>/g, '').split(/<br\s*\/?>/i).map(function (s) { return s.replace(/^\s*[①-⑩]\s*/, '').trim(); }).filter(function (s) { return s && !/^\d+단계$/.test(s); });
+    var main = [], sub = [];
+    lines.forEach(function (l) {
+      var m = /^(.*?)\s*(\([^()]*\))\s*$/.exec(l);
+      if (m) { if (m[1]) main.push(m[1]); sub.push(m[2].replace(/^\(|\)$/g, '')); } else main.push(l);
+    });
+    return '<div class="hs' + (last ? ' last' : '') + '"><i>' + n + '</i><b>' + main.join('<br>') + '</b>' + (sub.length ? '<em>' + sub.join(' · ') + '</em>' : '') + '</div>';
+  }
+  function hflow(html) {
+    var steps = [], re = /<div class="fi-step"><div class="fi-step-num">(\d+)<\/div>([\s\S]*?)<\/div>|<span class="fs"[^>]*>([\s\S]*?)<\/span>/g, m, tail = html.replace(/<div class="flow(-infographic)?"[^>]*>[\s\S]*?(?=<p |$)/, function (blk) { var k = 0; while ((m = re.exec(blk))) steps.push(m[2] !== undefined ? m[2] : m[3]); return '\u0001'; });
+    if (!steps.length) return html;
+    return tail.replace('\u0001', '<div class="hflow n' + steps.length + '">' + steps.map(function (s, i) { return hstep(i + 1, s, i === steps.length - 1); }).join('') + '</div>');
+  }
   function panelHtml(p) {
     if (p.t === 'raw') return '<div class="panel raw">' + p.html + '</div>';
-    var inner = p.items ? '<ul class="pbl">' + p.items.map(function (li) { return '<li>' + fx(li) + '</li>'; }).join('') + '</ul>' : fx(p.html || '');
-    return '<div class="panel"><h3>' + fx(p.title) + '</h3>' + inner + '</div>';
+    var CIRC = '①②③④⑤⑥⑦⑧⑨⑩';
+    var isSteps = p.items && p.items.length >= 3 && /절차|프로세스/.test(p.title || '') && p.items.every(function (t) { return CIRC.indexOf(t.charAt(0)) >= 0; });
+    if (isSteps) {   // 번호가 붙은 절차 목록 → 세로 스텝 (가로 절차 도식과 같은 번호 배지 언어)
+      var steps = p.items.map(function (t, i) {
+        var s = t.replace(/^[①-⑩]\s*/, ''), m = /^([^:：]{1,30})[:：]\s*(.+)$/.exec(s);
+        return '<div class="vs"><i>' + (CIRC.indexOf(t.charAt(0)) + 1) + '</i><div>' + (m ? '<b>' + fx(m[1]) + '</b><span class="vd">' + fx(m[2]) + '</span>' : '<b>' + fx(s) + '</b>') + '</div></div>';
+      }).join('');
+      return '<div class="panel"><h3>' + fx(p.title) + '</h3><div class="vsteps">' + steps + '</div></div>';
+    }
+    if (p.html && /flow-infographic|class="flow"/.test(p.html)) p = Object.assign({}, p, { html: hflow(p.html) });
+    var inner = p.items ? '<ul class="pbl">' + p.items.map(noteLi).join('') + '</ul>' : fx(p.html || '').replace(/<li>(\s*)\*\s*([^<]*)/g, '<li class="note"><i>※</i>$2');
+    var warn = /주의|유의|예외|제외|필수/.test(p.title || '') ? ' warn' : '';   // 주의·예외 박스는 보조색(주황)
+    return '<div class="panel' + warn + '"><h3>' + fx(p.title) + '</h3>' + inner + '</div>';
   }
   function isWide(p) { return p.t === 'raw' || (p.html && /flow-infographic|class="flow"|tbl|<table|photo-grid|<img/.test(p.html)); }
 
@@ -189,10 +272,57 @@
     el.classList.remove('compact');
     return false;
   }
-  function trial(card, secName, parts) {   // 임시 슬라이드를 만들어 들어가는지 본다
+  var BUDGET = 250;   // 한 장에 담는 본문 글자 수 상한(박스가 2개 이상 모일 때). 읽기 부담을 줄이려고 넘기면 다음 장으로 넘긴다
+  var MERGE_MAX = 440;   // 휑한 장끼리 합칠 때 허용하는 글자 수
+  function textLen(el) { return $('.panels', el).textContent.replace(/\s+/g, ' ').length; }
+  /* 모든 박스에서 내용이 박스 높이의 min 비율 이상을 차지하는가 (min=0이면 항상 참) */
+  function stretchedFull(pn, min) {
+    return $$('.panel', pn).every(function (p) {
+      var kids = [].slice.call(p.children); if (!kids.length) return true;
+      var top = kids[0].offsetTop, last = kids[kids.length - 1], bot = last.offsetTop + last.offsetHeight;
+      return (bot - top) / p.clientHeight >= min;
+    });
+  }
+  function trial(card, secName, parts, free) {   // 임시 슬라이드를 만들어 들어가는지 본다
     var el = buildDetail(card, secName, parts, '');
     var ok = fitDetail(el);
+    if (ok && !free && parts.length > 1 && textLen(el) > BUDGET) ok = false;
     return { el: el, ok: ok };
+  }
+  /* 한 장이 얼마나 채워졌는지(%) — 박스 높이 합 ÷ 본문 영역 높이 */
+  function fillOf(el) {
+    var pn = $('.panels', el), ps = $$('.panel', pn), m = /c(\d)/.exec(pn.className), cols = m ? +m[1] : 1, rows = Math.ceil(ps.length / cols), used = 32 * (rows - 1);
+    for (var r = 0; r < rows; r++) used += Math.max.apply(null, ps.slice(r * cols, (r + 1) * cols).map(function (p) { return p.offsetHeight; }));
+    return used / pn.clientHeight * 100;
+  }
+  /* 주제 사진: 카드 제목에 맞는 사진(images/pic-*.jpg). 여백이 큰 장에서 박스 옆에 붙인다 */
+  var PICS = [   // [카드 제목 정규식, 파일명, 대체 설명, 사진 위치]
+    [/대금지급조건/, 'pic-payterm.jpg', '대금 지급 업무 책상', '50% 40%'],
+    [/상생결제/, 'pic-card.jpg', '카드 결제 단말기', '40% 45%'],
+    [/계측기/, 'pic-caliper.jpg', '정밀 측정 기기', '50% 62%'],
+    [/소통채널/, 'pic-videocall.jpg', '화상 회의', '50% 50%'],
+    [/구매상담회/, 'purchase-meeting-2.jpg', '대·중소기업 구매상담회 전경', '50% 50%'],
+    [/A-DAY|제품전시/, 'pic-applause.jpg', '협력사에 대한 감사의 박수', '55% 40%']
+  ];
+  function picFor(title) { for (var i = 0; i < PICS.length; i++) if (PICS[i][0].test(title)) return PICS[i]; return null; }
+  function addAside(el, title) {
+    var pic = picFor(title); if (!pic) return false;
+    var pn = $('.panels', el); if (el._parts.some(function (p) { return p.t === 'raw'; })) return false;
+    var oldCls = pn.className;
+    pn.className = 'panels withpic';
+    var fig = document.createElement('figure'); fig.className = 'aside'; fig.innerHTML = '<img src="images/' + pic[1] + '" alt="' + pic[2] + '" style="object-position:' + pic[3] + '">';
+    fig.style.gridRow = '1 / span ' + $$('.panel', pn).length;   // 박스가 여러 개여도 사진이 전체 높이를 차지하도록
+    pn.appendChild(fig);
+    if (overflows(el) || fillOf(el) < 50) {
+      fig.style.gridRow = '';
+      // 옆에 못 붙이면 박스 아래에 가로로 긴 사진 띠로 붙인다(남는 높이만큼)
+      pn.className = oldCls; fig.className = 'aside wide';
+      var used = fillOf(el) / 100 * pn.clientHeight, room = pn.clientHeight - used - 32;
+      if (room < 190) { pn.removeChild(fig); return false; }
+      fig.style.height = Math.min(room, 360) + 'px'; fig.firstChild.style.objectPosition = '50% 40%';
+      if (overflows(el)) { pn.removeChild(fig); return false; }
+    }
+    return true;
   }
   function discard(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
   function splitPanel(p) {   // 목록이 너무 길면 반으로 나눈다
@@ -221,15 +351,18 @@
 
     // 개요 장 (noOverview 카드는 건너뛴다)
     if (!card.noOverview) {
+    var agenda = rest.filter(function (p) { return p.t === 'box' && p.title; }).map(function (p) { return p.title.replace(/\s*\(.*$/, ''); }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).slice(0, 4);   // 이 카드의 상세 박스 제목들
     var ov = newSlide(h.key ? '' : 'nokey', secName, h.title);
-    var tagHtml = tags ? '<div class="ptags">' + tags.tags.map(function (t) {
+    var allTier = tags && tags.tags.length && tags.tags.every(function (t) { return /^\d[\d·~\-,]*차/.test(t.text) && !/\(.{12,}\)/.test(t.text); });   // "1차 · 2차" 처럼 의미가 불분명한 칩에는 "지원 대상" 라벨을 붙인다
+    var tagHtml = tags ? '<div class="ptags">' + (allTier ? '<span class="ptags-l">지원 대상</span>' : '') + tags.tags.map(function (t) {
         var m = /^(.+?) \((.{12,})\)$/.exec(t.text);   // "1차 (긴 설명)" 은 태그 + 대상 설명 두 줄로 나눈다
         return m ? '<span class="tag">' + m[1] + '</span><span class="tag-d">' + fx(m[2]) + '</span>' : '<span class="tag">' + fx(t.text) + '</span>';
       }).join('') + '</div>' : '';
     var right = (h.key ? '<div class="key ' + (h.key.v.length > 14 ? 'k3' : h.key.v.length > 7 ? 'k2' : '') + '"><b>' + h.key.v + '</b><span>' + fx(h.key.l) + '</span></div>' : '') + tagHtml;
     body(ov).innerHTML = '<div class="ov"><div class="ov-l"><div class="ov-head"><div class="ov-ico">' + h.icon + '</div><div><h2>' + h.title + '</h2></div></div>' +
-      (h.sub ? '<div class="ov-sub">' + h.sub + '</div>' : '') + desc.map(function (d) { return '<p class="ov-desc">' + fx(d.html) + '</p>'; }).join('') + '</div>' +
-      '<div class="ov-r">' + right + '</div></div>';
+      (h.sub ? '<div class="ov-sub">' + h.sub + '</div>' : '') + desc.map(function (d) { return '<p class="ov-desc">' + fx(d.html) + '</p>'; }).join('') +
+      (agenda.length ? '<div class="ov-agenda"><b>상세 구성</b>' + agenda.map(function (a) { return '<span>' + fx(a) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="ov-r">' + right + '</div><div class="ov-wm" aria-hidden="true">' + h.icon + '</div></div>';
     push(ov, { sec: secName, secId: secId, kind: 'card', keys: keys });
     }
 
@@ -252,6 +385,33 @@
       cur = [p]; flush();       // 더 나눌 수 없으면 그대로 두고 아래에서 표시
     });
     flush();
+    // 휑한 장은 이웃 장과 합친다(합쳐서 한 장에 들어갈 때만)
+    for (var guard = 0; guard < 8; guard++) {
+      var did = false;
+      for (var mi = 0; mi < made.length - 1; mi++) {
+        if (fillOf(made[mi]) >= 62 && fillOf(made[mi + 1]) >= 62) continue;
+        var tm = trial(card, secName, made[mi]._parts.concat(made[mi + 1]._parts), true);
+        if (tm.ok && textLen(tm.el) <= MERGE_MAX) { discard(made[mi]); discard(made[mi + 1]); made.splice(mi, 2, tm.el); did = true; break; }
+        discard(tm.el);
+      }
+      if (!did) break;
+    }
+    // 그래도 남는 여백은 주제 사진으로 채운다
+    made.forEach(function (el) { if (fillOf(el) < 62) addAside(el, h.title); });
+    // 여전히 여백이 큰 장은 박스를 세로로 키우고 글자를 조금 키워 화면을 채운다(넘치면 되돌림)
+    made.forEach(function (el) {
+      var pn = $('.panels', el);
+      if (el.classList.contains('compact') || el._parts.some(isWide) || fillOf(el) >= 78) return;
+      pn.classList.add('roomy');
+      if (overflows(el)) { pn.classList.remove('roomy'); return; }
+      var ok = 36;
+      [40, 44, 48].forEach(function (f) {   // 들어가는 만큼 글자를 키운다
+        pn.style.setProperty('--rf', f + 'px');
+        if (overflows(el) || !stretchedFull(pn, 0)) pn.style.setProperty('--rf', ok + 'px'); else ok = f;
+      });
+      pn.style.setProperty('--rf', ok + 'px');
+      if ($$('.panel', pn).length > 1 && !stretchedFull(pn, .5)) { pn.classList.remove('roomy'); pn.style.removeProperty('--rf'); }   // 박스 안이 너무 비면 원래대로
+    });
     made.forEach(function (el, i) {
       var cont = made.length > 1 ? ' (' + (i + 1) + '/' + made.length + ')' : '';
       $('.sl-cont', el).textContent = h.title + cont;
@@ -266,9 +426,9 @@
     var chap = s.blocks.filter(function (b) { return b.t === 'chap'; })[0];
     if (chap) {
       var el = newSlide('s-chap', n, '');
-      body(el).innerHTML = (banner ? '<div class="bn">' + banner.text + '</div>' : '') +
-        '<div class="chnum">' + String(chap.num).replace(/^(\d)$/, '0$1') + '</div><h2>' + chap.title + '</h2><div class="desc">' + chap.desc + '</div>' +
-        '<div class="ctags">' + chap.tags.map(function (t) { return '<span class="ctag">' + t + '</span>'; }).join('') + '</div>';
+      body(el).innerHTML = '<div class="ch-l"><div class="chnum">' + String(chap.num).replace(/^(\d)$/, '0$1') + '</div><h2>' + chap.title + '</h2>' +
+        (banner ? '<div class="bn">' + banner.text + '</div>' : '') + '<div class="desc">' + chap.desc + '</div></div>' +
+        '<div class="ch-r"><div class="ch-lab">PROGRAM</div><div class="ctags">' + chap.tags.map(function (t, i) { return '<span class="ctag"><i>' + (i + 1) + '</i><span class="ct-t">' + t + '</span></span>'; }).join('') + '</div></div>';
       push(el, { sec: n, secId: s.id, kind: 'chap' });
     }
     s.blocks.forEach(function (b) { if (b.t === 'group') b.cards.forEach(function (c) { buildCard(c, s.id, n); }); });
@@ -278,7 +438,7 @@
   slides.forEach(function (sl) {
     if (sl.kind !== 'chap') return;
     $$('.ctag', sl.el).forEach(function (t) {
-      var k = norm(t.textContent), hit = -1;
+      var k = norm($('.ct-t', t).textContent), hit = -1;
       slides.forEach(function (o, j) {
         if (hit < 0 && o.secId === sl.secId && o.kind === 'card' && o.keys.some(function (x) { return x === k || x.indexOf(k) >= 0 || k.indexOf(x) >= 0; })) hit = j;
       });
@@ -290,7 +450,8 @@
   (function () {
     var d = parse(S.contact);
     var el = newSlide('s-end', '마무리', '');
-    body(el).innerHTML = '<h2>' + $('h2', d).innerHTML + '</h2><p>' + txt($('p', d)) + '</p><div class="cbox">' + txt($('.cbox', d)) + '</div>';
+    var endH = $('h2', d).innerHTML.replace('여러분의 성장이', '협력사의 성장이 곧') + '<br><span style="color:#8fb5ff">앞으로도 적극 지원하겠습니다</span>';   // 마무리 문구
+    body(el).innerHTML = '<h2>' + endH + '</h2><p>' + txt($('p', d)) + '</p><div class="cbox">' + txt($('.cbox', d)) + '</div>';
     push(el, { sec: '마무리', kind: 'end' });
   })();
 
@@ -298,9 +459,19 @@
 
   /* ───────── 화면 맞춤(통째로 확대/축소) ───────── */
   function fit() {
-    var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    canvas.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+    var w = window.innerWidth, h = window.innerHeight;
+    /* 스마트폰을 세로로 든 경우: 화면을 90° 돌려 가로 모드처럼 보여 준다(가능한 기기는 아래에서 가로 고정도 시도) */
+    rot = h > w && w < 820;
+    document.body.classList.toggle('rot', rot);
+    if (rot) {
+      var kr = Math.min(h / 1920, w / 1080);
+      canvas.style.transform = 'translate(-50%,-50%) rotate(90deg) scale(' + kr + ')';
+    } else {
+      var k = Math.min(w / 1920, h / 1080);
+      canvas.style.transform = 'translate(-50%,-50%) scale(' + k + ')';
+    }
   }
+  var rot = false;
   window.addEventListener('resize', fit);
   document.addEventListener('fullscreenchange', function () { setTimeout(fit, 60); });
   fit();
@@ -344,9 +515,9 @@
     wl = now; go(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
   var tx = null;
-  window.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  window.addEventListener('touchstart', function (e) { tx = rot ? e.touches[0].clientY : e.touches[0].clientX; }, { passive: true });
   window.addEventListener('touchend', function (e) {
-    if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (tx === null) return; var dx = (rot ? e.changedTouches[0].clientY : e.changedTouches[0].clientX) - tx; tx = null;   // 돌려 보는 중에는 위로 쓸기 = 다음 장
     if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
   }, { passive: true });
 
@@ -473,6 +644,17 @@
   }
   $('#b-qr').addEventListener('click', function () { toggleQR(); });
   qrEl.addEventListener('click', function () { toggleQR(false); });
+  /* 하단 바: QR·PDF는 "도구" 메뉴로 묶는다 */
+  var moreEl = $('#more'), moreBtn = $('#b-more');
+  function toggleMore(on) { var o = on === undefined ? !moreEl.classList.contains('open') : on; moreEl.classList.toggle('open', o); moreBtn.setAttribute('aria-expanded', o); moreBtn.textContent = o ? '도구 ▾' : '도구 ▴'; }
+  moreBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleMore(); });
+  $('#menu').addEventListener('click', function () { toggleMore(false); });
+  document.addEventListener('click', function () { toggleMore(false); });
+  /* PDF 저장: 브라우저 인쇄 창을 열면 모든 장이 한 쪽씩(1920×1080) 나온다. 대상을 'PDF로 저장'으로 고르면 된다 */
+  $('#b-pdf').addEventListener('click', function () {
+    if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (x) { } }
+    setTimeout(function () { window.print(); }, 250);
+  });
   window.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'q' || e.key === 'Q') { toggleQR(); e.preventDefault(); }
@@ -493,10 +675,13 @@
   var st = document.createElement('div'); st.id = 'start';
   st.innerHTML = '<div><h1>삼성SDI 상생협력 프로그램</h1><p class="st-line">화면을 클릭<svg class="ic-m" viewBox="0 0 40 56" aria-hidden="true"><rect x="3" y="3" width="34" height="50" rx="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 3v20M3 23h34" stroke="#fff" stroke-width="3" fill="none"/><path d="M5 23V20a15 15 0 0 1 15-17v20z" fill="#4f8dff"/></svg>하거나 엔터키<span class="ic-k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></svg></span>를 눌러주세요</p></div>';
   document.body.appendChild(st);
+  document.body.classList.add('ready');
+  var boot = document.getElementById('boot'); boot && boot.parentNode.removeChild(boot);
   function begin(e) {
     window.removeEventListener('keydown', begin, true); st.removeEventListener('click', begin);
     st.parentNode && st.parentNode.removeChild(st);
-    if (!document.fullscreenElement && document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen().catch(function () { }); } catch (x) { } }
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen().then(function () { try { screen.orientation.lock('landscape').catch(function () { }); } catch (y) { } }).catch(function () { }); } catch (x) { } }
+    try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(function () { }); } catch (z) { }
     if (e && e.type === 'keydown') { e.preventDefault(); e.stopImmediatePropagation(); }
     setTimeout(fit, 120); setTimeout(fit, 500);
   }
