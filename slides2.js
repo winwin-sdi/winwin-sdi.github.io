@@ -680,8 +680,13 @@
   function begin(e) {
     window.removeEventListener('keydown', begin, true); st.removeEventListener('click', begin);
     var gone = false; function fade() { if (gone) return; gone = true; fit(); st.classList.add('out'); setTimeout(function () { st.parentNode && st.parentNode.removeChild(st); }, 700); }
-    document.addEventListener('fullscreenchange', function () { setTimeout(fade, 350); }, { once: true });
-    setTimeout(fade, 900);   // 전체화면이 안 켜지는 환경에서도 부드럽게 넘어가도록
+    // 전체화면으로 바뀌며 창 크기가 흔들리는 동안은 시작 화면으로 가려 두고, 크기가 안정된 뒤에 서서히 걷는다
+    var lw = innerWidth, lh = innerHeight, last = Date.now(), t0 = last;
+    (function tick() {
+      fit(); var now = Date.now();
+      if (innerWidth !== lw || innerHeight !== lh) { lw = innerWidth; lh = innerHeight; last = now; }
+      if ((now - last > 350 && now - t0 > 450) || now - t0 > 1800) fade(); else requestAnimationFrame(tick);
+    })();
     if (!document.fullscreenElement && document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen().then(function () { try { screen.orientation.lock('landscape').catch(function () { }); } catch (y) { } }).catch(function () { }); } catch (x) { } }
     try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(function () { }); } catch (z) { }
     if (e && e.type === 'keydown') { e.preventDefault(); e.stopImmediatePropagation(); }
