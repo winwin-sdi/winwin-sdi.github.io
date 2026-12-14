@@ -243,7 +243,7 @@ window.CONTENT = {
                 },
                 {
                   t: "raw",
-                  html: "<div class=\"pdf-embed\" data-dir=\"docs/innovation-intro\" data-n=\"16\" data-p=\"1\"><div class=\"pv-stage\"><img src=\"docs/innovation-intro/p01.jpg\" alt=\"혁신활동 소개 자료 1쪽\" onclick=\"pdfZoom(this)\" title=\"클릭하면 크게 봅니다\"></div><div class=\"pv-bar\"><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,-1)\">‹ 이전</button><span class=\"pv-c\">1 / 16</span><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,1)\">다음 ›</button></div></div>"
+                  html: "<div class=\"pdf-embed\" data-dir=\"docs/innovation-intro\" data-n=\"16\" data-p=\"1\"><div class=\"pv-stage\"><img src=\"docs/innovation-intro/p01.jpg\" alt=\"혁신활동 소개 자료 1쪽\" onclick=\"pdfZoom(this)\" title=\"클릭하면 크게 봅니다\"></div><div class=\"pv-bar\"><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,-1)\">‹ 이전</button><span class=\"pv-c\">표지</span><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,1)\">다음 ›</button></div></div>"
                 },
                 {
                   t: "tags",
@@ -1107,7 +1107,7 @@ window.pdfNav = function (el, d) {
   var img = box.querySelector('img');
   img.src = box.getAttribute('data-dir') + '/p' + (p < 10 ? '0' : '') + p + '.jpg';
   img.alt = '혁신활동 소개 자료 ' + p + '쪽';
-  box.querySelector('.pv-c').textContent = p + ' / ' + n;
+  box.querySelector('.pv-c').textContent = p === 1 ? '표지' : p === n ? '끝' : (p - 1) + ' / ' + (n - 2);   // 자료 속 쪽 번호(1~14)에 맞춤: 1쪽=표지, 16쪽=마무리
   var b = box.querySelectorAll('.pv-b'); b[0].disabled = p <= 1; b[1].disabled = p >= n;
   if (el.blur) el.blur();   // 단추에 포커스가 남아 Enter·Space가 슬라이드 이동과 겹치지 않게
 };
