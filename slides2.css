@@ -362,9 +362,11 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
 
 /* 쪽 넘김: 문서 아래 여백, 가운데 */
 .slide:has(.pdf-embed){padding:14px 24px 0}
-.pdf-embed .pv-stage{height:850px}
-.pdf-embed .pv-stage img{max-height:850px!important;height:850px}
+.pdf-embed .pv-stage{height:915px}
+.pdf-embed .pv-stage img{max-height:915px!important;height:915px}
 .slide:has(.pdf-embed) .pv-bar{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:18px;width:auto;padding:10px 20px;top:auto;bottom:118px;left:50%;right:auto;transform:translateX(-50%);border-radius:999px;box-shadow:0 8px 24px rgba(11,29,79,.28)}
 .slide:has(.pdf-embed) .pv-c{grid-column:auto;grid-row:auto;min-width:120px;font-size:32px}
 .slide:has(.pdf-embed) .pv-b:first-child,.slide:has(.pdf-embed) .pv-b:last-child{grid-column:auto;grid-row:auto}
 .slide:has(.pdf-embed) .pv-b{font-size:24px;padding:9px 28px}
+
+.slide:has(.pdf-embed) .pv-bar{bottom:62px}
