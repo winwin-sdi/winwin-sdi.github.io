@@ -393,16 +393,31 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
 @media print{.slide .dt-title,.slide .ov-head,.slide .ov-sub,.slide.s-intro h1,.slide.s-chap h2,.slide.s-end h2{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 /* 제목 후광: 빛이 왼쪽에서 오른쪽으로 흐르며 지나간다 */
 @keyframes halo-sweep{
-  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(236,200,105,0))}
-  45%{filter:drop-shadow(0 0 14px rgba(236,200,105,.55))}
-  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(236,200,105,0))}
+  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(70,160,255,0))}
+  45%{filter:drop-shadow(0 0 14px rgba(70,160,255,.55))}
+  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(70,160,255,0))}
 }
-.slide.on.halo .dt-title h2,.slide.on.halo .ov-head h2,.slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{
-  --tc:var(--navy);--th:#f1d98c;
+.slide.on.halo .t-l,.slide.on.halo .dt-title h2,.slide.on.halo .ov-head h2,.slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{
+  --tc:var(--navy);--th:#5cc8ff;
   background-image:linear-gradient(100deg,var(--tc) 0 38%,var(--th) 50%,var(--tc) 62% 100%);
   background-size:250% 100%;background-repeat:no-repeat;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
   animation:halo-sweep 2.4s cubic-bezier(.4,.1,.3,1) .35s both;
 }
-.slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{--tc:#fff;--th:#f6e3a8}
-@media print{.slide .dt-title h2,.slide .ov-head h2,.slide.s-intro h1,.slide.s-chap h2,.slide.s-end h2{animation:none!important;filter:none!important;background-position:0 0!important}}
+.slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{--tc:#fff;--th:#b9d6ff}
+@media print{.slide .t-l,.slide .dt-title h2,.slide .ov-head h2,.slide.s-intro h1,.slide.s-chap h2,.slide.s-end h2{animation:none!important;filter:none!important;background-position:0 0!important}}
+/* 핵심가치·추진체계 제목(.t-l): 후광 대상에 포함. 강조(em)는 원래 파란색 유지 */
+.slide.on.halo .t-l em{-webkit-text-fill-color:var(--blue)}
+
+/* 시작 화면 안내 문장: 흰 글자 위로 은은한 빛이 반복해서 흐른다 */
+@keyframes halo-loop{
+  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(150,190,255,0))}
+  50%{filter:drop-shadow(0 0 16px rgba(150,190,255,.75))}
+  100%{background-position:0% 0;filter:drop-shadow(0 0 0 rgba(150,190,255,0))}
+}
+#start .st-line{
+  background-image:linear-gradient(100deg,#fff 0 38%,#9ec5ff 50%,#fff 62% 100%);
+  background-size:250% 100%;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  animation:halo-loop 3.4s ease-in-out infinite;
+}
