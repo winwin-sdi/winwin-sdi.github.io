@@ -214,7 +214,7 @@ window.CONTENT = {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.35-4.35\"/><path d=\"M8 11h6M11 8v6\"/></svg>",
                 title: "혁신테마 컨설팅",
                 sub: "현장 중심의 맞춤형 혁신 컨설팅",
-                key: { v: "8개 컨설팅 테마", l: "상시 신청 · 상반기 1~5월, 하반기 7~10월 과제 진행" }
+                key: { v: "7개 컨설팅 테마", l: "상시 신청 · 상반기 1~5월, 하반기 7~10월 과제 진행" }
               },
               parts: [
                 {
@@ -223,16 +223,15 @@ window.CONTENT = {
                 },
                 {
                   t: "box",
-                  title: "8개 컨설팅 테마 (전체)",
+                  title: "7개 컨설팅 테마 (전체)",
                   items: [
                     "<strong>① 제조 생산성 혁신:</strong> 생산(5S3정), 설비(8계통), 물류(SCM)",
                     "<strong>② 원가 절감형 과제:</strong> 질적 개선을 위한 VE혁신 과제",
                     "<strong>③ 품질 혁신:</strong> 고질 품질문제 원인 분석 및 개선안 도출",
                     "<strong>④ 개발:</strong> 개발 프로세스 정립, 설계 표준화, 부품 공용화",
                     "<strong>⑤ IP 특허:</strong> 특허 조사/분석, 경쟁사/난제 기술 분야 특허 대응",
-                    "<strong>⑥ 금형:</strong> 전지부품 금형성 품질 개선, 설비 장착 금형구조 혁신",
-                    "<strong>⑦ PI:</strong> 전사 업무 W/Flow 구축, R&amp;R 및 G/Zone 개선",
-                    "<strong>⑧ 커뮤니케이션:</strong> 소셜미디어 전략, CEO PI"
+                    "<strong>⑥ PI:</strong> 전사 업무 W/Flow 구축, R&amp;R 및 G/Zone 개선",
+                    "<strong>⑦ 커뮤니케이션:</strong> 소셜미디어 전략, CEO PI"
                   ]
                 },
                 {

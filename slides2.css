@@ -381,3 +381,7 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
 
 #start{transition:opacity .6s ease}
 #start.out{opacity:0;pointer-events:none}
+
+/* 글상자 그림자: 은은한 두 겹(가까운 그림자 + 넓고 흐린 그림자) */
+.panel{box-shadow:0 1px 2px rgba(11,29,79,.07),0 10px 28px rgba(11,29,79,.09)}
+.slide:has(.pdf-embed) .panel.raw{box-shadow:none}
