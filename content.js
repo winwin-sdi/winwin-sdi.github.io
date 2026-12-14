@@ -243,7 +243,7 @@ window.CONTENT = {
                 },
                 {
                   t: "raw",
-                  html: "<div class=\"pdf-embed\" data-dir=\"docs/innovation-intro\" data-n=\"16\" data-p=\"1\"><div class=\"pv-stage\"><img src=\"docs/innovation-intro/p01.jpg\" alt=\"혁신활동 소개 자료 1쪽\" onclick=\"pdfNav(this,1)\"></div><div class=\"pv-bar\"><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,-1)\">‹ 이전</button><span class=\"pv-c\">1 / 16</span><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,1)\">다음 ›</button></div></div>"
+                  html: "<div class=\"pdf-embed\" data-dir=\"docs/innovation-intro\" data-n=\"16\" data-p=\"1\"><div class=\"pv-stage\"><img src=\"docs/innovation-intro/p01.jpg\" alt=\"혁신활동 소개 자료 1쪽\" onclick=\"pdfZoom(this)\" title=\"클릭하면 크게 봅니다\"></div><div class=\"pv-bar\"><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,-1)\">‹ 이전</button><span class=\"pv-c\">1 / 16</span><button type=\"button\" class=\"pv-b\" onclick=\"pdfNav(this,1)\">다음 ›</button></div></div>"
                 },
                 {
                   t: "tags",
@@ -1110,4 +1110,17 @@ window.pdfNav = function (el, d) {
   box.querySelector('.pv-c').textContent = p + ' / ' + n;
   var b = box.querySelectorAll('.pv-b'); b[0].disabled = p <= 1; b[1].disabled = p >= n;
   if (el.blur) el.blur();   // 단추에 포커스가 남아 Enter·Space가 슬라이드 이동과 겹치지 않게
+};
+window.pdfZoom = function (el) {
+  var box = el.closest('.pdf-embed'); if (!box) return;
+  var o = document.createElement('div'); o.className = 'pv-zoom';
+  var im = document.createElement('img'); im.src = el.src; o.appendChild(im);
+  function close() { document.removeEventListener('keydown', key, true); o.remove(); }
+  function key(e) {
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); return; }
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.stopPropagation(); e.preventDefault(); window.pdfNav(box.querySelector('.pv-b'), d); im.src = box.querySelector('img').src; }
+  }
+  document.addEventListener('keydown', key, true);
+  o.onclick = close; document.body.appendChild(o);
 };
