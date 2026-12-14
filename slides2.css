@@ -379,5 +379,5 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
 .slide:has(.pdf-embed) .pv-b{font-size:18px;padding:5px 18px;border:1px solid #c6d4f0;background:#eaf0ff;color:#1d4ed8}
 .slide:has(.pdf-embed) .pv-b:not(:disabled):hover{background:#2563eb;border-color:#2563eb;color:#fff}
 
-#start{transition:opacity .4s ease}
+#start{transition:opacity .6s ease}
 #start.out{opacity:0;pointer-events:none}

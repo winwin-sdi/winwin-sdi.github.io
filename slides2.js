@@ -671,11 +671,25 @@
     var n = parseInt((location.hash || '').slice(1), 10);
     if (n >= 1 && n <= slides.length && n - 1 !== cur) show(n - 1);
   });
-  /* 시작(클릭/엔터) 안내 화면 없음: 열자마자 첫 자료 화면을 바로 보여 준다. 전체화면은 하단 '전체화면' 버튼으로 */
+  /* 시작 화면: 한 번 누르면(클릭/아무 키) 전체화면으로 들어가며 슬라이드로 부드럽게 겹쳐 넘어간다 */
+  var st = document.createElement('div'); st.id = 'start';
+  st.innerHTML = '<div><h1>삼성SDI 상생협력 프로그램</h1><p class="st-line">화면을 클릭<svg class="ic-m" viewBox="0 0 40 56" aria-hidden="true"><rect x="3" y="3" width="34" height="50" rx="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 3v20M3 23h34" stroke="#fff" stroke-width="3" fill="none"/><path d="M5 23V20a15 15 0 0 1 15-17v20z" fill="#4f8dff"/></svg>하거나 엔터키<span class="ic-k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></svg></span>를 눌러주세요</p></div>';
+  document.body.appendChild(st);
   document.body.classList.add('ready');
   var boot = document.getElementById('boot'); boot && boot.parentNode.removeChild(boot);
-  fit();
-  window.SLIDES2 = slides;   // 점검용
+  function begin(e) {
+    window.removeEventListener('keydown', begin, true); st.removeEventListener('click', begin);
+    if (e && e.type === 'keydown') { e.preventDefault(); e.stopImmediatePropagation(); }
+    /* 전체화면으로 창 크기가 바뀌는 동안 슬라이드 크기가 뚝뚝 튀지 않고 미끄러지듯 따라가게 한다 */
+    canvas.style.transition = 'transform .4s cubic-bezier(.3,.7,.2,1)';
+    st.classList.add('out');   /* 같은 순간에 시작 화면이 슬라이드 위에서 서서히 걷힌다 */
+    setTimeout(function () { st.parentNode && st.parentNode.removeChild(st); }, 700);
+    setTimeout(function () { canvas.style.transition = ''; }, 1100);
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) { try { document.documentElement.requestFullscreen().then(function () { try { screen.orientation.lock('landscape').catch(function () { }); } catch (y) { } }).catch(function () { }); } catch (x) { } }
+    try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(function () { }); } catch (z) { }
+    setTimeout(fit, 120); setTimeout(fit, 500);
+  }
+  window.addEventListener('keydown', begin, true); st.addEventListener('click', begin);  window.SLIDES2 = slides;   // 점검용
   // 사진이 늦게 뜨면 높이가 달라질 수 있어, 로드 후 넘침을 다시 점검해 표시한다
   window.addEventListener('load', function () {
     slides.forEach(function (s) { if (s.kind === 'detail' || s.kind === 'card') { if (overflows(s.el)) s.el.setAttribute('data-overflow', '1'); else s.el.removeAttribute('data-overflow'); } });
