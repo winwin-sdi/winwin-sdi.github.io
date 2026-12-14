@@ -482,8 +482,10 @@
   var cur = -1, countEl = $('#count'), progEl = $('#progress i');
   function show(i) {
     if (i < 0 || i >= slides.length) return;
+    function ttl(s) { var h = s.el.querySelector('.dt-title h2,.ov-head h2,h1,h2'); return h ? h.textContent.replace(/\s+/g, ' ').trim() : ''; }
+    var prevT = cur >= 0 ? ttl(slides[cur]) : null;   // 제목이 바뀔 때만 후광 효과
     if (cur >= 0) slides[cur].el.classList.remove('on');
-    cur = i; slides[i].el.classList.add('on');
+    cur = i; slides[i].el.classList.add('on'); slides[i].el.classList.toggle('halo', ttl(slides[i]) !== prevT);
     countEl.textContent = (i + 1) + ' / ' + slides.length;
     progEl.style.width = ((i + 1) / slides.length * 100) + '%';
     $('#b-prev').disabled = i === 0; $('#b-next').disabled = i === slides.length - 1;
