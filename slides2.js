@@ -306,7 +306,7 @@
   ];
   function picFor(title) { for (var i = 0; i < PICS.length; i++) if (PICS[i][0].test(title)) return PICS[i]; return null; }
   // 양방향 소통채널 일러스트: 편지와 종이비행기가 협력사로 계속 날아가는 반복 애니메이션(SVG)
-  var NL_PATH = 'M469 189 Q812 -25 1154 143';
+  var NL_PATH = 'M424 134 Q789 -18 1154 143';
   function nlSvg(alt) {
     var env = function (b) { return '<g opacity="0"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="4" fill="#f1e8d2"/><path d="M2 3 L19 15 L36 3" fill="none" stroke="#b79d62" stroke-width="2.4" stroke-linejoin="round"/></g>' +
       '<animateMotion dur="6.5s" begin="' + b + '" repeatCount="indefinite" path="' + NL_PATH + '"/>' +
