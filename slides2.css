@@ -510,3 +510,5 @@ html,body{background:#060d24}
   --th:#8fc0ff;animation:halo-soft 3.4s ease-in-out .4s 1 both}
 #start h1{animation:halo-soft 4s ease-in-out infinite;background-image:linear-gradient(100deg,#fff 0 38%,#cfe2ff 50%,#fff 62% 100%)}
 @media print{.slide .t-l,.slide .dt-title h2,.slide .ov-head h2,.slide.s-intro h1,.slide.s-chap h2,.slide.s-end h2{animation:none!important;filter:none!important}}
+/* 일러스트 칸: 사진 대신 SVG 그림 */
+.aside.ill{background:#0d1a3d;border:2px solid var(--line)}.aside.ill::after{display:none}.aside svg.il{position:absolute;inset:0;width:100%;height:100%;display:block}

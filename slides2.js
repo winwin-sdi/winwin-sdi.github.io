@@ -304,6 +304,40 @@
     [/구매상담회/, 'purchase-meeting-2.jpg', '대·중소기업 구매상담회 전경', '50% 50%'],
     [/A-DAY|제품전시/, 'pic-applause.jpg', '협력사에 대한 감사의 박수', '55% 40%']
   ];
+  /* 일러스트(SVG): 사진 대신 쓰는 그림. 어두운 배경에서 보이도록 선 색은 밝게 */
+  function illSvgs() {
+    var B = '#2563eb', L = '#dbeafe', M = '#93b8f7', N = '#dbe8ff', G = '#5fb34a';
+    return {
+ 'pic-payterm.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="206" rx="176" ry="9" fill="'+L+'"/>'+
+  '<rect x="36" y="34" width="116" height="156" rx="10" fill="#fff" stroke="'+B+'" stroke-width="5"/><rect x="54" y="54" width="52" height="8" rx="4" fill="'+M+'"/><rect x="54" y="74" width="80" height="8" rx="4" fill="'+L+'"/><rect x="54" y="92" width="80" height="8" rx="4" fill="'+L+'"/><circle cx="94" cy="146" r="26" fill="#ffd966" stroke="#f0b429" stroke-width="5"/><path d="M82 138 l12 20 l12 -20 M80 148 h28 M80 155 h28" fill="none" stroke="#c98b0a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<path d="M170 112 H236" stroke="'+B+'" stroke-width="8" stroke-linecap="round"/><path d="M222 94 L242 112 L222 130" fill="none" stroke="'+B+'" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<rect x="262" y="76" width="112" height="84" rx="12" fill="'+B+'"/><rect x="262" y="76" width="112" height="22" rx="12" fill="'+N+'" opacity=".5"/><circle cx="346" cy="132" r="11" fill="#ffd966"/>'+
+  '<circle cx="318" cy="44" r="30" fill="#fff" stroke="'+N+'" stroke-width="6"/><path d="M318 44 L330 52" fill="none" stroke="'+B+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g><circle r="10" fill="#ffd966" stroke="#f0b429" stroke-width="3"/><animateMotion dur="2.4s" repeatCount="indefinite" path="M176 112 H244"/><animate attributeName="opacity" dur="2.4s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.15;.85;1"/></g><circle cx="346" cy="132" r="11" fill="none" stroke="#ffd966" stroke-width="3"><animate attributeName="r" values="11;24" dur="2.4s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="1.6s" repeatCount="indefinite"/></circle><line x1="318" y1="44" x2="318" y2="26" stroke="#2563eb" stroke-width="5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 318 44" to="360 318 44" dur="6s" repeatCount="indefinite"/></line></svg>',
+ 'pic-card.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="206" rx="176" ry="9" fill="'+L+'"/>'+
+  '<rect x="36" y="30" width="96" height="72" rx="8" fill="'+B+'"/><rect x="48" y="44" width="20" height="20" rx="3" fill="#fff" opacity=".85"/><rect x="48" y="72" width="72" height="8" rx="4" fill="#fff" opacity=".6"/>'+
+  '<rect x="152" y="92" width="96" height="72" rx="8" fill="#6c9cf3"/><rect x="164" y="106" width="20" height="20" rx="3" fill="#fff" opacity=".85"/><rect x="164" y="134" width="72" height="8" rx="4" fill="#fff" opacity=".6"/>'+
+  '<rect x="268" y="154" width="96" height="56" rx="8" fill="'+M+'"/><rect x="280" y="166" width="20" height="16" rx="3" fill="#fff" opacity=".9"/><rect x="280" y="190" width="72" height="7" rx="3.5" fill="#fff" opacity=".6"/>'+
+  '<path d="M84 110 V128 H140" fill="none" stroke="'+N+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10"/><path d="M200 172 V188 H262" fill="none" stroke="'+N+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/>'+
+  ''+
+  '<path d="M312 18 L346 30 V56 Q346 82 312 94 Q278 82 278 56 V30 Z" fill="#fff" stroke="'+G+'" stroke-width="6" stroke-linejoin="round"/><path d="M297 56 l11 11 l20 -23" fill="none" stroke="'+G+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g><circle r="9" fill="#ffd966" stroke="#f0b429" stroke-width="3"/><animateMotion dur="2.6s" repeatCount="indefinite" path="M84 110 V128 H140"/><animate attributeName="opacity" dur="2.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></g><g><circle r="9" fill="#ffd966" stroke="#f0b429" stroke-width="3"/><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M200 172 V188 H262"/><animate attributeName="opacity" dur="2.6s" begin="1.3s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.85;1"/></g><path d="M312 18 L346 30 V56 Q346 82 312 94 Q278 82 278 56 V30 Z" fill="none" stroke="#5fb34a" stroke-width="6"><animate attributeName="opacity" values="0;.8;0" dur="2.6s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="stroke-width" values="6;16" dur="2.6s" begin="1.8s" repeatCount="indefinite"/></path></svg>',
+    'pic-applause.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="206" rx="176" ry="9" fill="'+L+'"/>'+
+  '<circle cx="76" cy="62" r="18" fill="'+M+'"/><path d="M44 190 Q44 100 76 100 Q108 100 108 190 Z" fill="'+B+'"/>'+
+  '<circle cx="324" cy="62" r="18" fill="'+M+'"/><path d="M292 190 Q292 100 324 100 Q356 100 356 190 Z" fill="'+B+'"/>'+
+  '<path d="M104 128 L156 122" stroke="'+B+'" stroke-width="12" stroke-linecap="round"/><path d="M296 128 L244 122" stroke="'+B+'" stroke-width="12" stroke-linecap="round"/>'+
+  '<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="2.4s" repeatCount="indefinite"/><rect x="146" y="80" width="108" height="78" rx="8" fill="#fff" stroke="#f0b429" stroke-width="6"/><rect x="164" y="98" width="72" height="8" rx="4" fill="'+M+'"/><path d="M200 144 C180 130 180 118 190 115 C195 114 200 117 200 120 C200 117 205 114 210 115 C220 118 220 130 200 144 Z" fill="#e0524a"/>'+
+  '<path d="M200 26 L206 42 L224 43 L210 54 L215 71 L200 61 L185 71 L190 54 L176 43 L194 42 Z" fill="#ffd966"/></g>'+
+  '<g stroke-linecap="round" stroke-width="5"><path d="M140 40 l-10 -10" stroke="'+G+'"/><path d="M260 40 l10 -10" stroke="'+B+'"/><path d="M122 70 h-14" stroke="#f0b429"/><path d="M278 70 h14" stroke="#f0b429"/><animate attributeName="opacity" values=".15;1;.15" dur="1.8s" repeatCount="indefinite"/></g></svg>',
+    'pic-caliper.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="210" rx="176" ry="8" fill="'+L+'"/>'+
+      '<rect x="126.8" y="36" width="24" height="16" rx="3" fill="#e0524a"/><rect x="189.2" y="36" width="24" height="16" rx="3" fill="'+M+'"/>'+
+      '<rect x="110" y="50" width="120" height="124" rx="6" fill="'+B+'"/><rect x="110" y="50" width="120" height="14" rx="6" fill="'+N+'" opacity=".55"/><circle cx="170" cy="57" r="3.5" fill="'+B+'"/>'+
+      '<text x="170" y="118" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" style="font-family:inherit">PrismStack</text>'+
+      '<path d="M110 194 H230 M110 186 v16 M230 186 v16" stroke="'+M+'" stroke-width="4" stroke-linecap="round"/>'+
+      '<path d="M254 50 V174 M246 50 h16 M246 174 h16" stroke="'+M+'" stroke-width="4" stroke-linecap="round"/>'+
+      '<path d="M238 58 l36 -20" stroke="'+M+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1s" repeatCount="indefinite"/></path><circle cx="278" cy="36" r="5" fill="'+M+'"/>'+
+      '<circle cx="352" cy="150" r="24" fill="'+G+'"/><path d="M342 150 l8 9 l14 -17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="110" y="50" width="120" height="12" fill="#fff" opacity=".3"><animateTransform attributeName="transform" type="translate" values="0 0;0 112;0 112" keyTimes="0;.5;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".3;.3;0;0" keyTimes="0;.49;.5;1" dur="3.2s" repeatCount="indefinite"/></rect><circle cx="352" cy="150" r="24" fill="none" stroke="#5fb34a" stroke-width="5"><animate attributeName="r" values="24;40" dur="3.2s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3.2s" begin="1.6s" repeatCount="indefinite"/></circle></svg>'
+    };
+  }
+  var ILLS = illSvgs();
   function picFor(title) { for (var i = 0; i < PICS.length; i++) if (PICS[i][0].test(title)) return PICS[i]; return null; }
   // 양방향 소통채널 일러스트: 편지와 종이비행기가 협력사로 계속 날아가는 반복 애니메이션(SVG)
   var NL_PATH = 'M424 134 Q789 -18 1154 143';      // 삼성SDI → 협력사 (위쪽 곡선)
@@ -336,7 +370,7 @@
     var pn = $('.panels', el); if (el._parts.some(function (p) { return p.t === 'raw'; })) return false;
     var oldCls = pn.className;
     pn.className = 'panels withpic';
-    var fig = document.createElement('figure'); fig.className = 'aside'; fig.innerHTML = pic[1] === 'pic-newsletter.jpg' ? nlSvg(pic[2]) : '<img src="images/' + pic[1] + '" alt="' + pic[2] + '" style="object-position:' + pic[3] + '">';
+    var fig = document.createElement('figure'); fig.className = 'aside'; if (ILLS[pic[1]]) fig.className = 'aside ill'; fig.innerHTML = pic[1] === 'pic-newsletter.jpg' ? nlSvg(pic[2]) : ILLS[pic[1]] ? ILLS[pic[1]].replace('<svg ', '<svg class="il" role="img" aria-label="' + pic[2] + '" ') : '<img src="images/' + pic[1] + '" alt="' + pic[2] + '" style="object-position:' + pic[3] + '">';
     fig.style.gridRow = '1 / span ' + $$('.panel', pn).length;   // 박스가 여러 개여도 사진이 전체 높이를 차지하도록
     pn.appendChild(fig);
     if (overflows(el) || fillOf(el) < 50) {
