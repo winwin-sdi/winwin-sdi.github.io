@@ -496,3 +496,44 @@ html,body{background:#060d24}
   .s-intro h1 em{-webkit-text-fill-color:var(--blue)!important}
   .aside svg.nl{filter:invert(1) hue-rotate(180deg)!important}
 }
+/* ───────── 차분한 디자인(최종 덮어쓰기): 그라데이션·빛 번짐·그림자·알약 모양 제거, 단색·얇은 선·작은 모서리 ───────── */
+.slide.on .dt-title,.slide.on .ov-head,.slide.on .ov-sub,.slide.on.s-intro h1,.slide.on.s-chap h2,.slide.on.s-end h2{animation:none!important}
+.slide.on.halo .t-l,.slide.on.halo .dt-title h2,.slide.on.halo .ov-head h2,.slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2,#start h1{
+  background-image:none!important;-webkit-text-fill-color:currentColor!important;color:inherit;animation:none!important;filter:none!important}
+.slide.on.halo .t-l em{-webkit-text-fill-color:var(--blue)!important}
+.slide.on.halo.s-intro h1 em{-webkit-text-fill-color:var(--blue)!important}
+.s-intro,.s-chap,.s-end,#boot,#start{background:#0f1722!important}
+.s-intro h1 em,.chnum,.s-chap .ch-lab,.s-chap .bn,.key b{color:var(--blue)!important}
+.panel,.col,.key,.ov-ico,.dt-title .mini,.hflow.n2 .hs,.fi-step,.flow .fs{border-radius:6px!important}
+.panel,.col{border-top-width:2px!important;box-shadow:none!important}
+.compact .panel{border-top-width:2px!important}
+.key{background:#17212f!important;border:1px solid var(--line)!important;border-left:4px solid var(--blue)!important}
+.sl-sec,.ptags-l,.tag,.ctag,.ov-agenda>span,.hs em,.pv-b,.s-intro .badge,.s-chap .ctag{border-radius:4px!important}
+.s-chap .ctag{background:#17212f;color:#eaf0f7;border:1px solid var(--line)}
+.ctag{background:#17212f!important;color:#eaf0f7!important;border:1px solid var(--line)}
+.ctag:hover{background:#1d2a3c!important}
+.sl-sec{background:transparent!important;border:1px solid var(--line)!important}
+.tag{background:transparent!important}
+.ov-ico,.dt-title .mini{background:transparent!important;border:0!important}
+.ov-wm{display:none!important}
+.hs>i,.vs>i,.fi-step-num,.s-chap .ctag i{border-radius:6px!important;background:var(--blue)!important;color:#0f1722!important}
+.hs>i{box-shadow:none!important}
+.col li::before,.panel li::before{width:8px!important;height:8px!important;border-radius:1px!important;top:.75em!important}
+.panel.plain li::before{display:none!important}
+.col .ill::after,.aside::after{background:none!important;mix-blend-mode:normal!important}
+.col .ill img,.aside img,.aside svg.nl{filter:none!important}
+.panel a{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:4px!important}
+.ctag[role="button"]::after{content:none!important}
+#hud .chip.on{background:#3d5a80!important}
+.slide:has(.pdf-embed) .pv-bar{box-shadow:none!important}
+@media screen{
+:root{--bg:#0f1722;--card:#17212f;--tint:#1d2a3c;--line:#2e3d52;--blue:#7fa6d6;--navy:#f2f5f9;--ink:#e4e9f0;--mute:#97a5ba;--accent:#d9a05b;--accent-bg:#2a2216;--accent-line:#5e4a2a}
+html,body{background:#0b111a!important}
+.panel,.key{box-shadow:none!important}
+.stat{border-top-color:var(--blue)!important}
+.ov-agenda>span{background:#1d2a3c!important;color:#e4e9f0!important}
+.hflow.n2 .hs em{background:#0f1722!important}
+.hs::before{background:#3a4c66!important}
+#progress i{background:var(--blue)!important}
+.chip.on{background:#3d5a80!important}
+}
