@@ -12,7 +12,7 @@ window.CONTENT = {
           t: "banner",
           accent: "#2563eb",
           icon: "dollar",
-          text: "저금리 대출, 조기 지급, 2·3차 연계 지원"
+          text: "협력사 자금 유동성 강화 — 저금리 대출·조기 지급·2·3차 연계 지원"
         },
         {
           t: "label",
@@ -22,7 +22,7 @@ window.CONTENT = {
           t: "chap",
           num: "2",
           title: "금융지원",
-          desc: "상생협력펀드, 대금지급조건개선, 상생결제제도, 나이스윙크로 구성됩니다.",
+          desc: "상생협력펀드, 대금지급조건개선, 상생결제제도, 나이스윙크를 통해 협력사의 안정적인 경영환경을 조성합니다.",
           tags: ["상생협력펀드", "대금지급조건개선", "상생결제제도", "나이스윙크"]
         },
         {
@@ -192,7 +192,7 @@ window.CONTENT = {
           t: "banner",
           accent: "#2563eb",
           icon: "trend",
-          text: "컨설팅, 스마트공장, 성과공유"
+          text: "컨설팅·스마트공장·성과공유 — 협력사 종합 경쟁력 업그레이드"
         },
         {
           t: "label",
@@ -202,7 +202,7 @@ window.CONTENT = {
           t: "chap",
           num: "3",
           title: "역량향상지원",
-          desc: "혁신테마 컨설팅, 경영테마 컨설팅, 상생형 스마트공장, 성과공유제도로 구성됩니다.",
+          desc: "혁신테마 컨설팅, 경영테마 컨설팅, 상생형 스마트공장, 성과공유제도를 통해 협력사의 종합 경쟁력을 강화합니다.",
           tags: ["혁신테마 컨설팅", "경영테마 컨설팅", "상생형 스마트공장", "성과공유제도"]
         },
         {
@@ -213,7 +213,7 @@ window.CONTENT = {
               head: {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.35-4.35\"/><path d=\"M8 11h6M11 8v6\"/></svg>",
                 title: "혁신테마 컨설팅",
-                sub: "7개 테마별 현장 컨설팅",
+                sub: "현장 중심의 맞춤형 혁신 컨설팅",
                 key: { v: "7개 컨설팅 테마", l: "상시 신청 · 상반기 1~5월, 하반기 7~10월 과제 진행" }
               },
               parts: [
@@ -262,7 +262,7 @@ window.CONTENT = {
               head: {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75\"/></svg>",
                 title: "경영테마 컨설팅",
-                sub: "삼성SDI 퇴임 임원이 진행하는 경영 컨설팅",
+                sub: "삼성SDI 퇴임 임원의 경영 노하우 전수",
                 key: { v: "월 1회 이상 컨설팅", l: "퇴임 임원 · 3~11월 정기 과제 · SSP 회원사 대상" }
               },
               parts: [
@@ -317,7 +317,7 @@ window.CONTENT = {
               head: {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 20a2 2 0 002 2h16a2 2 0 002-2V8l-7 5V8l-7 5V4a2 2 0 00-2-2H4a2 2 0 00-2 2z\"/><path d=\"M17 18h1M12 18h1M7 18h1\"/></svg>",
                 title: "상생형 스마트공장",
-                sub: "제조 현장 스마트공장 구축 지원",
+                sub: "제조 현장의 디지털 전환 지원",
                 key: { v: "6종 시스템 지원", l: "MES · ERP · SCM · PLM · 에너지관리 · 제조자동화" }
               },
               parts: [
@@ -385,7 +385,7 @@ window.CONTENT = {
               head: {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>",
                 title: "성과공유제도",
-                sub: "협력 성과를 협력사와 나눔",
+                sub: "공동의 성과, 공정한 공유",
                 key: { v: "5단계 절차", l: "과제제안 → 목표·역할 → 표준계약 → 과제진행 → 성과공유" }
               },
               parts: [
@@ -426,7 +426,7 @@ window.CONTENT = {
           t: "banner",
           accent: "#2563eb",
           icon: "lock",
-          text: "기술자료 임치, 계측기 교정 지원"
+          text: "핵심 기술 보호 + 측정 신뢰성 확보 — 협력사 기술자산 안전 보관"
         },
         {
           t: "label",
@@ -436,7 +436,7 @@ window.CONTENT = {
           t: "chap",
           num: "4",
           title: "기술지원 및 보호",
-          desc: "기술자료 임치제도와 계측기 교정 지원으로 구성됩니다.",
+          desc: "기술자료 임치제도와 계측기 교정 지원을 통해 협력사의 기술자산을 안전하게 보호하고 생산 품질의 신뢰성을 높입니다.",
           tags: ["기술자료 임치제도", "계측기 교정 지원"]
         },
         {
@@ -542,7 +542,7 @@ window.CONTENT = {
           t: "banner",
           accent: "#2563eb",
           icon: "scale",
-          text: "ESG, 공정거래, 납품대금 제도"
+          text: "ESG·공정거래·납품대금 제도 — 법적 권익과 지속가능 거래환경 구축"
         },
         {
           t: "label",
@@ -552,7 +552,7 @@ window.CONTENT = {
           t: "chap",
           num: "5",
           title: "준법경영",
-          desc: "ESG 컨설팅, 표준하도급계약서, 납품대금연동제, 납품대금 조정협의제도로 구성됩니다.",
+          desc: "ESG 컨설팅, 표준하도급계약서, 납품대금연동제, 납품대금 조정협의제도를 통해 협력사와의 공정거래 생태계를 구축합니다.",
           tags: ["ESG 컨설팅", "표준하도급계약서", "납품대금연동제", "납품대금 조정협의"]
         },
         {
@@ -735,7 +735,7 @@ window.CONTENT = {
           t: "banner",
           accent: "#2563eb",
           icon: "message",
-          text: "A-DAY, 협의회, VOP, 시상"
+          text: "DAY·협의회·VOP·시상 — 쌍방향 소통으로 함께 만드는 동반성장"
         },
         {
           t: "label",
@@ -745,7 +745,7 @@ window.CONTENT = {
           t: "chap",
           num: "6",
           title: "소통",
-          desc: "A-DAY(Appreciation DAY), 우수제품전시회, 협력사 협의회(SSP), 양방향 소통채널, 우수협력사 시상, 구매상담회로 구성됩니다.",
+          desc: "A-DAY(Appreciation DAY), 우수제품전시회, 협력사 협의회(SSP), 양방향 소통채널, 우수협력사 시상, 구매상담회를 통해 협력사와 함께 성장합니다.",
           tags: ["A-DAY (Appreciation DAY)", "제품전시회", "협력사 협의회(SSP)", "양방향 소통채널", "우수협력사 시상", "구매상담회"]
         },
         {
@@ -756,7 +756,7 @@ window.CONTENT = {
               head: {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>",
                 title: "A-DAY / 제품전시",
-                sub: "Appreciation DAY",
+                sub: "Appreciation DAY — 연례 성과 공유의 장",
                 key: { v: "연례 행사", l: "동반성장 활동 공유 · 우수제품 전시 · 시상" }
               },
               parts: [
@@ -984,7 +984,7 @@ window.CONTENT = {
           t: "banner",
           accent: "#2563eb",
           icon: "cap",
-          text: "직무교육, 글로벌 연수, 채용 지원"
+          text: "직무교육·글로벌 연수·채용 지원 — 협력사 인재와 역량의 성장"
         },
         {
           t: "label",
@@ -994,7 +994,7 @@ window.CONTENT = {
           t: "chap",
           num: "7",
           title: "교육 채용",
-          desc: "협력사 교육프로그램과 인력채용 지원으로 구성됩니다.",
+          desc: "협력사 교육프로그램과 인력채용 지원을 통해 협력사의 차별화된 기술 경쟁력 확보와 구인난 해소를 지원합니다.",
           tags: ["협력사 교육프로그램", "인력채용 지원"]
         },
         {
