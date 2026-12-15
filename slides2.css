@@ -523,3 +523,10 @@ html,body{background:#060d24}
 /* ───────── 시작·불러오기 화면 제목: 빛 효과 대신 밝은 글씨 + 검정 강조 ───────── */
 #start h1,#boot h1{background-image:none!important;animation:none!important;filter:none!important;color:#eaf1ff;-webkit-text-fill-color:#eaf1ff}
 #start h1 em,#boot h1 em{font-style:normal;color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:3px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 12px rgba(140,190,255,.7),0 0 30px rgba(110,160,255,.4)}
+
+/* ───────── 세부 쪽 제목(.dt-title·.ov-head): 밝은 글씨 + 마지막 낱말 검정 강조 ───────── */
+.slide.on.halo .dt-title h2,.slide.on.halo .ov-head h2{--tc:#eaf1ff}
+.dt-title h2,.ov-head h2{color:#eaf1ff}
+.dt-title h2 em.ke,.ov-head h2 em.ke,.slide.on.halo .dt-title h2 em.ke,.slide.on.halo .ov-head h2 em.ke{font-style:normal;color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:5px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 14px rgba(140,190,255,.7),0 0 36px rgba(110,160,255,.4)}
+.compact .dt-title h2 em.ke{-webkit-text-stroke:4px #dbe8ff}
+@media print{.dt-title h2 em.ke,.ov-head h2 em.ke{-webkit-text-stroke:0!important;text-shadow:none!important}}

@@ -213,6 +213,13 @@
     return bad;
   }
   /* "* 주석" 항목은 불릿 대신 ※ 로 표시한다(불릿 + 별표가 겹쳐 보이지 않게) */
+  /* 제목: 마지막 낱말(괄호 부분 제외)을 강조(검정 글씨 + 밝은 외곽선), 앞부분은 밝은 글씨 */
+  function ttlHtml(t) {
+    t = String(t); if (t.indexOf('<') >= 0) return t;
+    var suf = '', m = /\s*(\([^)]*\))\s*$/.exec(t); if (m) { suf = ' ' + m[1]; t = t.slice(0, m.index); }
+    var i = t.lastIndexOf(' '), a = i > 0 ? t.slice(0, i + 1) : '', b = i > 0 ? t.slice(i + 1) : t;
+    return a + '<em class="ke">' + b + '</em>' + suf;
+  }
   function noteLi(t) { var m = /^\s*\*\s*(.+)$/.exec(t); return m ? '<li class="note"><i>※</i>' + fx(m[1]) + '</li>' : '<li>' + fx(t) + '</li>'; }
   /* 가로 절차 도식 재설계: 박스+화살표 → "번호 원이 선으로 이어진 타임라인"(원 아래에 단계명, 괄호 부분은 보조 칩) */
   function hstep(n, raw, last) {
@@ -250,7 +257,7 @@
   function buildDetail(card, secName, parts, titleNote) {
     var h = card.head;
     var el = newSlide('', secName, h.title + (titleNote ? ' · ' + titleNote : ''));
-    body(el).innerHTML = '<div class="dt-title"><div class="mini">' + h.icon + '</div><h2>' + h.title + '</h2></div><div class="panels"></div>';
+    body(el).innerHTML = '<div class="dt-title"><div class="mini">' + h.icon + '</div><h2>' + ttlHtml(h.title) + '</h2></div><div class="panels"></div>';
     var pn = $('.panels', el);
     function layout(cols) {
       pn.className = 'panels c' + cols;
@@ -407,7 +414,7 @@
         return m ? '<span class="tag">' + m[1] + '</span><span class="tag-d">' + fx(m[2]) + '</span>' : '<span class="tag">' + fx(t.text) + '</span>';
       }).join('') + '</div>' : '';
     var right = (h.key ? '<div class="key ' + (h.key.v.length > 14 ? 'k3' : h.key.v.length > 7 ? 'k2' : '') + '"><b>' + h.key.v + '</b><span>' + fx(h.key.l) + '</span></div>' : '') + tagHtml;
-    body(ov).innerHTML = '<div class="ov"><div class="ov-l"><div class="ov-head"><div class="ov-ico">' + h.icon + '</div><div><h2>' + h.title + '</h2></div></div>' +
+    body(ov).innerHTML = '<div class="ov"><div class="ov-l"><div class="ov-head"><div class="ov-ico">' + h.icon + '</div><div><h2>' + ttlHtml(h.title) + '</h2></div></div>' +
       (h.sub ? '<div class="ov-sub">' + h.sub + '</div>' : '') + desc.map(function (d) { return '<p class="ov-desc">' + fx(d.html) + '</p>'; }).join('') +
       (agenda.length ? '<div class="ov-agenda"><b>상세 구성</b>' + agenda.map(function (a) { return '<span>' + fx(a) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
       '<div class="ov-r">' + right + '</div><div class="ov-wm" aria-hidden="true">' + h.icon + '</div></div>';
