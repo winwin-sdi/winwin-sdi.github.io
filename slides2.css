@@ -624,3 +624,9 @@ html,body{background:#0b1766}
 .slide:has(.pdf-embed) .pv-c{grid-column:auto;grid-row:auto;font-size:28px;min-width:110px;text-align:center}
 .slide:has(.pdf-embed) .pv-b{font-size:22px;padding:6px 22px}
 .slide:has(.pdf-embed) .pv-b:first-child,.slide:has(.pdf-embed) .pv-b:last-child{grid-column:auto;grid-row:auto}
+/* 하단 메뉴와 겹치지 않게: 문서 이미지를 조금 줄이고 쪽 넘김 막대를 그 아래에 둔다 */
+.pdf-embed .pv-stage{height:900px}
+.pdf-embed .pv-stage img{max-height:900px!important;height:900px}
+.slide:has(.pdf-embed) .pv-bar{bottom:-64px;padding:4px 12px;gap:14px}
+.slide:has(.pdf-embed) .pv-c{font-size:24px;min-width:90px}
+.slide:has(.pdf-embed) .pv-b{font-size:20px;padding:4px 18px}
