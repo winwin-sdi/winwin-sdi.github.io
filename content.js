@@ -54,7 +54,7 @@ window.CONTENT = {
                 {
                   t: "box",
                   title: "지원한도 (단위: 억원)",
-                  html: "<table class=\"tbl\"> <thead><tr><th>구분</th><th>합계</th><th>기본</th><th>상생프로그램 참여</th><th>SSP</th></tr></thead> <tbody> <tr><td>1차사</td><td><strong>40</strong></td><td>20</td><td>10</td><td>10</td></tr> <tr><td>2차사</td><td><strong>15</strong></td><td>10</td><td>5</td><td>-</td></tr> <tr><td>3차사</td><td><strong>10</strong></td><td>10</td><td>-</td><td>-</td></tr> </tbody> </table>"
+                  html: "<table class=\"tbl eq\"> <thead><tr><th>구분</th><th>합계</th><th>기본</th><th>상생프로그램 참여</th><th>SSP</th></tr></thead> <tbody> <tr><td>1차사</td><td><strong>40</strong></td><td>20</td><td>10</td><td>10</td></tr> <tr><td>2차사</td><td><strong>15</strong></td><td>10</td><td>5</td><td>-</td></tr> <tr><td>3차사</td><td><strong>10</strong></td><td>10</td><td>-</td><td>-</td></tr> </tbody> </table>"
                 },
                 {
                   t: "box",

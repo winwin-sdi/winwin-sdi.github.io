@@ -575,3 +575,46 @@ html,body{background:#060d24}
 .panel.hasfill>.hflow.n2 .hs+.hs::before{left:-64px;width:64px;font-size:60px}
 .panel.hasfill>ul.pbl li{font-size:32px}
 .panel.sfbig ul.pbl li{font-size:32px}
+
+/* ───────── 화면 톤 개선(2026-12-15): C2안 · 삼성 블루(#1428A0) + 반투명 유리 박스 ───────── */
+@media screen{
+:root{--bg:#0f1f7a;--blue:#a9c8ff;--line:rgba(255,255,255,.38);--mute:#d3e0ff}
+html,body{background:#0b1766}
+.slide{background:radial-gradient(1200px 700px at 88% -10%,#2f5bff 0%,rgba(47,91,255,0) 60%),linear-gradient(165deg,#1428a0 0%,#0b1a6c 100%)}
+.s-intro,.s-end,.s-chap,#boot,#start{background:radial-gradient(1200px 800px at 82% 0%,#3d68ff 0%,rgba(61,104,255,0) 60%),linear-gradient(135deg,#0b1a6c 0%,#1428a0 100%)}
+.panel,.col{background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.38);border-top:10px solid #fff;box-shadow:0 12px 30px rgba(3,10,70,.35);backdrop-filter:blur(2px)}
+.panel li::before,.col li::before{background:#fff}
+.panel>h3{color:#cfe0ff}
+.hs>i,.vs>i,.fi-step-num{background:#fff;color:#1428a0}
+.hs>i{box-shadow:0 0 0 8px rgba(20,40,160,.9)}
+.hs::before,.vs::before{background:rgba(255,255,255,.4)}
+.hflow.n2 .hs,.fi-step,.flow .fs{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+.hflow.n2 .hs em,.hs em{background:rgba(255,255,255,.2);color:#fff}
+.panel th{background:rgba(255,255,255,.16)}
+.panel th,.panel td{border-color:rgba(255,255,255,.35)}
+.sl-sec,.tag,.ov-agenda>span{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);color:#fff}
+.key{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.6)}
+.key b{color:#fff}
+.ctag{background:#fff;color:#1428a0}
+.s-chap .ctag i{background:#1428a0;color:#fff}
+.aside.ill,.sfill{background:#0d1d78!important;border-color:rgba(255,255,255,.4)!important}
+}
+
+.panel table.tbl.eq{table-layout:fixed;width:100%}
+.panel table.tbl.eq th,.panel table.tbl.eq td{width:20%}
+
+/* ───────── C2 강한 보강(2026-12-15): 박스를 짙게 해 글자 대비 확보(프로젝터 대비) ───────── */
+@media screen{
+:root{--mute:#e3ecff}
+.panel,.col{background:linear-gradient(165deg,rgba(4,12,80,.94),rgba(8,22,108,.90));border:2px solid rgba(255,255,255,.55);border-top:10px solid #fff;box-shadow:0 14px 34px rgba(2,8,60,.5)}
+.key{background:linear-gradient(135deg,rgba(7,18,100,.72),rgba(20,40,160,.62));border-color:rgba(255,255,255,.7)}
+.hflow.n2 .hs,.fi-step,.flow .fs{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
+.hs em,.hflow.n2 .hs em{background:rgba(255,255,255,.24)}
+.panel th{background:rgba(255,255,255,.22)}
+.panel th,.panel td{border-color:rgba(255,255,255,.5)}
+.panel li.note,.panel .note,.panel p[style]{color:#e3ecff!important}
+.sl-sec,.tag,.ov-agenda>span{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.7)}
+.aside.ill,.sfill{background:rgba(7,18,100,.72)!important;border-color:rgba(255,255,255,.55)!important}
+.aside svg.nl{filter:hue-rotate(10deg) saturate(.8) brightness(1.15)}
+.aside:has(svg.nl){background:#0a1a78}
+}
