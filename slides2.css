@@ -618,3 +618,9 @@ html,body{background:#0b1766}
 .aside svg.nl{filter:hue-rotate(10deg) saturate(.8) brightness(1.15)}
 .aside:has(svg.nl){background:#0a1a78}
 }
+
+/* 쪽 넘김 막대: 문서를 가리지 않도록 문서 아래 여백으로 이동(가로 한 줄) */
+.slide:has(.pdf-embed) .pv-bar{display:flex;flex-direction:row;align-items:center;justify-content:center;width:auto;gap:18px;padding:6px 14px;top:auto;bottom:-72px;right:auto;left:50%;transform:translateX(-50%);border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.slide:has(.pdf-embed) .pv-c{grid-column:auto;grid-row:auto;font-size:28px;min-width:110px;text-align:center}
+.slide:has(.pdf-embed) .pv-b{font-size:22px;padding:6px 22px}
+.slide:has(.pdf-embed) .pv-b:first-child,.slide:has(.pdf-embed) .pv-b:last-child{grid-column:auto;grid-row:auto}
