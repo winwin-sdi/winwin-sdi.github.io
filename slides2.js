@@ -214,6 +214,11 @@
   }
   /* "* 주석" 항목은 불릿 대신 ※ 로 표시한다(불릿 + 별표가 겹쳐 보이지 않게) */
   /* 제목: 마지막 낱말(괄호 부분 제외)을 강조(검정 글씨 + 밝은 외곽선), 앞부분은 밝은 글씨 */
+  /* 장 제목: 4글자 이상이면 끝 2글자만 강조, 그보다 짧으면 전체 강조 */
+  function chTtl(t) {
+    t = String(t); if (t.indexOf('<') >= 0) return t;
+    return t.length >= 4 ? t.slice(0, -2) + '<em>' + t.slice(-2) + '</em>' : '<em>' + t + '</em>';
+  }
   function ttlHtml(t) {
     t = String(t); if (t.indexOf('<') >= 0) return t;
     var suf = '', m = /\s*(\([^)]*\))\s*$/.exec(t); if (m) { suf = ' ' + m[1]; t = t.slice(0, m.index); }
@@ -408,7 +413,7 @@
     if (!card.noOverview) {
     var agenda = rest.filter(function (p) { return p.t === 'box' && p.title; }).map(function (p) { return p.title.replace(/\s*\(.*$/, ''); }).filter(function (v, i, a) { return v && a.indexOf(v) === i; }).slice(0, 4);   // 이 카드의 상세 박스 제목들
     var ov = newSlide(h.key ? '' : 'nokey', secName, h.title);
-    var allTier = tags && tags.tags.length && tags.tags.every(function (t) { return /^\d[\d·~\-,]*차/.test(t.text) && !/\(.{12,}\)/.test(t.text); });   // "1차 · 2차" 처럼 의미가 불분명한 칩에는 "지원 대상" 라벨을 붙인다
+    var allTier = tags && tags.tags.length;   // "1차 · 2차" 처럼 의미가 불분명한 칩에는 "지원 대상" 라벨을 붙인다
     var tagHtml = tags ? '<div class="ptags">' + (allTier ? '<span class="ptags-l">지원 대상</span>' : '') + tags.tags.map(function (t) {
         var m = /^(.+?) \((.{12,})\)$/.exec(t.text);   // "1차 (긴 설명)" 은 태그 + 대상 설명 두 줄로 나눈다
         return m ? '<span class="tag">' + m[1] + '</span><span class="tag-d">' + fx(m[2]) + '</span>' : '<span class="tag">' + fx(t.text) + '</span>';
@@ -467,6 +472,13 @@
       pn.style.setProperty('--rf', ok + 'px');
       if ($$('.panel', pn).length > 1 && !stretchedFull(pn, .5)) { pn.classList.remove('roomy'); pn.style.removeProperty('--rf'); }   // 박스 안이 너무 비면 원래대로
     });
+    /* 박스를 키우지 못한 장은 여백이 아래로 몰리지 않게, 제목+박스 묶음을 세로 가운데로 내린다(쪽 나눔이 끝난 뒤에 적용하므로 쪽 수는 그대로) */
+    made.forEach(function (el) {
+      var pn = $('.panels', el);
+      if (!pn || pn.classList.contains('roomy') || el._parts.some(function (p) { return p.t === 'raw' || (p.html && /tbl|<table|photo-grid|<img/.test(p.html)); })) return;
+      var free = pn.clientHeight - fillOf(el) / 100 * pn.clientHeight;
+      if (free > 40) body(el).style.paddingTop = (28 + Math.round(free * 0.45)) + 'px';
+    });
     made.forEach(function (el, i) {
       var cont = made.length > 1 ? ' (' + (i + 1) + '/' + made.length + ')' : '';
       $('.sl-cont', el).textContent = h.title + cont;
@@ -481,7 +493,7 @@
     var chap = s.blocks.filter(function (b) { return b.t === 'chap'; })[0];
     if (chap) {
       var el = newSlide('s-chap', n, '');
-      body(el).innerHTML = '<div class="ch-l"><div class="chnum">' + String(chap.num).replace(/^(\d)$/, '0$1') + '</div><h2>' + chap.title + '</h2>' +
+      body(el).innerHTML = '<div class="ch-l"><div class="chnum">' + String(chap.num).replace(/^(\d)$/, '0$1') + '</div><h2>' + chTtl(chap.title) + '</h2>' +
         (banner ? '<div class="bn">' + banner.text + '</div>' : '') + '<div class="desc">' + chap.desc + '</div></div>' +
         '<div class="ch-r"><div class="ch-lab">PROGRAM</div><div class="ctags">' + chap.tags.map(function (t, i) { return '<span class="ctag"><i>' + (i + 1) + '</i><span class="ct-t">' + t + '</span></span>'; }).join('') + '</div></div>';
       push(el, { sec: n, secId: s.id, kind: 'chap' });

@@ -516,9 +516,10 @@ html,body{background:#060d24}
 /* ───────── 표지·장 제목: 밝은 글씨 + 검정 강조(밝은 외곽선·푸른 빛) ───────── */
 .slide.on.halo.s-intro h1{--tc:#ffffff;--th:#ffffff}
 .s-intro h1 em,.slide.on.halo.s-intro h1 em{color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:8px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 22px rgba(140,190,255,.7),0 0 56px rgba(110,160,255,.4)}
-.s-chap h2,.slide.on.halo.s-chap h2{background-image:none;color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:8px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 22px rgba(140,190,255,.7),0 0 56px rgba(110,160,255,.4)}
+.s-chap h2,.slide.on.halo.s-chap h2{background-image:none;color:#ffffff;-webkit-text-fill-color:#ffffff;--tc:#ffffff}
+.s-chap h2 em,.slide.on.halo.s-chap h2 em{font-style:normal;color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:8px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 22px rgba(140,190,255,.7),0 0 56px rgba(110,160,255,.4)}
 .s-chap .chnum{color:#ffffff}
-@media print{.s-intro h1 em,.s-chap h2{-webkit-text-stroke:0!important;text-shadow:none!important}}
+@media print{.s-intro h1 em,.s-chap h2 em{-webkit-text-stroke:0!important;text-shadow:none!important}}
 
 /* ───────── 시작·불러오기 화면 제목: 빛 효과 대신 밝은 글씨 + 검정 강조 ───────── */
 #start h1,#boot h1{background-image:none!important;animation:none!important;filter:none!important;color:#ffffff;-webkit-text-fill-color:#ffffff}
@@ -530,3 +531,21 @@ html,body{background:#060d24}
 .dt-title h2 em.ke,.ov-head h2 em.ke,.slide.on.halo .dt-title h2 em.ke,.slide.on.halo .ov-head h2 em.ke{font-style:normal;color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:5px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 14px rgba(140,190,255,.7),0 0 36px rgba(110,160,255,.4)}
 .compact .dt-title h2 em.ke{-webkit-text-stroke:4px #dbe8ff}
 @media print{.dt-title h2 em.ke,.ov-head h2 em.ke{-webkit-text-stroke:0!important;text-shadow:none!important}}
+/* 검정 강조 제목 디자인 해제: 모든 제목 순백 단색 */
+.s-intro h1 em,.slide.on.halo.s-intro h1 em,.s-chap h2 em,.slide.on.halo.s-chap h2 em,#start h1 em,#boot h1 em,.dt-title h2 em.ke,.ov-head h2 em.ke,.compact .dt-title h2 em.ke,.compact .ov-head h2 em.ke{font-style:normal!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;-webkit-text-stroke:0!important;paint-order:normal!important;text-shadow:none!important}
+/* 은은한 후광: 눈부시지 않게, 그러나 또렷이 */
+.s-intro h1,.slide.on.halo.s-intro h1,.s-chap h2,.slide.on.halo.s-chap h2,#start h1,#boot h1,.dt-title h2,.ov-head h2,
+.s-intro h1 em,.slide.on.halo.s-intro h1 em,.s-chap h2 em,.slide.on.halo.s-chap h2 em,#start h1 em,#boot h1 em,.dt-title h2 em.ke,.ov-head h2 em.ke{
+  text-shadow:0 0 14px rgba(110,165,255,.50),0 0 38px rgba(80,135,255,.34),0 3px 10px rgba(0,10,40,.45)!important}
+.dt-title h2,.ov-head h2,.dt-title h2 em.ke,.ov-head h2 em.ke{text-shadow:0 0 10px rgba(110,165,255,.42),0 0 26px rgba(80,135,255,.28),0 2px 6px rgba(0,10,40,.4)!important}
+@media print{.s-intro h1,.s-chap h2,.dt-title h2,.ov-head h2,.s-intro h1 em,.s-chap h2 em,.dt-title h2 em.ke,.ov-head h2 em.ke{text-shadow:none!important}}.dt-title h2,.ov-head h2,.slide.on.halo .dt-title h2,.slide.on.halo .ov-head h2{background-image:none!important;-webkit-text-fill-color:#ffffff!important;color:#ffffff!important}
+
+/* ───────── 간격 균형 정리 ─────────
+   1) 세부 쪽: 제목 아래 첫 박스 간격을 모든 쪽에서 동일하게(가운데 정렬로 쪽마다 달라지던 것 고정)
+   2) 박스 안 소제목: 같은 줄의 박스끼리 같은 높이에서 시작
+   3) 사진 카드: 사진 높이를 같게 하고 하단에 맞춰 사진-글 간격 일정 */
+.panels:not(.roomy){align-content:center}
+.panels.roomy.c2>.panel,.panels.roomy.c3>.panel{justify-content:flex-start}
+.col:has(.ico) .ill{flex:none;height:164px;margin-top:auto}
+/* 지원 대상 라벨: 주황 대신 쪽 전체 파랑 톤으로 통일 */
+.ptags-l{color:#fff!important;background:rgba(70,130,255,.30)!important;border:2px solid rgba(130,180,255,.65)!important}
