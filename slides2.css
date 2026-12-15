@@ -549,3 +549,29 @@ html,body{background:#060d24}
 .col:has(.ico) .ill{flex:none;height:164px;margin-top:auto}
 /* 지원 대상 라벨: 주황 대신 쪽 전체 파랑 톤으로 통일 */
 .ptags-l{color:#fff!important;background:rgba(70,130,255,.30)!important;border:2px solid rgba(130,180,255,.65)!important}
+
+/* 2단계 절차 도식: 큰 세로 박스 대신 번호 원 + 글자를 가로로 놓은 낮은 박스 */
+.hflow.n2{gap:76px;padding:4px 0 0}
+.hflow.n2 .hs{display:grid;grid-template-columns:auto 1fr;align-items:center;justify-content:center;column-gap:24px;min-height:0;padding:26px 32px;text-align:left}
+.hflow.n2 .hs>i{grid-row:1/span 2;margin:0;width:64px;height:64px;font-size:34px}
+.hflow.n2 .hs b{font-size:38px;text-align:left;align-self:end}
+.hflow.n2 .hs em{grid-column:2;justify-self:start;align-self:start;margin-top:10px;font-size:26px}
+.hflow.n2 .hs:not(:has(em)) b{align-self:center;grid-row:1/span 2}
+.hflow.n2 .hs+.hs::before{left:-76px;width:76px}
+/* 스마트공장 일러스트: 지원금액 박스 오른쪽 빈 공간 */
+.panel.hasfill{display:grid;grid-template-columns:minmax(0,1fr) 560px;column-gap:32px;align-content:center}
+.panel.hasfill>h3,.panel.hasfill>ul{grid-column:1}
+.panel.hasfill>.sfill{grid-column:2;grid-row:1/span 2;position:relative;margin:0;border-radius:22px;overflow:hidden;background:#0d1a3d;border:2px solid var(--line);min-height:210px}
+.sfill svg.il{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media print{.sfill{border-color:#bbb}}.hflow.n2 .hs{grid-template-columns:auto auto;column-gap:28px}
+/* 일러스트가 들어간 박스(스마트공장·ESG): 오른쪽 그림 + 글자 키움 */
+.panel.hasfill>.hflow{grid-column:1;grid-row:2;align-self:center}
+.panel.hasfill>h3{grid-row:1}
+.panel.hasfill:has(>.hflow){grid-template-columns:minmax(0,1fr) 520px}
+.panel.hasfill>.hflow.n2{gap:64px}
+.panel.hasfill>.hflow.n2 .hs{padding:22px 22px;column-gap:20px}
+.panel.hasfill>.hflow.n2 .hs b{font-size:34px}
+.panel.hasfill>.hflow.n2 .hs>i{width:58px;height:58px;font-size:30px}
+.panel.hasfill>.hflow.n2 .hs+.hs::before{left:-64px;width:64px;font-size:60px}
+.panel.hasfill>ul.pbl li{font-size:32px}
+.panel.sfbig ul.pbl li{font-size:32px}
