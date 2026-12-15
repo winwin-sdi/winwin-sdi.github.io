@@ -512,3 +512,10 @@ html,body{background:#060d24}
 @media print{.slide .t-l,.slide .dt-title h2,.slide .ov-head h2,.slide.s-intro h1,.slide.s-chap h2,.slide.s-end h2{animation:none!important;filter:none!important}}
 /* 일러스트 칸: 사진 대신 SVG 그림 */
 .aside.ill{background:#0d1a3d;border:2px solid var(--line)}.aside.ill::after{display:none}.aside svg.il{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ───────── 표지·장 제목: 밝은 글씨 + 검정 강조(밝은 외곽선·푸른 빛) ───────── */
+.slide.on.halo.s-intro h1{--tc:#eaf1ff;--th:#ffffff}
+.s-intro h1 em,.slide.on.halo.s-intro h1 em{color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:8px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 22px rgba(140,190,255,.7),0 0 56px rgba(110,160,255,.4)}
+.s-chap h2,.slide.on.halo.s-chap h2{background-image:none;color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:8px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 22px rgba(140,190,255,.7),0 0 56px rgba(110,160,255,.4)}
+.s-chap .chnum{color:#eaf1ff}
+@media print{.s-intro h1 em,.s-chap h2{-webkit-text-stroke:0!important;text-shadow:none!important}}
