@@ -475,7 +475,7 @@
     /* 박스를 키우지 못한 장은 여백이 아래로 몰리지 않게, 제목+박스 묶음을 세로 가운데로 내린다(쪽 나눔이 끝난 뒤에 적용하므로 쪽 수는 그대로) */
     made.forEach(function (el) {
       var pn = $('.panels', el);
-      if (!pn || pn.classList.contains('roomy') || el._parts.some(function (p) { return p.t === 'raw' || (p.html && /tbl|<table|photo-grid|<img/.test(p.html)); })) return;
+      if (!pn || pn.classList.contains('roomy') || pn.querySelector('.aside') || el._parts.some(function (p) { return p.t === 'raw' || (p.html && /tbl|<table|photo-grid|<img/.test(p.html)); })) return;
       var free = pn.clientHeight - fillOf(el) / 100 * pn.clientHeight;
       if (free > 40) body(el).style.paddingTop = (28 + Math.round(free * 0.45)) + 'px';
     });
