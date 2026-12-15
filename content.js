@@ -569,8 +569,8 @@ window.CONTENT = {
           t: "chap",
           num: "5",
           title: "준법경영",
-          desc: "ESG 컨설팅, 표준하도급계약서, 납품대금연동제, 납품대금 조정협의제도를 통해 협력사와의 공정거래 생태계를 구축합니다.",
-          tags: ["ESG 컨설팅", "표준하도급계약서", "납품대금연동제", "납품대금 조정협의"]
+          desc: "ESG 컨설팅, 표준하도급계약서, 납품대금연동제, 납품대금 조정협의제도, 기술분쟁 소송보험료 지원을 통해 협력사와의 공정거래 생태계를 구축합니다.",
+          tags: ["ESG 컨설팅", "표준하도급계약서", "납품대금연동제", "납품대금 조정협의", "기술분쟁 소송보험료 지원"]
         },
         {
           t: "group",
@@ -736,6 +736,59 @@ window.CONTENT = {
                   tags: [
                     {
                       text: "1차"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          t: "group",
+          cls: "pg2",
+          cards: [
+            {
+              head: {
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg>",
+                title: "기술분쟁 소송보험료 지원",
+                sub: "소송보험 보험료 지원",
+                key: { v: "보험료 전액 지원", l: "정부 70% + 삼성SDI 30%" }
+              },
+              parts: [
+                {
+                  t: "desc",
+                  html: "특허, 상표, 디자인, 영업비밀 관련 기술이 침해되거나 분쟁이 발생했을 때 소송에 필요한 법률비용을 보장해 주는 「중소기업 기술분쟁 소송보험」의 보험료를 지원하는 제도"
+                },
+                {
+                  t: "box",
+                  title: "제도 소개",
+                  items: [
+                    "<strong>소송보험:</strong> 특허·상표·디자인·영업비밀 관련 기술의 침해 또는 분쟁 발생 시 소송에 필요한 법률비용을 보장",
+                    "<strong>정부 지원:</strong> 보험료의 70%를 정부가 지원하여 중소기업의 보험료 부담을 30%로 경감"
+                  ]
+                },
+                {
+                  t: "box",
+                  title: "지원 내용",
+                  items: [
+                    "<strong>지원 대상:</strong> 1, 2차 중소 협력사",
+                    "<strong>지원 내용:</strong> 협력사 부담 보험료 30%를 삼성SDI가 지원<br>(1개사당 평균 보험료 2,438,000원 중 731,400원(30%))"
+                  ]
+                },
+                {
+                  t: "box",
+                  style: "margin-top:.1rem",
+                  title: "이용 절차",
+                  html: "<div class=\"flow-infographic\"> <div class=\"fi-step\"><div class=\"fi-step-num\">1</div>협력사<br>수요 조사</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">2</div>지원 업체<br>선정</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">3</div>대·중소·농어업협력재단에<br>지원 업체 제출</div> </div>"
+                },
+                {
+                  t: "tags",
+                  tags: [
+                    {
+                      text: "1차"
+                    },
+                    {
+                      text: "2차"
                     }
                   ]
                 }
