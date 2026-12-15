@@ -725,7 +725,7 @@
   });
   /* 시작 화면: 한 번 누르면(클릭/아무 키) 전체화면으로 들어가며 슬라이드로 부드럽게 겹쳐 넘어간다 */
   var st = document.createElement('div'); st.id = 'start';
-  st.innerHTML = '<div><h1>삼성SDI 상생협력 프로그램</h1><p class="st-line">화면을 클릭<svg class="ic-m" viewBox="0 0 40 56" aria-hidden="true"><rect x="3" y="3" width="34" height="50" rx="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 3v20M3 23h34" stroke="#fff" stroke-width="3" fill="none"/><path d="M5 23V20a15 15 0 0 1 15-17v20z" fill="#4f8dff"/></svg>하거나 엔터키<span class="ic-k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></svg></span>를 눌러주세요</p></div>';
+  st.innerHTML = '<div><h1>삼성SDI 상생협력 <em>프로그램</em></h1><p class="st-line">화면을 클릭<svg class="ic-m" viewBox="0 0 40 56" aria-hidden="true"><rect x="3" y="3" width="34" height="50" rx="17" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 3v20M3 23h34" stroke="#fff" stroke-width="3" fill="none"/><path d="M5 23V20a15 15 0 0 1 15-17v20z" fill="#4f8dff"/></svg>하거나 엔터키<span class="ic-k" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5"/><path d="M9 11l-4 4 4 4"/></svg></span>를 눌러주세요</p></div>';
   document.body.appendChild(st);
   document.body.classList.add('ready');
   var boot = document.getElementById('boot'); boot && boot.parentNode.removeChild(boot);

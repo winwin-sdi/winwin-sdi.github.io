@@ -519,3 +519,7 @@ html,body{background:#060d24}
 .s-chap h2,.slide.on.halo.s-chap h2{background-image:none;color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:8px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 22px rgba(140,190,255,.7),0 0 56px rgba(110,160,255,.4)}
 .s-chap .chnum{color:#eaf1ff}
 @media print{.s-intro h1 em,.s-chap h2{-webkit-text-stroke:0!important;text-shadow:none!important}}
+
+/* ───────── 시작·불러오기 화면 제목: 빛 효과 대신 밝은 글씨 + 검정 강조 ───────── */
+#start h1,#boot h1{background-image:none!important;animation:none!important;filter:none!important;color:#eaf1ff;-webkit-text-fill-color:#eaf1ff}
+#start h1 em,#boot h1 em{font-style:normal;color:#0a0a0c;-webkit-text-fill-color:#0a0a0c;-webkit-text-stroke:3px #dbe8ff;paint-order:stroke fill;text-shadow:0 0 12px rgba(140,190,255,.7),0 0 30px rgba(110,160,255,.4)}
