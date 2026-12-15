@@ -630,3 +630,23 @@ html,body{background:#0b1766}
 .slide:has(.pdf-embed) .pv-bar{bottom:-64px;padding:4px 12px;gap:14px}
 .slide:has(.pdf-embed) .pv-c{font-size:24px;min-width:90px}
 .slide:has(.pdf-embed) .pv-b{font-size:20px;padding:4px 18px}
+/* 교정 신청서 다운로드 버튼 */
+.dl-btn{display:inline-block;padding:.45rem 1.4rem;border-radius:999px;background:#fff;color:#1428a0!important;font-weight:800;font-size:.85rem;text-decoration:none;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.dl-btn:hover{background:#dbe8ff}
+@media print{.dl-btn{display:none}}
+.panel img[src*="calibration-form"]{width:820px!important;max-width:100%!important;height:auto!important;margin-left:auto!important;margin-right:auto!important}
+
+.panel a.dl-btn,.pdf-embed a.dl-btn{background:#fff!important;color:#1428a0!important;font-weight:800;font-size:.8rem;padding:.35rem 1.3rem}
+
+/* 31쪽 교정 신청서 양식 (엑셀 양식 재현, 벡터 표) */
+.cal-form{margin-top:.4rem}
+.cal-form table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;color:#0b1f4d;font-size:11px;line-height:1.2}
+.cal-form th,.cal-form td{border:1px solid #6b7fa8;padding:2px 3px;text-align:center;height:19px;word-break:keep-all}
+.cal-form th{background:#deeaf6;font-weight:700}
+.cal-form th.ttl{font-size:15px;letter-spacing:.3em;padding:4px;background:#fff;border-bottom:2px solid #1428a0}
+.cal-form tr.hd th{background:#ffffcc;font-size:10px}
+.cal-form tr.bd td{height:17px;font-size:10px}
+.cal-form tr.bd td:first-child{background:#f3f7fc;font-weight:700}.panel .cal-form th,.panel .cal-form td{color:#0b1f4d!important;font-size:13px;height:21px;padding:2px 3px}
+.panel .cal-form th.ttl{font-size:18px;height:30px}
+.panel .cal-form tr.hd th{font-size:11.5px;line-height:1.15}
+.panel .cal-form tr.bd td{font-size:12px;height:19px}
