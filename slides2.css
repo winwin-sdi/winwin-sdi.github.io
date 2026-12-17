@@ -814,3 +814,103 @@ body:not(.rot).hud-on #hud{opacity:1;pointer-events:auto}
 .panels.c2:has(.vsteps.two) .vs>i{width:60px;height:60px;font-size:34px}
 .panels.c2:has(.vsteps.two) .vs b{font-size:38px;padding-top:8px}
 .panels.c2:has(.vsteps.two) .vs .vd{font-size:32px}
+/* 표 머리글 칸 사이 세로 구분선이 보이도록 */
+@media screen{
+.panel table.tbl th{border-color:#dbe8ff!important}
+.panel table.tbl th+th,.panel table.tbl tr>th:not(:first-child){border-left:2px solid #7f9fdc!important}
+}@media screen{
+.panel table.tbl{border-collapse:separate;border-spacing:0}
+.panel table.tbl th:not(:first-child){box-shadow:inset 3px 0 0 #6f8fd0!important}
+}
+/* 표 머리글 구분선: 본문 선과 같은 굵기·위치로 맞춤 (이전 시도 덮어씀) */
+@media screen{
+.panel table.tbl{border-collapse:collapse!important;border-spacing:0!important}
+.panel table.tbl th,.panel table.tbl th:not(:first-child){box-shadow:none!important;border:1px solid #8fa9dd!important}
+.panel table.tbl td{border:1px solid #8fa9dd!important}
+}
+/* 글상자 윗선 두께 통일(4px): compact 일러스트 박스의 8px 덮어쓰기 제거 */
+@media screen{
+.compact .aside.ill,.aside.ill,.sfill,.panel,.col,.key,.ov-r .key{border-top-width:4px!important}
+}
+/* 핵심 박스(.key) 안의 묶음 글자(.nb)가 .key span 규칙 때문에 줄바꿈 블록이 되던 문제 */
+.key span .nb{display:inline;margin:0;font-size:inherit}
+/* 긴 핵심 문구(.k3)는 글씨를 줄여 한 줄로 */
+.ov-r .key.k3 b{font-size:54px;white-space:nowrap;letter-spacing:-.04em}
+/* 47쪽 SSP 협의회 안내 표: 구분 열은 좁게, 내용은 크게 */
+.panel table.tbl.ssp{width:100%;table-layout:fixed}
+.panel table.tbl.ssp th:first-child,.panel table.tbl.ssp td:first-child{width:230px;font-size:30px;white-space:nowrap}
+.panel table.tbl.ssp td{font-size:30px;line-height:1.6;padding:14px 20px;vertical-align:middle}
+.panel table.tbl.ssp th{font-size:24px;padding:12px 20px}
+.panel table.tbl.ssp .mu{opacity:.8}
+.panel table.tbl.ssp th:first-child{font-size:24px}
+
+/* 47쪽 SSP 표: 반투명 대신 단색 + 또렷한 선·흰 글씨로 선명하게 */
+@media screen{
+.panel table.tbl.ssp{border-collapse:collapse!important;border:2px solid #9fbbf0}
+.panel table.tbl.ssp th{background:#dbe8ff!important;color:#0b1d4f!important;border:2px solid #9fbbf0!important;font-weight:800}
+.panel table.tbl.ssp td{background:#16296f!important;color:#fff!important;border:2px solid #7f9fdc!important;font-size:32px;font-weight:500;text-shadow:none}
+.panel table.tbl.ssp tr:nth-child(even) td{background:#1d3484!important}
+.panel table.tbl.ssp td:first-child{background:#243f99!important;color:#fff!important;font-weight:800;font-size:31px}
+.panel table.tbl.ssp .mu{opacity:1;color:#cfe0ff}
+}
+/* 55쪽 교육 역량인증 체계: 칸 사이 간격을 없애고 둥근 모서리를 빼 표처럼 */
+@media screen{
+.panel div[style*="110px repeat(6"]{gap:0!important;background:#0f2160;border:2px solid #9fbbf0}
+.panel div[style*="110px repeat(6"]>div{border-radius:0!important;border:1px solid #8fa9dd!important;margin:0}
+.panel div[style*="110px repeat(6"]>div[style*="background:#dbe8ff"]{border-color:#9fbbf0!important}
+.panel div[style*="110px repeat(6"]>div[style*="background:#2f6bf2"]{border-color:#dbe8ff!important}
+.panel div[style*="110px repeat(6"]>div[style*="background:#1b3b86"]{background:#17307c!important}
+}
+/* 교육 이용 절차 박스: 오른쪽에 일러스트 */
+.panel.hasfill>.vsteps{grid-column:1;grid-row:2;align-self:center}.panel.hasfill:has(>.vsteps)>.sfill{align-self:center;aspect-ratio:400/220;min-height:0}
+/* ===== 2026-12-17 전체검토 수정 ===== */
+/* 주황 보조색 → 파랑 계열 (주황 사용 금지) */
+:root{--accent:#1d4ed8;--accent-bg:#e8f0ff;--accent-line:#a9c1f5}
+@media screen{
+:root{--accent:#9cc2ff;--accent-bg:rgba(156,194,255,.14);--accent-line:rgba(156,194,255,.5)}
+.panel li.note>i{color:#9cc2ff}
+/* 교정 신청서 양식 글씨 키움(1920 기준 18px 이상) */
+.panel .cal-form th,.panel .cal-form td{font-size:18px;height:26px;padding:2px 4px;line-height:1.15}
+.panel .cal-form th.ttl{font-size:26px;height:40px}
+.panel .cal-form tr.hd th{font-size:17px;line-height:1.15;height:28px}
+.panel .cal-form tr.bd td{font-size:18px;height:25px}
+.ptags .tag-d{margin-top:8px}
+/* 여러 칸 박스: 위쪽 정렬로 통일하고 목록은 박스 높이에 고르게 퍼뜨림 */
+.panels.roomy>.panel,.panels.fillh>.panel{justify-content:flex-start}
+.panels.roomy>.panel>ul.pbl,.panels.fillh.c2>.panel>ul.pbl,.panels.fillh.c3>.panel>ul.pbl{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around}
+/* 표만 있는 박스: 표가 박스 아래까지 늘어남 */
+.panels.fillh>.panel:has(>table.tbl),.panels.fillh>.panel:has(>div>table.tbl){display:flex;flex-direction:column}
+.panels.fillh>.panel>table.tbl{flex:1 1 auto;height:100%}
+}
+/* 18쪽(PDF 쪽): 삼선 버튼을 다른 쪽과 같은 위치(쪽 번호 오른쪽)로 */
+@media screen{.slide:has(.pdf-embed)>.sl-top{right:96px;top:64px;left:auto;height:56px}.slide:has(.pdf-embed)>.sl-top .sl-nb{width:48px;height:48px;font-size:32px}.slide:has(.pdf-embed)>.sl-top .sl-nav{position:absolute;right:0;top:4px}}
+
+/* 10쪽: 항목 4개 이하인 큰 글씨 박스는 간격을 좁혀 위에서부터 */
+@media screen{.panels.roomy>.panel>ul.pbl:not(:has(li:nth-child(5))){justify-content:flex-start;gap:36px;margin-top:14px}}
+
+/* ===== 타일/카드 박스 (10쪽 지급 조건 · 45쪽 A-DAY 행사 내용) ===== */
+.panel.tiles{display:flex;flex-direction:column}
+.panel.tiles .tl{flex:1 1 auto;display:grid;gap:20px;margin-top:14px;grid-auto-rows:1fr}
+.panel.tiles .tl.n4{grid-template-columns:1fr 1fr}
+.panel.tiles .tl.n5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.panel.tiles .tl.n5 .tile:nth-child(-n+3){grid-column:span 2}
+.panel.tiles .tl.n5 .tile:nth-child(n+4){grid-column:span 3}
+.panel.tiles .tile{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px 24px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(200,220,255,.35);border-top:4px solid rgba(205,224,255,.85);min-width:0}
+.panel.tiles .tile small{font-size:26px;font-weight:700;color:#9cc2ff;line-height:1.2}
+.panel.tiles .tile b{font-size:56px;font-weight:800;color:#fff;line-height:1.1;word-break:keep-all}
+.panel.tiles .tile span{font-size:28px;color:#dfe9ff;line-height:1.35;word-break:keep-all}
+.panel.tiles .tl.n5 .tile b{font-size:34px}
+.panel.tiles .tl.n5 .tile span{font-size:25px}
+.panel.tiles .tile .ti{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:#cfe0ff;color:#0f1f6e;margin-bottom:4px}
+.panel.tiles .tile .ti svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media print{.panel.tiles .tile{background:#f2f6ff;border-color:#c9d6f5}.panel.tiles .tile small{color:#1d4ed8}.panel.tiles .tile b{color:#0b1d4f}.panel.tiles .tile span{color:#33415c}}
+.panel.tiles .tile:has(.ti){justify-content:flex-start;padding-top:34px}
+
+/* 45쪽 A-DAY: 5단계 세로 단계의 간격을 넓혀 아래 빈 공간을 줄임 */
+@media screen{.panels.withpic>.panel>.vsteps:has(.vs:nth-child(5):last-child) .vs:not(:last-child){padding-bottom:36px}.panels.withpic>.panel>.vsteps:has(.vs:nth-child(5):last-child) .vs::before{bottom:-34px}.panels.withpic>.panel>.vsteps:has(.vs:nth-child(5):last-child){margin-top:.9rem}}
+
+/* 20쪽: 왼쪽 컨설팅 분야 박스 항목 간격을 좁혀 가운데로 모음 */
+@media screen{.panels.c2:has(.vsteps.two)>.panel:first-child>ul.pbl{justify-content:flex-start;gap:26px;margin-top:18px}.panels.c2:has(.vsteps.two)>.panel:first-child>ul.pbl>li{margin-bottom:0}}
+
+/* 20쪽: 컨설팅 분야 박스 아래 일러스트(목록은 자기 높이만 차지) */
+@media screen{.panel:has(>figure.sfill.inpanel)>ul.pbl{flex:0 0 auto!important}}

@@ -110,6 +110,11 @@ window.CONTENT = {
                   ]
                 },
                 {
+                  t: "box",
+                  title: "지급 흐름",
+                  html: "<div class=\"flow\"><span class=\"fs\">대금지급 마감<br>(월 3회)</span><span class=\"fa\">➜</span><span class=\"fs\">마감 후<br>10일 이내</span><span class=\"fa\">➜</span><span class=\"fs\">현금(성) 지급<br>(100%)</span></div>"
+                },
+                {
                   t: "tags",
                   tags: [
                     {
@@ -623,7 +628,7 @@ window.CONTENT = {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"8\" y1=\"13\" x2=\"16\" y2=\"13\"/><line x1=\"8\" y1=\"17\" x2=\"12\" y2=\"17\"/></svg>",
                 title: "표준하도급계약서",
                 sub: "투명한 거래의 법적 기준",
-                key: { v: "전자서명 계약", l: "협력사 포탈(G-SRM) · 신규 등록·갱신 시 체결" }
+                key: { v: "불공정 하도급 거래행위 예방", l: "협력사 포탈(G-SRM)에서 신규 등록·갱신 시 체결" }
               },
               parts: [
                 {
@@ -807,7 +812,7 @@ window.CONTENT = {
           t: "banner",
           accent: "#2563eb",
           icon: "message",
-          text: "DAY·협의회·VOP·시상 — 쌍방향 소통으로 함께 만드는 동반성장"
+          text: "A-DAY, SSP협의회 - 함께 만드는 동반성장"
         },
         {
           t: "label",
@@ -827,24 +832,25 @@ window.CONTENT = {
             {
               head: {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>",
-                title: "A-DAY / 제품전시",
-                sub: "Appreciation DAY — 연례 성과 공유의 장",
-                key: { v: "연례 행사", l: "동반성장 활동 공유 · 우수제품 전시 · 시상" }
+                title: "A-DAY",
+                sub: "Appreciation DAY",
+                key: { v: "연례 행사", l: "경영현황 공유, 제품전시회" }
               },
               parts: [
                 {
                   t: "desc",
-                  html: "삼성SDI와 협력사와의 동반성장활동 공유와 상생협력 소통의 장으로 제품 전시를 통한 제품 홍보"
+                  html: "<span style=\"font-size:.86em;white-space:nowrap\">삼성SDI와 협력사와의 동반성장활동 공유와 상생협력 소통의 장으로<br>제품 전시를 통한 협력사 기술 홍보</span>"
                 },
                 {
                   t: "box",
                   title: "행사 주요 내용",
+                  steps: true,
                   items: [
-                    "CEO, 외부인사(동반성장위원회 등) 격려사 및 시상",
-                    "협력사 혁신 우수사례 발표",
-                    "SDI 동반성장 추진 실적 및 차년 계획 발표",
-                    "협력사 우수제품 전시, 혁신활동 우수사례 전시",
-                    "전지(xEV, ESS) 시장 동향 공유"
+                    "① 격려·시상: CEO, 외부인사(동반성장위원회 등) 격려사 및 시상",
+                    "② 혁신 우수사례: 협력사 혁신 우수사례 발표",
+                    "③ 추진 실적·계획: SDI 동반성장 추진 실적 및 차년 계획 발표",
+                    "④ 전시: 협력사 우수제품 전시, 혁신활동 우수사례 전시",
+                    "⑤ 시장 동향: 전지(xEV, ESS) 시장 동향 공유"
                   ]
                 },
                 {
@@ -872,27 +878,8 @@ window.CONTENT = {
                 },
                 {
                   t: "box",
-                  title: "가입대상 및 요건",
-                  items: [
-                    "<strong>대상:</strong> 국내 소재 중소·중견 협력사 중 소재, 부품, 설비를 거래하는 협력사 (MRO, 포장재, 범용품 제외)",
-                    "<strong>요건:</strong> 거래품목, 거래금액, 거래기간, 평가등급(종합·신용) 등 SDI 내부 심사기준을 충족한 협력사"
-                  ]
-                },
-                {
-                  t: "box",
-                  style: "margin-top:.1rem",
-                  title: "지원 내용 (SSP 회원사 혜택)",
-                  items: ["SDI 경영현황(전망), 사업방향 우선 공유 (경영자세미나, 간담회 등)", "삼성SDI 동반성장 지원정책 최우선 적용", "상생협력펀드 대출한도 상향", "창립기념일 및 경조사 지원"]
-                },
-                {
-                  t: "box",
-                  style: "margin-top:.1rem",
-                  title: "주요 활동",
-                  items: [
-                    "<strong>SSP세미나(경영자/관리자):</strong> 경영전망, 시장전망 공유",
-                    "<strong>해외 벤치마킹:</strong> 해외진출 투자환경 점검, 관련산업 전시회 참관 등",
-                    "<strong>정기총회:</strong> 회원사승인, 연간 행사계획승인, 회비승인 등"
-                  ]
+                  title: "SSP 협의회 안내",
+                  html: "<table class=\"tbl ssp\"> <thead><tr><th>구분</th><th>내용</th></tr></thead> <tbody> <tr><td><strong>가입 대상</strong></td><td>소재·부품·설비 거래 중소·중견 협력사 <span class=\"mu\">(MRO·포장재·범용품 제외)</span></td></tr> <tr><td><strong>가입 요건</strong></td><td>거래품목·금액·기간, 평가등급(종합·신용) 등 SDI 내부 심사기준 충족</td></tr> <tr><td><strong>회원사 혜택</strong></td><td>SDI 경영현황·사업방향 우선 공유 (경영자세미나, 간담회 등)<br>동반성장 지원정책 최우선 적용<br>상생협력펀드 대출한도 상향<br>창립기념일 및 경조사 지원</td></tr> <tr><td><strong>주요 활동</strong></td><td>SSP세미나 경영전망·시장전망 공유 (경영자/관리자)<br>해외 벤치마킹 투자환경 점검, 관련산업 전시회 참관 등<br>정기총회 회원사·연간계획·회비 승인 등</td></tr> </tbody> </table>"
                 },
                 {
                   t: "tags",
@@ -1128,7 +1115,7 @@ window.CONTENT = {
                 {
                   t: "box",
                   title: "지원 채널 ① — 인적자원개발컨소시엄",
-                  html: "<div class=\"flow\" style=\"margin-bottom:.5rem\"> <span class=\"fs\">인력모집<br>(삼성SDI)</span><span class=\"fa\">➜</span> <span class=\"fs\">면접/채용<br>예정자 선별</span><span class=\"fa\">➜</span> <span class=\"fs\">입문교육<br>(1개월)<br>기본소양·직무</span><span class=\"fa\">➜</span> <span class=\"fs\" style=\"background:var(--navy);color:#fff;border-color:transparent\">채용여부<br>확정</span> </div> <p style=\"font-size:.72rem;color:var(--g500)\">삼성SDI → 협력사 방향으로 인력 연결</p>"
+                  html: "<div class=\"flow\" style=\"margin-bottom:.5rem\"> <span class=\"fs\">인력모집<br>(삼성SDI)</span><span class=\"fa\">➜</span> <span class=\"fs\">면접/채용<br>예정자 선별</span><span class=\"fa\">➜</span> <span class=\"fs\">입문교육<br>(1개월)<br>기본소양·직무</span><span class=\"fa\">➜</span> <span class=\"fs\" style=\"background:var(--navy);color:#fff;border-color:transparent\">채용여부<br>확정</span> </div>"
                 },
                 {
                   t: "box",

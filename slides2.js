@@ -37,18 +37,20 @@
           var h = c.head;
           if (!h.sub || !h.key) return;
           var SHORT = { '글로벌 기준의 ESG 경영 지원': '환경안전 컨설팅', '투명한 거래의 법적 기준': '공정거래 준수', '합리적 대금 조정을 위한 공식 절차': '대금 조정 절차' };
-          h.key = { v: SHORT[h.sub] || h.sub, l: '<strong>' + h.key.v + '</strong> · ' + h.key.l };
+          if (h.sub === '투명한 거래의 법적 기준') { /* 표준하도급계약서: 핵심 문구(전자서명 계약)를 그대로 크게, 설명은 보통 굵기 */ }
+          else h.key = { v: SHORT[h.sub] || h.sub, l: h.key.v + ' · ' + h.key.l };
           h.sub = '';
         });
       });
     });
     // A-DAY: "연례 행사" → "협력사에 대한 감사"
-    (all['A-DAY / 제품전시'] || []).forEach(function (c) { if (c.head.key && c.head.key.v === '연례 행사') c.head.key.v = '협력사에 대한 감사'; });
+    (all['A-DAY'] || []).forEach(function (c) { if (c.head.key && c.head.key.v === '연례 행사') c.head.key.v = '협력사에 대한 감사'; });
     // 우수협력사 시상: 핵심 문구 설명과 카드 설명을 알기 쉽게 다듬는다
     (all['우수협력사 시상'] || []).forEach(function (c) {
       c.head.key.v = '경쟁력 우수 협력사 시상';
       c.head.key.l = '동반성장·혁신활동에 기여한 협력사에 감사패·시상금 수여 · 삼성SDI A-DAY에서 시상';
       c.parts.forEach(function (p) { if (p.t === 'desc') p.html = '동반성장·혁신활동에 적극 참여하고 경쟁력 향상에 기여한 협력사에 감사를 표하고, 동반성장 Partnership을 강화하여 WIN-WIN의 경영환경을 만드는 제도'; });
+      c.parts = c.parts.filter(function (p) { return p.t === 'desc' || p.t === 'tags'; });   // 상세 쪽(지원 내용·선정 절차)은 두지 않고 개요 쪽만 남긴다
     });    // 구매상담회: "연 10회 이상 참여" → "중소기업 판로개척"
     (all['구매상담회'] || []).forEach(function (c) { c.parts = c.parts.filter(function (p) { return !(p.t === 'raw' && /photo-grid|구매상담회 현장 \(좌\)/.test(p.html || '')); }); c.head.key.v = '중소기업 판로개척'; c.head.key.l = c.head.key.l.replace('외부 기관', '대·중소 협력재단').replace('삼성관계사 · ', '삼성관계사, ').replace('주최 구매상담회', '주관 구매상담회'); });
     // 성과공유제도: 핵심 문구 "5단계 절차" 대신 "현물지원" (아래 설명 줄은 그대로)
@@ -244,13 +246,18 @@
   function panelHtml(p) {
     if (p.t === 'raw') return '<div class="panel raw">' + p.html + '</div>';
     var CIRC = '①②③④⑤⑥⑦⑧⑨⑩';
-    var isSteps = p.items && p.items.length >= 3 && /절차|프로세스/.test(p.title || '') && p.items.every(function (t) { return CIRC.indexOf(t.charAt(0)) >= 0; });
+    var isSteps = p.items && p.items.length >= 3 && (p.steps || /절차|프로세스/.test(p.title || '')) && p.items.every(function (t) { return CIRC.indexOf(t.charAt(0)) >= 0; });
     if (isSteps) {   // 번호가 붙은 절차 목록 → 세로 스텝 (가로 절차 도식과 같은 번호 배지 언어)
       var steps = p.items.map(function (t, i) {
         var s = t.replace(/^[①-⑩]\s*/, ''), m = /^([^:：]{1,30})[:：]\s*(.+)$/.exec(s);
         return '<div class="vs"><i>' + (CIRC.indexOf(t.charAt(0)) + 1) + '</i><div>' + (m ? '<b>' + fx(m[1]) + '</b><span class="vd">' + fx(m[2]) + '</span>' : '<b>' + fx(s) + '</b>') + '</div></div>';
       }).join('');
       return '<div class="panel"><h3>' + fx(p.title) + '</h3><div class="vsteps' + (p.items.length >= 6 ? ' two' : '') + '">' + steps + '</div></div>';   // 6단계 이상은 한 박스 안에서 두 줄(왼쪽 1~3, 오른쪽 4~6)로 보여 준다
+    }
+    if (p.tiles) {   // 핵심 키워드 타일/카드: 작은 라벨(또는 아이콘) + 큰 글씨(k) + 한 줄 설명(d)
+      return '<div class="panel tiles"><h3>' + fx(p.title) + '</h3><div class="tl n' + p.tiles.length + '">' + p.tiles.map(function (t) {
+        return '<div class="tile">' + (t.ic ? '<i class="ti">' + t.ic + '</i>' : '') + (t.l ? '<small>' + fx(t.l) + '</small>' : '') + '<b>' + fx(t.k) + '</b>' + (t.d ? '<span>' + fx(t.d) + '</span>' : '') + '</div>';
+      }).join('') + '</div></div>';
     }
     if (p.html && /flow-infographic|class="flow"/.test(p.html)) p = Object.assign({}, p, { html: hflow(p.html) });
     var inner = p.items ? '<ul class="pbl">' + p.items.map(noteLi).join('') + '</ul>' : fx(p.html || '').replace(/<li>(\s*)\*\s*([^<]*)/g, '<li class="note"><i>※</i>$2');
@@ -353,6 +360,12 @@
   '<rect x="46" y="82" width="106" height="20" rx="4" fill="'+G+'" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.6;1" dur="3.6s" repeatCount="3" fill="freeze"/></rect><rect x="84" y="142" width="106" height="20" rx="4" fill="'+B+'" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.6;.9;1" dur="3.6s" repeatCount="3" fill="freeze"/></rect>'+
   '<g transform="translate(310 92)"><g><circle r="30" fill="'+B+'"/><rect x="-7" y="-46" width="14" height="18" rx="3" fill="'+B+'"/><rect x="-7" y="28" width="14" height="18" rx="3" fill="'+B+'"/><rect x="-46" y="-7" width="18" height="14" rx="3" fill="'+B+'"/><rect x="28" y="-7" width="18" height="14" rx="3" fill="'+B+'"/><rect x="-7" y="-46" width="14" height="18" rx="3" fill="'+B+'" transform="rotate(45)"/><rect x="-7" y="28" width="14" height="18" rx="3" fill="'+B+'" transform="rotate(45)"/><rect x="-46" y="-7" width="18" height="14" rx="3" fill="'+B+'" transform="rotate(45)"/><rect x="28" y="-7" width="18" height="14" rx="3" fill="'+B+'" transform="rotate(45)"/><circle r="12" fill="#0d1d78"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="3" fill="freeze"/></g></g>'+
   '<g><circle cx="332" cy="140" r="28" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="7"/><path d="M352 160 L374 184" stroke="#fff" stroke-width="9" stroke-linecap="round"/><animateTransform attributeName="transform" type="translate" values="0 0;-12 -6;0 0" dur="3s" repeatCount="3" fill="freeze"/></g></svg>',
+ 'pic-mgmt.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="206" rx="176" ry="9" fill="'+L+'"/>'+
+  '<circle cx="110" cy="98" r="42" fill="#ffd966" stroke="#f0b429" stroke-width="5"/><rect x="92" y="126" width="36" height="22" rx="6" fill="#ffd966" stroke="#f0b429" stroke-width="5"/><path d="M96 104 l14 16 l14 -16" fill="none" stroke="#f0b429" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="90" y="150" width="40" height="12" rx="5" fill="'+B+'"/><rect x="96" y="164" width="28" height="12" rx="5" fill="'+M+'"/>'+
+  '<rect x="216" y="34" width="164" height="132" rx="14" fill="#fff" stroke="'+B+'" stroke-width="5"/><rect x="238" y="116" width="26" height="34" rx="4" fill="'+M+'"/><rect x="276" y="92" width="26" height="58" rx="4" fill="#6c9cf3"/><rect x="314" y="66" width="26" height="84" rx="4" fill="'+B+'"/>'+
+  '<path d="M244 104 L292 80 L330 56" fill="none" stroke="'+G+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 10"/><path d="M347 45 L336 63 L325 49 Z" fill="'+G+'" stroke="'+G+'" stroke-width="3" stroke-linejoin="round"/>'+
+  '<g opacity="0" stroke="'+M+'" stroke-width="6" stroke-linecap="round"><path d="M110 40 V26"/><path d="M62 58 l-10 -9"/><path d="M158 58 l10 -9"/><path d="M50 98 h-14"/><path d="M170 98 h14"/><animate attributeName="opacity" values="0;1;.35;1;.35;1" keyTimes="0;.2;.4;.6;.8;1" dur="2.8s" repeatCount="3" fill="freeze"/></g>'+
+  '<g opacity="0"><circle r="8" fill="#ffd966" stroke="#f0b429" stroke-width="3"/><animateMotion dur="2.8s" repeatCount="3" fill="freeze" path="M244 104 L292 80 L330 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.8s" repeatCount="3" fill="freeze"/></g></svg>',
  'pic-nicewink.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="206" rx="176" ry="9" fill="'+L+'"/>'+
   '<rect x="24" y="52" width="86" height="116" rx="10" fill="#fff" stroke="'+M+'" stroke-width="5"/><rect x="38" y="68" width="40" height="8" rx="4" fill="'+B+'"/><rect x="38" y="88" width="58" height="7" rx="3.5" fill="'+L+'"/><rect x="38" y="104" width="58" height="7" rx="3.5" fill="'+L+'"/><rect x="38" y="120" width="42" height="7" rx="3.5" fill="'+L+'"/><rect x="38" y="140" width="58" height="12" rx="4" fill="#ffd966"/>'+
   '<path d="M118 110 H138" stroke="'+M+'" stroke-width="6" stroke-linecap="round"/><path d="M130 100 L140 110 L130 120" fill="none" stroke="'+B+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+
@@ -418,6 +431,14 @@
   '<g><line x1="322" y1="168" x2="322" y2="118" stroke="'+L+'" stroke-width="10" stroke-linecap="round"/><circle cx="322" cy="118" r="9" fill="#ffd966" stroke="#f0b429" stroke-width="3"/><g><line x1="322" y1="118" x2="364" y2="96" stroke="'+L+'" stroke-width="9" stroke-linecap="round"/><rect x="360" y="92" width="14" height="22" rx="3" fill="#ffd966" stroke="#f0b429" stroke-width="2.5"/><animateTransform attributeName="transform" type="rotate" values="0 322 118;-26 322 118;0 322 118" dur="3.6s" repeatCount="3" fill="freeze"/></g><animateTransform attributeName="transform" type="rotate" values="-8 322 168;10 322 168;-8 322 168" dur="3.6s" repeatCount="3" fill="freeze"/></g>'+
   '<circle cx="322" cy="60" r="8" fill="none" stroke="#5fb34a" stroke-width="3" opacity="0"><animate attributeName="r" values="8;30" dur="2.4s" repeatCount="3" fill="freeze"/><animate attributeName="opacity" values=".9;0" dur="2.4s" repeatCount="3" fill="freeze"/></circle><circle cx="322" cy="60" r="8" fill="none" stroke="#5fb34a" stroke-width="3" opacity="0"><animate attributeName="r" values="8;30" dur="2.4s" begin="1.2s" repeatCount="3" fill="freeze"/><animate attributeName="opacity" values=".9;0" dur="2.4s" begin="1.2s" repeatCount="3" fill="freeze"/></circle><circle cx="322" cy="60" r="6" fill="#5fb34a"/>'+
   '</svg>',
+ 'pic-training.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="208" rx="184" ry="8" fill="'+L+'" opacity=".5"/>'+
+  '<rect x="28" y="24" width="206" height="134" rx="12" fill="#fff" stroke="'+B+'" stroke-width="5"/><rect x="120" y="158" width="22" height="18" fill="'+M+'"/><rect x="92" y="174" width="78" height="9" rx="4" fill="'+M+'"/>'+
+  '<rect x="54" y="108" width="30" height="32" rx="4" fill="'+M+'" opacity="0"><animate attributeName="opacity" values="0;1;1" keyTimes="0;.2;1" dur="3s" repeatCount="3" fill="freeze"/><animate attributeName="height" values="0;32;32" keyTimes="0;.4;1" dur="3s" repeatCount="3" fill="freeze"/><animate attributeName="y" values="140;108;108" keyTimes="0;.4;1" dur="3s" repeatCount="3" fill="freeze"/></rect>'+
+  '<rect x="100" y="86" width="30" height="54" rx="4" fill="'+M+'" opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.2;.35;1" dur="3s" repeatCount="3" fill="freeze"/><animate attributeName="height" values="0;0;54;54" keyTimes="0;.2;.6;1" dur="3s" repeatCount="3" fill="freeze"/><animate attributeName="y" values="140;140;86;86" keyTimes="0;.2;.6;1" dur="3s" repeatCount="3" fill="freeze"/></rect>'+
+  '<rect x="146" y="60" width="30" height="80" rx="4" fill="'+B+'" opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.4;.55;1" dur="3s" repeatCount="3" fill="freeze"/><animate attributeName="height" values="0;0;80;80" keyTimes="0;.4;.8;1" dur="3s" repeatCount="3" fill="freeze"/><animate attributeName="y" values="140;140;60;60" keyTimes="0;.4;.8;1" dur="3s" repeatCount="3" fill="freeze"/></rect>'+
+  '<g opacity="0"><circle cx="204" cy="52" r="15" fill="#ffd966" stroke="#f0b429" stroke-width="3"/><path d="M197 52 l5 6 l10 -12" fill="none" stroke="'+N+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.7;.85;1" dur="3s" repeatCount="3" fill="freeze"/></g>'+
+  '<rect x="262" y="182" width="116" height="16" rx="3" fill="'+M+'"/><rect x="270" y="166" width="104" height="16" rx="3" fill="'+B+'"/><rect x="258" y="150" width="112" height="16" rx="3" fill="'+G+'"/>'+
+  '<g><path d="M278 96 v18 c0 12 64 12 64 0 v-18 l-32 14 Z" fill="'+B+'"/><polygon points="250,86 310,60 370,86 310,112" fill="'+N+'" stroke="'+B+'" stroke-width="4" stroke-linejoin="round"/><line x1="366" y1="87" x2="366" y2="122" stroke="#f0b429" stroke-width="4" stroke-linecap="round"/><circle cx="366" cy="126" r="6" fill="#ffd966" stroke="#f0b429" stroke-width="2"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="2.4s" repeatCount="3" fill="freeze"/></g></svg>',
  'pic-esg.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="208" rx="184" ry="8" fill="'+L+'" opacity=".5"/>'+
   '<rect x="24" y="30" width="112" height="152" rx="10" fill="#fff" stroke="'+B+'" stroke-width="5"/><rect x="56" y="22" width="48" height="16" rx="6" fill="'+M+'" stroke="'+B+'" stroke-width="3"/>'+
   '<rect x="64" y="64" width="56" height="8" rx="4" fill="'+L+'"/><rect x="64" y="100" width="56" height="8" rx="4" fill="'+L+'"/><rect x="64" y="136" width="56" height="8" rx="4" fill="'+L+'"/>'+
@@ -480,6 +501,7 @@
   }
   function discard(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
   function splitPanel(p) {   // 목록이 너무 길면 반으로 나눈다
+    if (p.steps) return null;   // 번호 단계 박스는 쪼개지 않는다
     var items = p.items;
     if (!items && p.html) {
       var d = parse(p.html), lis = $$('li', d);
@@ -515,7 +537,7 @@
     var right = (h.key ? '<div class="key ' + (h.key.v.length > 14 ? 'k3' : h.key.v.length > 7 ? 'k2' : '') + '"><b>' + h.key.v + '</b><span>' + fx(h.key.l) + '</span></div>' : '') + tagHtml;
     body(ov).innerHTML = '<div class="ov"><div class="ov-l"><div class="ov-head"><div class="ov-ico">' + h.icon + '</div><div><h2>' + ttlHtml(h.title) + '</h2></div></div>' +
       (h.sub ? '<div class="ov-sub">' + h.sub + '</div>' : '') + desc.map(function (d) { return '<p class="ov-desc">' + fx(d.html) + '</p>'; }).join('') +
-      (agenda.length ? '<div class="ov-agenda"><b>상세 구성</b>' + agenda.map(function (a) { return '<span>' + fx(a) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
+      '</div>' +
       '<div class="ov-r">' + right + '</div><div class="ov-wm" aria-hidden="true">' + h.icon + '</div></div>';
     push(ov, { sec: secName, secId: secId, kind: 'card', keys: keys });
     }
@@ -597,6 +619,33 @@
           ps1.slice(1).forEach(function (q) { q.style.gridColumn = '1 / -1'; });
           pn1.appendChild(fg1);
           if (overflows(el)) { pn1.removeChild(fg1); pn1.className = oc1; ps1.forEach(function (q) { q.style.gridColumn = ''; }); }
+        }
+      } else if (/경영테마/.test(h.title)) {   // 컨설팅 분야 박스의 아래 빈 공간에 일러스트
+        var sm = $$('.panel', el).filter(function (q) { return /컨설팅 분야/.test(q.textContent.slice(0, 20)); })[0];
+        if (sm && ILLS['pic-mgmt.jpg'] && !sm.querySelector('.sfill')) {
+          var fm = document.createElement('figure'); fm.className = 'sfill inpanel';
+          fm.innerHTML = ILLS['pic-mgmt.jpg'].replace('<svg ', '<svg class="il" role="img" aria-label="경영테마 컨설팅 일러스트" ');
+          fm.style.minHeight = '150px';
+          sm.appendChild(fm);
+          if (overflows(el)) sm.removeChild(fm);
+        }
+      } else if (/^A-DAY$/.test(h.title)) {   // A-DAY: 번호 단계 박스는 왼쪽, 일러스트는 오른쪽
+        var pa = $('.panels', el), pica = picFor(h.title);
+        if (pica && ILLS[pica[1]] && !$('.aside', el)) {
+          var oca = pa.className; pa.className = 'panels withpic';
+          var fa = document.createElement('figure'); fa.className = 'aside ill'; fa.style.gridRow = '1';
+          fa.innerHTML = ILLS[pica[1]].replace('<svg ', '<svg class="il" role="img" aria-label="' + pica[2] + '" ');
+          pa.appendChild(fa);
+          if (overflows(el)) { pa.removeChild(fa); pa.className = oca; }
+        }
+      } else if (/협력사 교육프로그램/.test(h.title)) {   // 이용 절차 박스의 오른쪽 빈 공간에 교육 일러스트
+        var tp = $$('.panel', el).filter(function (q) { return q.querySelector('.vsteps'); })[0];
+        if (tp && ILLS['pic-training.jpg'] && !$('.aside.ill', el)) {   // 글 박스는 왼쪽, 일러스트는 오른쪽 별도 박스
+          var pnt = $('.panels', el), oct = pnt.className; pnt.className = 'panels withpic';
+          var ft = document.createElement('figure'); ft.className = 'aside ill'; ft.style.gridRow = '1';
+          ft.innerHTML = ILLS['pic-training.jpg'].replace('<svg ', '<svg class="il" role="img" aria-label="교육 훈련: 성장 그래프와 학사모(일러스트)" ');
+          pnt.appendChild(ft);
+          if (overflows(el)) { pnt.removeChild(ft); pnt.className = oct; }
         }
       } else if (fillOf(el) < 62) addAside(el, h.title);
     });
