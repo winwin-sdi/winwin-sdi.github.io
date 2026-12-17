@@ -650,3 +650,62 @@ html,body{background:#0b1766}
 .panel .cal-form th.ttl{font-size:18px;height:30px}
 .panel .cal-form tr.hd th{font-size:11.5px;line-height:1.15}
 .panel .cal-form tr.bd td{font-size:12px;height:19px}
+/* 한 장 압축 배치(onePage 카드: 상생협력펀드) */
+.onepage .panels{gap:18px!important}
+.onepage .panel{padding-top:.55rem!important;padding-bottom:.55rem!important}
+.onepage .panel h3{margin-bottom:.25rem!important}
+.onepage .panel li{margin:.12rem 0!important}
+.onepage .panel table th,.onepage .panel table td{padding:.28rem .8rem!important;font-size:1.05rem!important}
+.onepage .panel p{margin-top:.2rem!important}
+.onepage .hflow{margin-top:0!important}.onepage .panel{padding:16px 34px 18px!important}
+.onepage .panel h3{font-size:34px!important;margin:0 0 6px!important}
+.onepage .panel li{font-size:27px!important;line-height:1.35!important}
+.onepage .panel li small,.onepage .panel li.note{font-size:21px!important}
+.onepage .panel table th,.onepage .panel table td{padding:7px 18px!important;font-size:26px!important}
+.onepage .hflow .hs b,.onepage .hflow .fi-step{font-size:26px!important}.onepage .panel{padding:12px 30px 14px!important}
+.onepage .panel li{line-height:1.25!important;margin:2px 0!important}
+.onepage .panel table th,.onepage .panel table td{padding:3px 16px!important}
+.onepage .hs>i{width:46px!important;height:46px!important;font-size:26px!important;margin-bottom:6px!important}
+.onepage .hs::before{top:23px!important}
+.onepage .hs b{font-size:26px!important}
+.onepage .panel p{font-size:21px!important;margin-top:4px!important}.onepage .panels{gap:10px 22px!important}
+.onepage .panel h3{font-size:30px!important}
+.onepage .panel li{font-size:25px!important;margin:1px 0!important}
+.onepage .panel li small{font-size:20px!important}
+.onepage .panel table th,.onepage .panel table td{padding:2px 16px!important;font-size:24px!important}
+/* 제목 후광 약화(눈부심 줄임): 푸른 빛은 아주 옅게, 가독성은 어두운 그림자로 */
+.s-intro h1,.slide.on.halo.s-intro h1,.s-chap h2,.slide.on.halo.s-chap h2,#start h1,#boot h1,
+.s-intro h1 em,.slide.on.halo.s-intro h1 em,.s-chap h2 em,.slide.on.halo.s-chap h2 em,#start h1 em,#boot h1 em{
+  text-shadow:0 0 10px rgba(110,165,255,.18),0 3px 8px rgba(0,10,40,.5)!important}
+.dt-title h2,.ov-head h2,.dt-title h2 em.ke,.ov-head h2 em.ke{text-shadow:0 0 6px rgba(110,165,255,.15),0 2px 5px rgba(0,10,40,.5)!important}
+/* 제목 em(첫 줄) 회색으로 보이던 문제: 어두운 그림자 제거, 푸른 빛만 아주 옅게 */
+.s-intro h1,.slide.on.halo.s-intro h1,.s-chap h2,.slide.on.halo.s-chap h2,#start h1,#boot h1,
+.s-intro h1 em,.slide.on.halo.s-intro h1 em,.s-chap h2 em,.slide.on.halo.s-chap h2 em,#start h1 em,#boot h1 em{
+  text-shadow:0 0 12px rgba(110,165,255,.22)!important}
+/* 일러스트 테두리: 다른 글상자처럼 윗줄을 두껍게 */
+.aside.ill{border-top:10px solid #fff!important}
+.compact .aside.ill{border-top-width:8px!important}
+/* 개요(제목) 쪽 요약 글상자: 윗줄 두껍게 */
+.ov-r .key{border-top:10px solid #fff!important}
+/* 박스 안 빈 공간을 채우는 일러스트(혁신테마 컨설팅 일정) */
+.panel>figure.sfill.inpanel{grid-column:auto;grid-row:auto;position:relative;flex:1 1 auto;min-height:240px;margin:14px 0 0;border-radius:22px;overflow:hidden;border:2px solid rgba(255,255,255,.4)}
+/* ───────── 화면 톤 변경(2026-12-17): A안 · 차분한 딥네이비 (프로젝터용: 글자 대비는 유지, 번쩍임·굵기만 낮춤) ───────── */
+@media screen{
+:root{--mute:#dfe9ff}
+html,body{background:#0a1448}
+.slide{background:radial-gradient(1100px 650px at 85% -10%,rgba(70,105,210,.35) 0%,rgba(70,105,210,0) 62%),linear-gradient(165deg,#14246a 0%,#0a1550 100%)}
+.s-intro,.s-end,.s-chap,#boot,#start{background:radial-gradient(1100px 750px at 82% 0%,rgba(80,115,220,.38) 0%,rgba(80,115,220,0) 62%),linear-gradient(135deg,#0a1550 0%,#14246a 100%)}
+.panel,.col{background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border:1.5px solid rgba(200,220,255,.30);border-top:4px solid rgba(205,224,255,.85);box-shadow:0 10px 26px rgba(2,8,50,.35)}
+.compact .panel{border-top-width:4px}
+.aside.ill,.sfill{background:rgba(255,255,255,.06)!important;border:1.5px solid rgba(200,220,255,.30)!important;border-top:4px solid rgba(205,224,255,.85)!important}
+.key,.ov-r .key{background:rgba(255,255,255,.08);border:1.5px solid rgba(200,220,255,.35);border-top:4px solid rgba(205,224,255,.85)!important}
+.panel>h3{color:#cfe0ff;font-weight:700}
+.hs>i,.vs>i,.fi-step-num{background:#cfe0ff;color:#0f1f6e}
+.hs>i{box-shadow:0 0 0 8px rgba(10,21,80,.9)}
+.hflow.n2 .hs,.fi-step,.flow .fs{background:rgba(255,255,255,.08);border-color:rgba(200,220,255,.35)}
+.panel th{background:rgba(205,224,255,.18)}
+.panel th,.panel td{border-color:rgba(200,220,255,.32)}
+.sl-sec,.tag,.ov-agenda>span{background:rgba(205,224,255,.12);border-color:rgba(200,220,255,.45)}
+.dt-title h2,.ov-head h2,.s-chap h2,.s-intro h1{font-weight:800!important}
+.s-intro h1,.s-chap h2,.dt-title h2,.ov-head h2,.s-intro h1 em,.s-chap h2 em,.dt-title h2 em.ke,.ov-head h2 em.ke{text-shadow:none!important}
+}

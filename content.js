@@ -34,7 +34,7 @@ window.CONTENT = {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3\"/></svg>",
                 title: "상생협력펀드",
                 sub: "안정적 운영자금 확보",
-                key: { v: "1.74%p 금리 감면", l: "대출 시 적용 여신금리에서 자동 감면<br>한도 1차 40억 · 2차 15억 · 3차 10억" }
+                key: { v: "2.14%p 대출이자 감면", l: "IBK기업은행 · 우리은행" }
               },
               parts: [
                 {
@@ -45,10 +45,10 @@ window.CONTENT = {
                   t: "box",
                   title: "지원 내용",
                   items: [
-                    "<strong>금융기관:</strong> IBK 기업은행, 우리은행",
-                    "<strong>지원대상:</strong> 공정거래협약 체결 협력사",
+                    "<strong>금융기관:</strong> IBK기업은행, 우리은행",
+                    "<strong>지원대상:</strong> 공정거래협약사",
                     "<strong>지원기간:</strong> 1년 (심사 후 최대 5년 가능)",
-                    "<strong>지원이율:</strong> 적용 여신금리에서 자동감면 (1.74%p 감면)"
+                    "<strong>대출이자 감면이율:</strong> 2.14%p"
                   ]
                 },
                 {
@@ -62,7 +62,7 @@ window.CONTENT = {
                   plain: true,
                   items: [
                     "① 공정거래협약 체결 필수, 미체결 시 만기도래 시점 상환",
-                    "② 상생결제 또는 대금지급 모니터링 참여 필수"
+                    "② 1차사는 상생결제 또는 대금지급 모니터링 참여 필수"
                   ]
                 },
                 {
@@ -345,7 +345,7 @@ window.CONTENT = {
                 {
                   t: "box",
                   title: "지원 시스템 6종",
-                  html: "<table class=\"tbl\"> <thead><tr><th>분야</th><th>내용</th></tr></thead> <tbody> <tr><td>공장운영시스템(MES)</td><td>제조현장데이터(공정·품질·설비) 집계 및 제어자동화</td></tr> <tr><td>기업자원관리(ERP)</td><td>기업의 자원을 관리(입고·생산·출하·재고 등)</td></tr> <tr><td>공급사슬관리(SCM)</td><td>수요예측, 생산계획, 공장운영 등 운영 지원</td></tr> <tr><td>제품개발지원(PLM)</td><td>제품개발 및 공정개발에 필요한 정보 지원</td></tr> <tr><td>공장에너지관리</td><td>에너지사용 모니터링 및 관리 제어 시스템</td></tr> <tr><td>제조자동화</td><td>저비용 고효율 제조로봇, IOT센서 접목</td></tr> </tbody> </table>"
+                  html: "<table class=\"tbl\"> <thead><tr><th>분야</th><th>내용</th></tr></thead> <tbody> <tr><td>공장운영시스템(MES)</td><td>제조현장데이터(공정·품질·설비) 집계 및 제어자동화</td></tr> <tr><td>기업자원관리(ERP)</td><td>기업의 자원을 관리(입고·생산·출하·재고 등)</td></tr> <tr><td>공급사슬관리(SCM)</td><td>수요예측, 생산계획, 공장운영 등 운영 지원</td></tr> <tr><td>제품개발지원(PLM)</td><td>제품개발 및 공정개발에 필요한 정보 지원</td></tr> <tr><td>공장에너지관리(FEMS)</td><td>에너지사용 모니터링 및 관리 제어 시스템</td></tr> <tr><td>제조자동화</td><td>저비용 고효율 제조로봇(무인운반차 등), IOT센서 접목</td></tr> </tbody> </table>"
                 },
                 {
                   t: "tags",
@@ -377,7 +377,7 @@ window.CONTENT = {
                   t: "box",
                   style: "margin-top:.1rem",
                   title: "이용 절차",
-                  html: "<div class=\"flow-infographic\"> <div class=\"fi-step\"><div class=\"fi-step-num\">1</div>참여의향<br>전달(수시)</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">2</div>사업관리시스템<br>사업계획서 제출</div> </div>"
+                  html: "<div class=\"flow-infographic\"> <div class=\"fi-step\"><div class=\"fi-step-num\">1</div>참여의향<br>전달(수시)</div> <span class=\"fi-arrow\">›</span> <div class=\"fi-step\"><div class=\"fi-step-num\">2</div>사업관리시스템<br>사업계획서 제출<br>(모집공고 참조)</div> </div>"
                 },
                 {
                   t: "tags",
@@ -592,8 +592,9 @@ window.CONTENT = {
                   t: "box",
                   title: "지원 내용",
                   items: [
+                    "<strong>대상:</strong> ESG 컨설팅 신청 및 컨설팅 필요 회사",
                     "<strong>항목:</strong> 환경, 안전/보건 부문 ESG 요구사항",
-                    "<strong>방법:</strong> 외부 전문가 및 SDI 담당자 활용 현장 방문 컨설팅",
+                    "<strong>방법:</strong> 외부 전문기관 및 SDI 담당자 활용 현장 방문 컨설팅",
                     "지적사항 및 개선방안 컨설팅 결과보고서 작성",
                     "외부 전문기관 연계 위험성 평가 등 무료컨설팅 연결"
                   ]
