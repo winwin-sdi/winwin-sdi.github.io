@@ -366,6 +366,13 @@
   '<path d="M244 104 L292 80 L330 56" fill="none" stroke="'+G+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 10"/><path d="M347 45 L336 63 L325 49 Z" fill="'+G+'" stroke="'+G+'" stroke-width="3" stroke-linejoin="round"/>'+
   '<g opacity="0" stroke="'+M+'" stroke-width="6" stroke-linecap="round"><path d="M110 40 V26"/><path d="M62 58 l-10 -9"/><path d="M158 58 l10 -9"/><path d="M50 98 h-14"/><path d="M170 98 h14"/><animate attributeName="opacity" values="0;1;.35;1;.35;1" keyTimes="0;.2;.4;.6;.8;1" dur="2.8s" repeatCount="3" fill="freeze"/></g>'+
   '<g opacity="0"><circle r="8" fill="#ffd966" stroke="#f0b429" stroke-width="3"/><animateMotion dur="2.8s" repeatCount="3" fill="freeze" path="M244 104 L292 80 L330 56"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="2.8s" repeatCount="3" fill="freeze"/></g></svg>',
+ 'pic-tech.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="206" rx="176" ry="9" fill="'+L+'"/>'+
+  '<rect x="30" y="40" width="104" height="130" rx="10" fill="#fff" stroke="'+B+'" stroke-width="5"/><rect x="46" y="58" width="50" height="9" rx="4.5" fill="'+B+'"/><rect x="46" y="80" width="72" height="8" rx="4" fill="'+L+'"/><rect x="46" y="98" width="72" height="8" rx="4" fill="'+L+'"/><rect x="46" y="116" width="52" height="8" rx="4" fill="'+L+'"/><rect x="46" y="138" width="40" height="14" rx="4" fill="#ffd966"/>'+
+  '<path d="M146 105 H178" stroke="'+M+'" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 9"/><path d="M170 93 L184 105 L170 117" fill="none" stroke="'+B+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<rect x="200" y="46" width="168" height="124" rx="16" fill="'+B+'"/><rect x="212" y="58" width="144" height="100" rx="8" fill="#0d1d78"/>'+
+  '<rect x="244" y="98" width="80" height="60" rx="10" fill="#ffd966" stroke="#f0b429" stroke-width="4"/><path d="M262 98 V84 a22 22 0 0 1 44 0 V98" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="284" cy="124" r="8" fill="#0d1d78"/><rect x="280" y="126" width="8" height="16" rx="3" fill="#0d1d78"/>'+
+  '<g opacity="0"><rect x="150" y="82" width="40" height="46" rx="6" fill="#fff" stroke="'+B+'" stroke-width="4"/><rect x="158" y="94" width="24" height="5" rx="2.5" fill="'+M+'"/><rect x="158" y="106" width="24" height="5" rx="2.5" fill="'+L+'"/><animateTransform attributeName="transform" type="translate" values="-20 0;80 0;80 0" keyTimes="0;.6;1" dur="3s" repeatCount="3" fill="freeze"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.6;.8" dur="3s" repeatCount="3" fill="freeze"/></g>'+
+  '<g opacity="0"><circle cx="352" cy="46" r="22" fill="'+G+'" stroke="#fff" stroke-width="5"/><path d="M342 46 l8 9 l14 -17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.6;.75;1" dur="3s" repeatCount="3" fill="freeze"/></g></svg>',
  'pic-nicewink.jpg': '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="206" rx="176" ry="9" fill="'+L+'"/>'+
   '<rect x="24" y="52" width="86" height="116" rx="10" fill="#fff" stroke="'+M+'" stroke-width="5"/><rect x="38" y="68" width="40" height="8" rx="4" fill="'+B+'"/><rect x="38" y="88" width="58" height="7" rx="3.5" fill="'+L+'"/><rect x="38" y="104" width="58" height="7" rx="3.5" fill="'+L+'"/><rect x="38" y="120" width="42" height="7" rx="3.5" fill="'+L+'"/><rect x="38" y="140" width="58" height="12" rx="4" fill="#ffd966"/>'+
   '<path d="M118 110 H138" stroke="'+M+'" stroke-width="6" stroke-linecap="round"/><path d="M130 100 L140 110 L130 120" fill="none" stroke="'+B+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+
@@ -628,6 +635,15 @@
           fm.style.minHeight = '150px';
           sm.appendChild(fm);
           if (overflows(el)) sm.removeChild(fm);
+        }
+      } else if (/기술자료 임치/.test(h.title)) {   // 지원 내용 박스의 아래 빈 공간에 일러스트
+        var st = $$('.panel', el).filter(function (q) { return /지원 내용/.test(q.textContent.slice(0, 20)); })[0];
+        if (st && ILLS['pic-tech.jpg'] && !st.querySelector('.sfill')) {
+          var ftc = document.createElement('figure'); ftc.className = 'sfill inpanel';
+          ftc.innerHTML = ILLS['pic-tech.jpg'].replace('<svg ', '<svg class="il" role="img" aria-label="기술자료 임치제도 일러스트" ');
+          ftc.style.minHeight = '150px';
+          st.appendChild(ftc);
+          if (overflows(el)) st.removeChild(ftc);
         }
       } else if (/^A-DAY$/.test(h.title)) {   // A-DAY: 번호 단계 박스는 왼쪽, 일러스트는 오른쪽
         var pa = $('.panels', el), pica = picFor(h.title);

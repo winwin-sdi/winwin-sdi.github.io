@@ -1,4 +1,4 @@
-/* 발표 모드 v2 — 고정 1920×1080 캔버스. 모든 슬라이드가 같은 크기·같은 글자 크기를 쓴다. */
+﻿/* 발표 모드 v2 — 고정 1920×1080 캔버스. 모든 슬라이드가 같은 크기·같은 글자 크기를 쓴다. */
 /* 글꼴은 사이트에 직접 포함(인터넷이 없어도 같은 모양) */
 @font-face{font-family:'Pretendard';src:url(fonts/PretendardVariable.woff2) format('woff2-variations'),url(fonts/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
 :root{
@@ -914,3 +914,29 @@ body:not(.rot).hud-on #hud{opacity:1;pointer-events:auto}
 
 /* 20쪽: 컨설팅 분야 박스 아래 일러스트(목록은 자기 높이만 차지) */
 @media screen{.panel:has(>figure.sfill.inpanel)>ul.pbl{flex:0 0 auto!important}}
+
+/* 2026-12-17 핵심가치·추진체계·활동경과 사진: 어두운 덧칠을 걷어 밝고 생기 있게 */
+@media screen{
+.col .ill img{filter:saturate(1.15) brightness(1.12) contrast(1.04)}
+.col .ill::after{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(29,79,215,.10));mix-blend-mode:normal}
+}
+
+/* 2026-12-17 사진 밝기 조금 낮춤 + 글상자 내용 세로 중앙 정렬 */
+@media screen{
+.col .ill img{filter:saturate(1.1) brightness(1.04) contrast(1.04)}
+.panels.roomy>.panel,.panels.fillh>.panel{justify-content:center}
+.panels.roomy>.panel>ul.pbl,.panels.fillh.c2>.panel>ul.pbl,.panels.fillh.c3>.panel>ul.pbl{flex:0 0 auto;justify-content:flex-start}
+.panels.roomy>.panel>ul.pbl:not(:has(li:nth-child(5))){gap:0;margin-top:0}
+.panels.c2:has(.vsteps.two)>.panel:first-child>ul.pbl{gap:0;margin-top:0}
+}
+
+/* 2026-12-17 28쪽: 일러스트가 들어가 글이 작아진 오른쪽 절차 박스를 아래까지 고르게 펼침 */
+@media screen{
+.panels.c2:has(>.panel>figure.sfill.inpanel)>.panel>.vsteps:not(.two){flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-around;margin-top:0}
+.panels.c2:has(>.panel>figure.sfill.inpanel)>.panel>.vsteps:not(.two) .vs{font-size:1.18em}
+}
+@media screen{
+.panels.c2:has(>.panel>figure.sfill.inpanel)>.panel>.vsteps:not(.two){justify-content:stretch}
+.panels.c2:has(>.panel>figure.sfill.inpanel)>.panel>.vsteps:not(.two) .vs{flex:1 1 0;padding-bottom:0}
+.panels.c2:has(>.panel>figure.sfill.inpanel)>.panel>.vsteps:not(.two) .vs:not(:last-child)::before{top:50px;bottom:-4px;height:auto}
+}
