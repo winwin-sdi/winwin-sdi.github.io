@@ -404,7 +404,7 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
   background-image:linear-gradient(100deg,var(--tc) 0 38%,var(--th) 50%,var(--tc) 62% 100%);
   background-size:250% 100%;background-repeat:no-repeat;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:halo-sweep 7s ease-in-out .35s infinite both;
+  animation:halo-sweep 7s ease-in-out .35s 3 both;
 }
 .slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{--tc:#fff;--th:#b9d6ff}
 @media print{.slide .t-l,.slide .dt-title h2,.slide .ov-head h2,.slide.s-intro h1,.slide.s-chap h2,.slide.s-end h2{animation:none!important;filter:none!important;background-position:0 0!important}}
@@ -421,7 +421,7 @@ body:not(.ready) #canvas,body:not(.ready) #hud,body:not(.ready) #progress{visibi
   background-image:linear-gradient(100deg,#fff 0 38%,#9ec5ff 50%,#fff 62% 100%);
   background-size:250% 100%;background-repeat:no-repeat;
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  animation:halo-loop 8s ease-in-out infinite;
+  animation:halo-loop 8s ease-in-out 3;
 }
 /* 다크 테마는 화면 전용(@media screen). 인쇄·PDF 출력은 흰 배경 기본 테마로 나가 잉크를 아낀다 */
 @media screen{
@@ -508,7 +508,7 @@ html,body{background:#060d24}
 }
 .slide.on.halo .t-l,.slide.on.halo .dt-title h2,.slide.on.halo .ov-head h2,.slide.on.halo.s-intro h1,.slide.on.halo.s-chap h2,.slide.on.halo.s-end h2{
   --th:#8fc0ff;animation:halo-soft 3.4s ease-in-out .4s 1 both}
-#start h1{animation:halo-soft 4s ease-in-out infinite;background-image:linear-gradient(100deg,#fff 0 38%,#cfe2ff 50%,#fff 62% 100%)}
+#start h1{animation:halo-soft 4s ease-in-out 3;background-image:linear-gradient(100deg,#fff 0 38%,#cfe2ff 50%,#fff 62% 100%)}
 @media print{.slide .t-l,.slide .dt-title h2,.slide .ov-head h2,.slide.s-intro h1,.slide.s-chap h2,.slide.s-end h2{animation:none!important;filter:none!important}}
 /* 일러스트 칸: 사진 대신 SVG 그림 */
 .aside.ill{background:#0d1a3d;border:2px solid var(--line)}.aside.ill::after{display:none}.aside svg.il{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -709,3 +709,108 @@ html,body{background:#0a1448}
 .dt-title h2,.ov-head h2,.s-chap h2,.s-intro h1{font-weight:800!important}
 .s-intro h1,.s-chap h2,.dt-title h2,.ov-head h2,.s-intro h1 em,.s-chap h2 em,.dt-title h2 em.ke,.ov-head h2 em.ke{text-shadow:none!important}
 }
+/* ===== 2026-12-17 화면 정리: 내비 버튼 · 쪽번호 아래로 · 간지/세부 구분 · 위치 통일 ===== */
+.slide{padding:64px 96px 72px}
+.s-intro,.s-chap,.s-end{padding-left:96px}
+.sl-top{gap:20px;height:56px}
+.sl-nav{display:flex;gap:8px;flex:none;transition:opacity .4s}
+.sl-nb{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:32px;line-height:1;font-weight:700;color:#fff;background:rgba(255,255,255,.10);border:1.5px solid rgba(200,220,255,.40);cursor:pointer;user-select:none;-webkit-user-select:none}
+.sl-nb:hover{background:rgba(255,255,255,.24)}
+.sl-nb-g{font-size:24px}
+.s-intro .sl-sec,.s-chap .sl-sec,.s-end .sl-sec{display:none}
+.sl-no{position:absolute;right:96px;bottom:24px;margin:0;font-size:24px;font-weight:700;color:rgba(255,255,255,.6)}
+.g-box .sl-nav{display:none}
+@media print{.sl-nav{display:none!important}.sl-no{color:#6b7a99!important}}
+/* 위치 통일: 제목·박스·개요 내용의 시작 위치(Y)를 쪽마다 같게 */
+.dt-title{min-height:84px}
+.panels{align-content:start}
+.panels.roomy{align-content:stretch}
+.compact .sl-body{padding-top:28px}
+.compact .panels{margin-top:28px}
+.ov-l,.ov-r{justify-content:flex-start;padding-top:110px}
+.s-chap .sl-body{align-items:start;padding-top:110px}
+.panels:not(.roomy){align-content:start}
+.slide{padding-bottom:56px}
+.compact .dt-title{min-height:64px}
+/* 박스 묶음 아래 끝 정렬(남는 높이를 박스에 나눔) · 한 박스 안 6단계 절차 · 줄바꿈 다듬기 · 쪽 번호/내비 */
+.panels.fillh{align-content:stretch}
+.panels.fillh>.panel{justify-content:center}
+.vsteps.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:44px;row-gap:6px}
+.vsteps.two .vs:nth-child(3)::before,.vsteps.two .vs:nth-child(6)::before{display:none}
+.vsteps.two .vs:nth-child(3),.vsteps.two .vs:nth-child(6){padding-bottom:0}
+.panels.c2:has(.vsteps.two){grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+.panel li,.panel p,.ov-desc,.desc,.key span{text-wrap:pretty}
+.panel>h3,.ov-sub,.key b,.vs b,.vs .vd,.hs b,.hs em{text-wrap:balance}
+.slide:has(.pdf-embed)>.sl-top{display:flex!important;position:absolute;left:16px;top:12px;height:auto;z-index:4}
+.slide:has(.pdf-embed)>.sl-top .sl-sec,.slide:has(.pdf-embed)>.sl-top .sl-cont{display:none}
+.slide:has(.pdf-embed) .sl-nb{width:40px;height:40px;font-size:26px}
+.panels.fillh.c2>.panel,.panels.fillh.c3>.panel{justify-content:flex-start}
+
+/* 개요 쪽 오른쪽 아래 일러스트 */
+.ov-ill{flex:1;min-height:0;max-height:340px;margin:8px 0 0;border-radius:28px;background:rgba(255,255,255,.06);border:1.5px solid rgba(200,220,255,.30);border-top:4px solid rgba(205,224,255,.85);padding:14px 20px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ov-ill svg{width:100%;height:100%;display:block}
+.ov.has-ill .ov-wm{display:none}
+@media print{.ov-ill{background:#f2f6ff;border-color:#c9d6f5}}.ov-ill{flex:none;height:290px;max-height:none;margin-top:auto}
+/* 쪽 번호: 전체화면에서도 보이도록 오른쪽 위 */
+.sl-no{top:64px;bottom:auto;height:56px;line-height:56px}
+
+/* 개요 쪽 워터마크 아이콘이 잘리지 않게 안쪽으로 */
+.ov-wm{right:0;bottom:0;width:440px;height:440px}
+
+/* 하단 메뉴바: 기본 숨김, 화면 맨 아래에 마우스를 두면 표시 */
+body:not(.rot) #hud{opacity:0;pointer-events:none}
+body:not(.rot).hud-on #hud{opacity:1;pointer-events:auto}
+/* 왼쪽 위 분야 칩·이전/다음 버튼 삭제, 목차(삼선) 버튼은 쪽 번호 왼쪽으로 */
+@media screen{
+.sl-sec{display:none!important}
+.sl-nb[data-nav="prev"],.sl-nb[data-nav="next"]{display:none}
+.sl-nav{position:absolute;right:196px;top:68px;left:auto;z-index:4}
+.slide:has(.pdf-embed)>.sl-top{left:auto;right:16px}
+.slide:has(.pdf-embed)>.sl-top .sl-nav{position:static}
+}
+/* 수정: 분야 칩은 복원, 반복되는 소제목(.sl-cont) 삭제, 삼선은 맨 오른쪽·쪽 번호는 그 왼쪽 */
+@media screen{
+.sl-sec{display:inline-block!important}
+.s-intro .sl-sec,.s-chap .sl-sec,.s-end .sl-sec{display:none!important}
+.sl-cont{display:none!important}
+.sl-nav{right:96px}
+.sl-no{right:160px}
+}
+/* 개요 쪽: 왼쪽 위 칩과 본문 사이 간격 줄이기(세부 쪽 제목 위치와 맞춤) */
+@media screen{
+.ov-l,.ov-r{padding-top:0}
+}
+/* 개요 쪽 워터마크 아이콘을 키워 아래쪽 빈 공간 균형 맞춤 */
+.ov-wm{width:540px;height:540px;right:20px;bottom:10px}
+/* 개요 쪽: 흐린 워터마크 아이콘 삭제, 왼쪽·오른쪽 내용을 가로 중앙선에 맞춤 */
+.ov-wm{display:none!important}
+.ov-l,.ov-r{justify-content:center;padding-top:0}
+/* 장 표지: 세로 가운데 */
+.s-chap .sl-body{align-items:center;padding-top:0}
+/* PDF가 들어간 쪽은 분야 칩을 숨김(삼선 버튼만 남김) */
+@media screen{.slide:has(.pdf-embed)>.sl-top .sl-sec{display:none!important}}
+/* 표 선명하게: 머리글 단색, 칸 구분선 또렷하게 / 교정 신청서 양식은 글씨 키움 */
+@media screen{
+.panel table.tbl th{background:#dbe8ff!important;color:#0b1d4f!important;font-weight:800;border-color:#dbe8ff!important}
+.panel table.tbl td{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(200,220,255,.55)!important}
+.panel table.tbl tr:nth-child(even) td{background:rgba(255,255,255,.13)}
+.panel .cal-form th,.panel .cal-form td{font-size:17px;height:28px;padding:3px 4px}
+.panel .cal-form th.ttl{font-size:24px;height:42px}
+.panel .cal-form tr.hd th{font-size:15px;line-height:1.2}
+.panel .cal-form tr.bd td{font-size:16px;height:25px}
+}
+/* 안내 글상자: 왼쪽 정렬 */
+.panel .note{text-align:left!important}
+/* 안내 글상자(.note)가 있는 쪽: 남는 높이를 박스에 나눠 아래까지 채움 */
+.panels:has(.note):not(.fillh):not(.roomy){align-content:stretch}
+.panels:has(.note):not(.fillh):not(.roomy)>.panel{justify-content:center}
+/* 20쪽: 왼쪽 박스(컨설팅 분야) 글씨·간격을 키워 오른쪽 이용 절차 박스와 높이를 맞춤 */
+.panels.c2:has(.vsteps.two)>.panel:first-child{justify-content:center}
+.panels.c2:has(.vsteps.two)>.panel:first-child li{font-size:32px;line-height:1.55;margin-bottom:22px}
+/* 20쪽: 오른쪽 이용 절차 박스 - 3행이 박스 높이를 균등하게 채움 */
+.panels.c2:has(.vsteps.two)>.panel:last-child{display:flex;flex-direction:column}
+.panels.c2:has(.vsteps.two) .vsteps.two{flex:1;grid-template-rows:repeat(3,1fr);row-gap:0;margin-top:.6rem;padding-bottom:12px}.panels.c2:has(.vsteps.two) .vs{grid-template-columns:60px 1fr;gap:22px}
+.panels.c2:has(.vsteps.two) .vs::before{left:29px;top:64px}
+.panels.c2:has(.vsteps.two) .vs>i{width:60px;height:60px;font-size:34px}
+.panels.c2:has(.vsteps.two) .vs b{font-size:38px;padding-top:8px}
+.panels.c2:has(.vsteps.two) .vs .vd{font-size:32px}

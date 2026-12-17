@@ -127,7 +127,7 @@ window.CONTENT = {
           cards: [
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"1\" y=\"4\" width=\"22\" height=\"16\" rx=\"2\" ry=\"2\"/><line x1=\"1\" y1=\"10\" x2=\"23\" y2=\"10\"/></svg>",
                 title: "상생결제제도",
                 sub: "2·3차 협력사 대금 안정성 보장",
                 key: { v: "2·3차 협력사까지", l: "안전한 대금회수, 금융비용 절감" }
@@ -139,7 +139,7 @@ window.CONTENT = {
                 },
                 {
                   t: "box",
-                  title: "참여 주체별 혜택",
+                  title: "상생결제 참여 협력사 혜택",
                   html: "<ul class=\"pbl\"> <li><strong>1차 협력사:</strong> 환출이자, 예금이자 및 법인세 감면</li> <li><strong>2·3차 협력사:</strong> 안정적 대금회수 및 금융비용 절감</li> </ul> <a href=\"https://youtu.be/IZddwLo5Au4?si=dPgdRwwPeZ3c0XWm\" target=\"_blank\" rel=\"noopener\" style=\" display:inline-flex;align-items:center;gap:.45rem; margin-top:.75rem; padding:.45rem .9rem; background:linear-gradient(135deg,rgba(255,0,0,.15),rgba(255,0,0,.08)); border:1.5px solid rgba(255,80,80,.45); border-radius:10px; color:#ff6b6b; font-size:.8rem;font-weight:600; text-decoration:none; transition:all .3s ease; \" onmouseenter=\"this.style.background='linear-gradient(135deg,rgba(255,0,0,.28),rgba(255,0,0,.15))';this.style.borderColor='rgba(255,80,80,.8)';this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(255,0,0,.25)'\" onmouseleave=\"this.style.background='linear-gradient(135deg,rgba(255,0,0,.15),rgba(255,0,0,.08))';this.style.borderColor='rgba(255,80,80,.45)';this.style.transform='translateY(0)';this.style.boxShadow='none'\" > <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"#ff4444\"><path d=\"M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z\"/></svg> 상생결제제도 설명 동영상 보기 </a>"
                 },
                 {
@@ -277,7 +277,7 @@ window.CONTENT = {
             },
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><path d=\"M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16\"/></svg>",
                 title: "경영테마 컨설팅",
                 sub: "삼성SDI 퇴임 임원의 경영 노하우 전수",
                 key: { v: "월 1회 이상 컨설팅", l: "퇴임 임원 · 3~11월 정기 과제 · SSP 회원사 대상" }
@@ -400,7 +400,7 @@ window.CONTENT = {
           cards: [
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.21 15.89A10 10 0 118 2.83\"/><path d=\"M22 12A10 10 0 0012 2v10z\"/></svg>",
                 title: "성과공유제도",
                 sub: "공동의 성과, 공정한 공유",
                 key: { v: "5단계 절차", l: "과제제안 → 목표·역할 → 표준계약 → 과제진행 → 성과공유" }
@@ -651,7 +651,7 @@ window.CONTENT = {
                 },
                 {
                   t: "raw",
-                  html: "<div class=\"note\"><strong>안내:</strong> 삼성SDI는 동반성장문화 확산을 위해 1, 2차 협력사 간 거래에서도 표준하도급계약서 사용을 권장하고 있습니다. 동반성장 활성화를 위한 1차 협력사의 적극적인 참여를 바랍니다.</div>"
+                  html: "<div class=\"note\"><strong>안내:</strong> 삼성SDI는 동반성장문화 확산을 위해 1, 2차 협력사 간 거래에서도 표준하도급계약서 사용을 권장하고 있습니다.<br>동반성장 활성화를 위한 1차 협력사의 적극적인 참여를 바랍니다.</div>"
                 },
                 {
                   t: "tags",
@@ -671,7 +671,7 @@ window.CONTENT = {
           cards: [
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"/><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"/><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"/><path d=\"M2 20h20\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 6 13.5 15.5 8.5 10.5 1 18\"/><polyline points=\"17 6 23 6 23 12\"/></svg>",
                 title: "납품대금연동제",
                 sub: "원자재가 변동 리스크 완화",
                 key: { v: "납품대금의 10% 이상", l: "주요 원재료 및 에너지 경비 기준 · 1억원 초과이고 90일 이상이면 연동약정 체결" }
@@ -708,7 +708,7 @@ window.CONTENT = {
             },
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/></svg>",
                 title: "납품대금 조정협의제도",
                 sub: "합리적 대금 조정을 위한 공식 절차",
                 key: { v: "법에 근거한 조정 요청", l: "하도급법 제16조의2 · 상생협력법 제22조의2" }
@@ -826,7 +826,7 @@ window.CONTENT = {
           cards: [
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>",
                 title: "A-DAY / 제품전시",
                 sub: "Appreciation DAY — 연례 성과 공유의 장",
                 key: { v: "연례 행사", l: "동반성장 활동 공유 · 우수제품 전시 · 시상" }
@@ -860,7 +860,7 @@ window.CONTENT = {
             },
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 00-3-3.87\"/><path d=\"M16 3.13a4 4 0 010 7.75\"/></svg>",
                 title: "협력사 협의회(SSP)",
                 sub: "Samsung SDI Partners Association",
                 key: { v: "회원사 우선 혜택", l: "지원정책 최우선 적용 · 상생협력펀드 대출한도 상향" }
@@ -912,7 +912,7 @@ window.CONTENT = {
           cards: [
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"/><path d=\"M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z\"/></svg>",
                 title: "양방향 소통채널",
                 sub: "상생협력 소식지 · 혁신 Letter · VOP",
                 key: { v: "분기별 소식지 발행", l: "혁신 Letter · VOP 불합리 개선 채널 운영" }
@@ -925,19 +925,19 @@ window.CONTENT = {
                 {
                   t: "box",
                   title: "상생협력 소식지",
-                  items: ["삼성SDI는 협력사와의 양방향 소통 강화 목적으로 각종 지원사업 홍보와 행사소식 등 협력사에 유용한 정보를 제공하고자 분기별로 소식지를 발행"]
+                  items: ["<strong>내용:</strong> 지원사업 홍보, 행사소식 등 유용한 정보", "<strong>발행:</strong> 분기별"]
                 },
                 {
                   t: "box",
                   style: "margin-top:.1rem",
                   title: "혁신 Letter",
-                  items: ["산업 전반의 혁신 활동 주요 사례 및 혁신 Trend를 발굴하여 협력사와 공유함으로써 협력사의 혁신 역량 제고를 지원"]
+                  items: ["<strong>내용:</strong> 산업 전반의 혁신 활동 사례 및 Trend", "<strong>목적:</strong> 협력사 혁신 역량 제고 지원"]
                 },
                 {
                   t: "box",
                   style: "margin-top:.1rem",
-                  title: "VOP 불합리 개선 (Voice of Partners)",
-                  items: ["불공정거래 근절 및 협력사 애로 사항을 청취하여 개선함으로써 상호 Win 할 수 있는 동반성장 기반 구축 기여"]
+                  title: "VOP 불합리 개선",
+                  items: ["<strong>명칭:</strong> Voice of Partners", "<strong>내용:</strong> 불공정거래 근절, 협력사 애로사항 청취·개선", "<strong>효과:</strong> 상호 Win-Win 동반성장 기반 구축"]
                 },
                 {
                   t: "tags",
@@ -996,7 +996,7 @@ window.CONTENT = {
           cards: [
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 2L3 6v14a2 2 0 002 2h12a2 2 0 002-2V6l-3-4z\"/><line x1=\"3\" y1=\"6\" x2=\"21\" y2=\"6\"/><path d=\"M16 10a4 4 0 01-8 0\"/></svg>",
                 title: "구매상담회",
                 sub: "판로개척 및 기업간 상생협력",
                 key: { v: "연 10회 이상 참여", l: "삼성관계사 · 외부 기관 주최 구매상담회" }
@@ -1078,24 +1078,16 @@ window.CONTENT = {
                 icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 19.5A2.5 2.5 0 016.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z\"/><line x1=\"12\" y1=\"6\" x2=\"16\" y2=\"6\"/><line x1=\"12\" y1=\"10\" x2=\"16\" y2=\"10\"/></svg>",
                 title: "협력사 교육프로그램",
                 sub: "기업 및 현장 맞춤형 전문교육",
-                key: { v: "6개 분야 교육", l: "전지전자 · 공정관리 · 기계제어 · 경영관리 · 품질관리 · 공통" }
+                key: { v: "6개 분야 교육", l: "프로젝트관리 · 기술/직능 · 품질관리 · 공정관리 · 연구/개발 · 공통" }
               },
               parts: [
                 {
                   t: "desc",
-                  html: "협력사의 차별화된 기술 경쟁력 확보를 위해 기업 및 현장 맞춤형 과정을 개발하여 다양한 교육 기회를 제공하는 교육 프로그램"
+                  html: "협력사의 차별화된 기술 경쟁력 확보를 위해 삼성SDI 국가인적자원개발컨소시엄(울산훈련원)에서 기업 및 현장 맞춤형 과정을 개발·운영하는 교육 프로그램"
                 },
                 {
-                  t: "box",
-                  title: "교육 내용 (6개 분야 전체)",
-                  items: [
-                    "<strong>전지전자:</strong> 이차전지 소재부품 과정 外 4개 과정",
-                    "<strong>공정관리:</strong> 스마트 팩토리 현장 혁신 과정 外 7개 과정",
-                    "<strong>기계제어:</strong> 산업용 로봇 활용 기술 과정 外 7개 과정",
-                    "<strong>경영관리:</strong> 환경 경영시스템 과정 外 5개 과정",
-                    "<strong>품질관리:</strong> VDA6.3 실무과정 外 11개 과정",
-                    "<strong>공통:</strong> ESG추진, 실험계획법(DOE), On-Line 교육 과정"
-                  ]
+                  t: "raw",
+                  html: "<div style='display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;text-align:left'><div style='display:grid;grid-template-columns:1fr 1fr;gap:14px'><div style='background:#1b3b86;border:1.5px solid #6f97ee;border-radius:16px;padding:12px 22px;text-align:left'><b style='font-size:25px'>기업별 특화과정 운영</b></div><div style='background:#1b3b86;border:1.5px solid #6f97ee;border-radius:16px;padding:12px 22px;text-align:left'><b style='font-size:25px'>AI 교육 인프라 구축</b></div></div><div style='padding:6px 4px 0;text-align:left'><div style='font-size:27px;font-weight:800;color:#fff;margin-bottom:10px'>'27년 훈련 성과 확대를 위한 산업 맞춤형 및 고숙련 아카데미 과정 역량인증 체계</div><div style='display:grid;grid-template-columns:110px repeat(6,minmax(0,1fr));grid-template-rows:auto auto 1fr 1fr 1fr auto;gap:8px'><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#dbe8ff;color:#0b1d4f;border:1px solid #dbe8ff;font-weight:800;font-size:24px;grid-row:1;grid-column:2'>프로젝트관리</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#dbe8ff;color:#0b1d4f;border:1px solid #dbe8ff;font-weight:800;font-size:24px;grid-row:1;grid-column:3'>기술/직능</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#dbe8ff;color:#0b1d4f;border:1px solid #dbe8ff;font-weight:800;font-size:24px;grid-row:1;grid-column:4'>품질관리</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#dbe8ff;color:#0b1d4f;border:1px solid #dbe8ff;font-weight:800;font-size:24px;grid-row:1;grid-column:5'>공정관리</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#dbe8ff;color:#0b1d4f;border:1px solid #dbe8ff;font-weight:800;font-size:24px;grid-row:1;grid-column:6'>연구/개발</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#dbe8ff;color:#0b1d4f;border:1px solid #dbe8ff;font-weight:800;font-size:24px;grid-row:1;grid-column:7'>공통</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#2f6bf2;border:2px solid #ffffff;font-weight:800;font-size:22px;grid-row:2;grid-column:1'>아카데미<br>과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:2px solid #6f97ee;font-weight:800;font-size:22px;grid-row:3/7;grid-column:1'>산업<br>맞춤형<br>과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#2f6bf2;border:2px solid #ffffff;font-weight:800;grid-row:2;grid-column:3'>설비관리전문가</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#2f6bf2;border:2px solid #ffffff;font-weight:800;grid-row:2;grid-column:4'>IATF16949<br>내부심사원 인정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#2f6bf2;border:2px solid #ffffff;font-weight:800;grid-row:2;grid-column:5'>VDA6.3 P3<br>내부심사원 인정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#2f6bf2;border:2px solid #ffffff;font-weight:800;grid-row:2;grid-column:6'>DMAIC 활용<br>현장문제해결</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#2f6bf2;border:2px solid #ffffff;font-weight:800;grid-row:2;grid-column:7'>ESG 추진(기본/심화)<br>Compliance(기본/실무)</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:3;grid-column:2'>프로젝트<br>관리자실무</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:3;grid-column:3'>설비관리/8계통관리<br>전지도면관리<br>기본/실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:3;grid-column:4'>IATF16949 내부심사<br>VDA6.3 내부심사<br>실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:3;grid-column:5'>New FMEA<br>실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:3;grid-column:6'>측정기관리<br>실무</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:4;grid-column:2'>프로젝트<br>운영관리</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:4;grid-column:3'>자동차전지 공정기술<br>이차전지 소재부품<br>PLC/공압제어/시퀀스<br>실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:4;grid-column:4'>IATF16949 내부심사<br>VDA6.3 내부심사<br>실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:4;grid-column:5'>현장공정관리<br>현장문제해결<br>실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:4;grid-column:6'>IATF16949 CoreTool<br>(APQP&amp;CP/PPAP)<br>실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:5;grid-column:2'>프로젝트<br>전략기획</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:5;grid-column:3'>자동차전지 공정기술<br>이차전지 소재부품<br>PLC/공압제어/시퀀스<br>기본과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:5;grid-column:4'>품질관리<br>기본/실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:5;grid-column:5'>현장공정관리<br>현장문제해결<br>기본과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:5;grid-column:6'>IATF16949 CoreTool<br>(FMEA/MSA/SPC)<br>실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:6;grid-column:3'>전지전자<br>금형기술 양성</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:6;grid-column:4'>검사관리<br>기본/실무/인정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:6;grid-column:6'>현업 적용을 위한<br>AI 활용 실무과정</div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:3/6;grid-column:7'><div><div style='font-weight:800;font-size:24px;margin-bottom:6px'>전 직군 공통</div><div style='font-size:19px;line-height:1.35'>ESG 추진 및 Compliance(준법경영) 교육은 직군에 관계없이 전 직급이 이수해야 하는 필수 과정<br><br><b>신입사원 입문 교육</b><br>전지전자 금형기술 양성과정 및 검사관리 기초 과정을 통해 실무 투입 전 기본 역량 확보</div></div></div><div style='display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;padding:8px 6px;font-size:21px;line-height:1.25;color:#fff;min-width:0;word-break:keep-all;background:#1b3b86;border:1.5px solid #6f97ee;grid-row:6;grid-column:7'>신입사원<br>입문 교육</div></div></div></div>"
                 },
                 {
                   t: "box",
@@ -1123,7 +1115,7 @@ window.CONTENT = {
             },
             {
               head: {
-                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><line x1=\"22\" y1=\"12\" x2=\"18\" y2=\"12\"/><line x1=\"6\" y1=\"12\" x2=\"2\" y2=\"12\"/><line x1=\"12\" y1=\"6\" x2=\"12\" y2=\"2\"/><line x1=\"12\" y1=\"22\" x2=\"12\" y2=\"18\"/></svg>",
+                icon: "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2\"/><circle cx=\"8.5\" cy=\"7\" r=\"4\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"14\"/><line x1=\"23\" y1=\"11\" x2=\"17\" y2=\"11\"/></svg>",
                 title: "인력채용 지원",
                 sub: "협력사 구인난 해소 지원",
                 key: { v: "채용 지원 채널 2개", l: "인적자원개발컨소시엄 · 삼성그룹 전자계열 채용한마당" }
