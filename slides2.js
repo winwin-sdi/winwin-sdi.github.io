@@ -789,6 +789,12 @@
     var sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
     go(1);
   });
+  /* 마우스 오른쪽 버튼 = 이전 쪽(메뉴는 띄우지 않음. 링크·입력칸·목차 격자 위에서는 기본 동작) */
+  window.addEventListener('contextmenu', function (e) {
+    if (grid.classList.contains('open')) return;
+    if (e.target.closest && e.target.closest('a,input,textarea,select,#hud,#menu')) return;
+    e.preventDefault(); go(-1);
+  });
   function toggleFull() {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
@@ -800,6 +806,7 @@
     var k = e.key, ok = true;
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey) || (k === 'Enter' && !e.shiftKey)) go(1);
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey) || (k === 'Enter' && e.shiftKey)) go(-1);
+    else if (k === 'Backspace') go(-1);
     else if (k === 'Home') show(0);
     else if (k === 'End') show(slides.length - 1);
     else if (k === 'f' || k === 'F') toggleFull();
@@ -836,13 +843,35 @@
   /* ───────── 2단계: G 키 썸네일 목차 ───────── */
   var grid = document.createElement('div');
   grid.id = 'grid';
-  grid.innerHTML = '<div id="grid-in"></div>';
+  grid.innerHTML = '<div id="grid-bar"><input id="grid-q" type="search" placeholder="쪽 검색 (제목·내용, / 키)" autocomplete="off"><span id="grid-chips"></span></div><div id="grid-in"></div>';
   document.body.appendChild(grid);
-  var gridBuilt = false;
+  var gridBuilt = false, gridQ = $('#grid-q');
+  /* 검색: 입력한 글자가 들어 있는 쪽만 남기고, 남은 쪽이 없는 분야 제목은 숨긴다 */
+  function filterGrid() {
+    var q = gridQ.value.replace(/\s+/g, '').toLowerCase(), any = false, cnt = 0, secEl = null, secCnt = 0;
+    function endSec() { if (secEl) secEl.style.display = secCnt || !q ? '' : 'none'; }
+    $$('#grid-in > *', grid).forEach(function (el) {
+      if (el.classList.contains('g-sec')) { endSec(); secEl = el; secCnt = 0; return; }
+      var i = +el.getAttribute('data-i'), hit = !q || slides[i].txt.indexOf(q) >= 0;
+      el.style.display = hit ? '' : 'none'; if (hit) { secCnt++; cnt++; }
+    });
+    endSec();
+    $('#grid-chips', grid).style.display = q ? 'none' : '';
+    var em = $('#grid-empty', grid); if (em) em.style.display = q && !cnt ? 'block' : 'none';
+  }
+  gridQ.addEventListener('input', filterGrid);
   function buildGrid() {
-    var g = $('#grid-in'); g.innerHTML = ''; var last = '';
+    var g = $('#grid-in'); g.innerHTML = ''; var last = '', chips = $('#grid-chips');
+    chips.innerHTML = '';
+    slides.forEach(function (s) { s.txt = (s.el.textContent || '').replace(/\s+/g, '').toLowerCase(); });
+    var em = document.createElement('div'); em.id = 'grid-empty'; em.textContent = '검색 결과가 없습니다'; em.style.display = 'none'; g.appendChild(em);
     slides.forEach(function (s, i) {
-      if (s.sec !== last) { last = s.sec; var h = document.createElement('div'); h.className = 'g-sec'; h.textContent = s.sec; g.appendChild(h); }
+      if (s.sec !== last) {
+        last = s.sec; var h = document.createElement('div'); h.className = 'g-sec'; h.textContent = s.sec; g.appendChild(h);
+        var ch = document.createElement('button'); ch.type = 'button'; ch.className = 'g-chip'; ch.textContent = s.sec;
+        ch.addEventListener('click', (function (hh) { return function () { grid.scrollTo({ top: hh.offsetTop - 70, behavior: 'smooth' }); }; })(h));
+        chips.appendChild(ch);
+      }
       var c = document.createElement('button'); c.type = 'button'; c.className = 'g-th'; c.setAttribute('data-i', i);
       var inner = s.el.cloneNode(true); inner.className += ' on'; inner.removeAttribute('data-overflow');
       var box = document.createElement('div'); box.className = 'g-box'; box.appendChild(inner);
@@ -856,6 +885,8 @@
   function toggleGrid(on) {
     on = on === undefined ? !grid.classList.contains('open') : on;
     if (on && !gridBuilt) buildGrid();
+    if (on && gridQ.value) { gridQ.value = ''; filterGrid(); }
+    if (!on) gridQ.blur();
     grid.classList.toggle('open', on);
     if (on) { var t = $('.g-th[data-i="' + cur + '"]', grid); if (t) { t.classList.add('cur'); t.scrollIntoView({ block: 'center' }); } }
     $$('.g-th.cur', grid).forEach(function (x) { if (!on || +x.getAttribute('data-i') !== cur) x.classList.remove('cur'); });
@@ -868,7 +899,17 @@
   });
   grid.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: true });
   // 격자가 열려 있을 땐 슬라이드 이동 키·휠을 막는다
-  window.addEventListener('keydown', function (e) { if (grid.classList.contains('open') && e.key !== 'g' && e.key !== 'G' && e.key !== 'Escape') e.stopImmediatePropagation(); }, true);
+  window.addEventListener('keydown', function (e) {
+    if (!grid.classList.contains('open')) return;
+    if (e.target === gridQ) {   // 검색칸에 글자를 입력하는 중: 다른 단축키는 막고, Enter=첫 결과 열기, Esc=지우기/닫기
+      e.stopImmediatePropagation();
+      if (e.key === 'Enter') { var f = $$('.g-th', grid).filter(function (x) { return x.style.display !== 'none'; })[0]; if (f) { e.preventDefault(); toggleGrid(false); show(+f.getAttribute('data-i')); } }
+      else if (e.key === 'Escape') { if (gridQ.value) { gridQ.value = ''; filterGrid(); } else toggleGrid(false); }
+      return;
+    }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.stopImmediatePropagation(); e.preventDefault(); gridQ.focus(); return; }
+    if (e.key !== 'g' && e.key !== 'G' && e.key !== 'Escape') e.stopImmediatePropagation();
+  }, true);
   window.addEventListener('wheel', function (e) { if (grid.classList.contains('open')) e.stopImmediatePropagation(); }, true);
 
   /* ───────── 2단계: 발표자 노트 + 발표자 창(P) ───────── */

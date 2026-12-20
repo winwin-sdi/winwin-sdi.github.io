@@ -250,6 +250,14 @@ body.idle #hud{opacity:0;pointer-events:none}
 .g-box{width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;border-radius:6px;container-type:inline-size}
 .g-box .slide{width:1920px;height:1080px;right:auto;bottom:auto;transform-origin:0 0;transform:scale(calc(100cqw / 1920px));transition:none}
 .g-th span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:1px 7px;border-radius:999px}
+#grid-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 32px;background:rgba(5,11,29,.97);border-bottom:1px solid rgba(255,255,255,.15)}
+#grid-q{width:300px;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(200,220,255,.35);border-radius:999px;padding:7px 16px;outline:none}
+#grid-q:focus{border-color:#4f8dff}
+#grid-q::placeholder{color:rgba(255,255,255,.5)}
+#grid-chips{display:flex;gap:8px;flex-wrap:wrap}
+.g-chip{font:inherit;font-size:15px;color:#cfe0ff;background:rgba(255,255,255,.08);border:1px solid rgba(200,220,255,.3);border-radius:999px;padding:5px 14px;cursor:pointer}
+.g-chip:hover{background:rgba(79,141,255,.35);color:#fff}
+#grid-empty{grid-column:1/-1;color:#cfe0ff;font-size:20px;text-align:center;padding:60px 0}
 
 /* 촘촘 모드: 한 장에 담기 위해 여백만 줄인다 (글자 30px 이상) */
 .compact .sl-body{padding-top:14px}
