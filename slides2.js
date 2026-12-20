@@ -781,6 +781,14 @@
     var k = b.getAttribute('data-nav');
     if (k === 'prev') go(-1); else if (k === 'next') go(1); else toggleGrid();
   });
+  /* 슬라이드 빈 곳을 마우스로 클릭하면 다음 쪽(링크·버튼·글자 선택 중에는 제외) */
+  canvas.addEventListener('click', function (e) {
+    if (e.button !== 0 || e.defaultPrevented) return;
+    if (e.target.closest && e.target.closest('a,button,input,select,textarea,label,[data-nav],.dl-btn')) return;
+    if (grid.classList.contains('open')) return;
+    var sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
+    go(1);
+  });
   function toggleFull() {
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
