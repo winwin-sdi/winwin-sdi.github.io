@@ -940,3 +940,11 @@ body:not(.rot).hud-on #hud{opacity:1;pointer-events:auto}
 .panels.c2:has(>.panel>figure.sfill.inpanel)>.panel>.vsteps:not(.two) .vs{flex:1 1 0;padding-bottom:0}
 .panels.c2:has(>.panel>figure.sfill.inpanel)>.panel>.vsteps:not(.two) .vs:not(:last-child)::before{top:50px;bottom:-4px;height:auto}
 }
+
+/* 2026-12-21 2·3쪽 카드 사진을 키움: 글 아래 남는 높이를 모두 사진에 */
+.col:has(.ico) .ill{flex:1 1 auto;height:auto;min-height:230px;margin-top:16px}
+.col:has(.ico){padding-bottom:36px}
+.col:has(.ico) .ill{flex:none;min-height:0;height:224px;margin-top:auto}
+.col:has(.ico):has(>p) .ill{height:310px}
+.col:has(.ico) .ill{height:204px}
+.col:has(.ico):has(>p) .ill{height:310px}
