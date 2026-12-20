@@ -21,7 +21,6 @@
     // 나이스윙크: "통합 플랫폼 1개" 대신 현금결제 모니터링을 강조
     (all['나이스윙크'] || []).forEach(function (c) {
       c.head.key = { v: '현금결제 모니터링', l: '세금계산서·결제 정보를 자동 수집·매핑하여 데이터 기반으로 점검 · 공정거래협약 · VOP 접수 · 경영지원 병행' };
-      c.parts.forEach(function (p) { if (p.items) p.items = p.items.map(function (t) { return /현금결제/.test(t) ? '<strong>' + t + '</strong>' : t; }); });
       var i = -1; c.parts.forEach(function (p, k) { if (p.t === 'box' && /현금결제 모니터링 프로세스/.test(p.title)) i = k; });
       if (i > 0) { var pr = c.parts.splice(i, 1)[0]; var j = 0; c.parts.forEach(function (p, k) { if (p.t === 'box' && j === 0) j = k; }); c.parts.splice(j + 1, 0, pr); }   // 지원 내용 바로 다음에 프로세스
     });
