@@ -730,6 +730,13 @@
     var el = newSlide('s-end', '마무리', '');
     var endH = $('h2', d).innerHTML.replace('여러분의 성장이', '협력사의 성장이 곧').replace(/[.。]?\s*$/, '') + '.';   // 마무리 문구: 마침표 하나로 끝낸다(지원 문구는 뺌)
     body(el).innerHTML = '<h2>' + endH + '</h2><p>' + txt($('p', d)) + '</p><div class="cbox">' + txt($('.cbox', d)) + '</div>';
+    var QR_URL = 'https://winwin-sdi.github.io/';   // 마무리 쪽 오른쪽 QR: 발표자료 사이트 주소
+    try {
+      var q = window.qrcode(0, 'M'); q.addData(QR_URL); q.make();
+      var qb = document.createElement('div'); qb.className = 'end-qr';
+      qb.innerHTML = '<div class="eq-img">' + q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }) + '</div><div class="eq-t">발표자료 바로가기</div><div class="eq-u">winwin-sdi.github.io</div><div class="eq-h">자료가 필요하신 분은<br>스마트폰 카메라로 스캔하세요</div>';
+      el.appendChild(qb);
+    } catch (e) { }
     push(el, { sec: '마무리', kind: 'end' });
   })();
 
@@ -977,24 +984,7 @@
   $('#b-treset').addEventListener('click', function () { if (tId) tToggle(); tSec = 0; paintTime(); });
   tToggle();   // 발표 시작과 함께 자동 시작
 
-  var QR_URL = 'https://winwin-sdi.github.io/', qrEl = $('#qr'), qrBuilt = false;
-  function toggleQR(on) {
-    on = on === undefined ? !qrEl.classList.contains('open') : on;
-    if (on && !qrBuilt) {
-      qrBuilt = true; $('#qr-url').textContent = QR_URL;
-      try { var q = window.qrcode(0, 'M'); q.addData(QR_URL); q.make(); $('#qr-img').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); }
-      catch (e) { $('#qr-img').innerHTML = '<p style="font-size:24px;padding:40px">QR 생성 라이브러리를 불러오지 못했습니다.<br>아래 주소를 직접 안내해 주세요.</p>'; qrBuilt = false; }
-    }
-    qrEl.classList.toggle('open', on);
-  }
-  $('#b-qr').addEventListener('click', function () { toggleQR(); });
-  qrEl.addEventListener('click', function () { toggleQR(false); });
-  /* 하단 바: QR·PDF는 "도구" 메뉴로 묶는다 */
-  var moreEl = $('#more'), moreBtn = $('#b-more');
-  function toggleMore(on) { var o = on === undefined ? !moreEl.classList.contains('open') : on; moreEl.classList.toggle('open', o); moreBtn.setAttribute('aria-expanded', o); moreBtn.textContent = o ? '도구 ▾' : '도구 ▴'; }
-  moreBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleMore(); });
-  $('#menu').addEventListener('click', function () { toggleMore(false); });
-  document.addEventListener('click', function () { toggleMore(false); });
+  /* 하단 바 도구: PDF 저장 버튼만 둔다(QR은 59쪽 마무리 화면에 표시) */
   /* PDF 저장: 브라우저 인쇄 창을 열면 모든 장이 한 쪽씩(1920×1080) 나온다. 대상을 'PDF로 저장'으로 고르면 된다 */
   $('#b-pdf').addEventListener('click', function () {
     if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (x) { } }
@@ -1002,11 +992,8 @@
   });
   window.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'q' || e.key === 'Q') { toggleQR(); e.preventDefault(); }
-    else if (e.key === 't' || e.key === 'T') { tToggle(); e.preventDefault(); }
-    else if (e.key === 'Escape' && qrEl.classList.contains('open')) toggleQR(false);
+    if (e.key === 't' || e.key === 'T') { tToggle(); e.preventDefault(); }
   });
-  window.addEventListener('keydown', function (e) { if (qrEl.classList.contains('open') && e.key !== 'q' && e.key !== 'Q' && e.key !== 'Escape') e.stopImmediatePropagation(); }, true);
 
   var _show = show;
   show = function (i) { _show(i); paintPresenter(); paintChips(); };

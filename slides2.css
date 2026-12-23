@@ -1,4 +1,4 @@
-﻿/* 발표 모드 v2 — 고정 1920×1080 캔버스. 모든 슬라이드가 같은 크기·같은 글자 크기를 쓴다. */
+/* 발표 모드 v2 — 고정 1920×1080 캔버스. 모든 슬라이드가 같은 크기·같은 글자 크기를 쓴다. */
 /* 글꼴은 사이트에 직접 포함(인터넷이 없어도 같은 모양) */
 @font-face{font-family:'Pretendard';src:url(fonts/PretendardVariable.woff2) format('woff2-variations'),url(fonts/PretendardVariable.woff2) format('woff2');font-weight:45 920;font-style:normal;font-display:swap}
 :root{
@@ -956,3 +956,13 @@ body:not(.rot).hud-on #hud{opacity:1;pointer-events:auto}
 .col:has(.ico):has(>p) .ill{height:310px}
 .col:has(.ico) .ill{height:204px}
 .col:has(.ico):has(>p) .ill{height:310px}
+
+/* ── 마무리(59쪽) 오른쪽 QR / 하단 도구는 PDF 저장 버튼만 ── */
+.s-end .end-qr{position:absolute;right:120px;top:50%;transform:translateY(-50%);width:400px;background:#fff;color:#14223f;border-radius:28px;padding:34px 34px 28px;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+.s-end .eq-img svg{width:310px;height:310px;display:block;margin:0 auto}
+.s-end .eq-t{font-size:32px;font-weight:900;margin-top:18px}
+.s-end .eq-u{font-size:24px;font-weight:700;color:#2563eb;margin-top:8px}
+.s-end .eq-h{font-size:20px;color:#5b6b8c;margin-top:8px}
+.s-end p,.s-end h2{max-width:1270px}
+@media print{.s-end .end-qr{box-shadow:none;border:2px solid #d5dbe6}}
+#b-pdf{font-size:15px!important;font-weight:700;border:1.5px solid rgba(255,255,255,.4)!important;padding:0 14px}
